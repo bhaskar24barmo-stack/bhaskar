@@ -12,15 +12,15 @@ export function ContactSection() {
 
   return (
     <>
-      <section
-        id="contact"
-        className="border-t border-zinc-900 py-20 sm:py-24"
-      >
+      <section id="contact" className="py-20 sm:py-24">
         <div className="mx-auto max-w-5xl px-5 sm:px-6">
           <Reveal>
-            <div className="flex flex-col justify-between gap-6 rounded-2xl border border-zinc-800 bg-[#121215] p-7 sm:flex-row sm:items-center sm:p-10">
+            <div className="card-surface flex flex-col justify-between gap-6 rounded-2xl p-7 sm:flex-row sm:items-center sm:p-10">
               <div>
-                <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-400">
+                  Contact
+                </p>
+                <h2 className="mt-2 text-2xl font-bold tracking-[-0.03em] text-white sm:text-3xl">
                   Let&apos;s build something.
                 </h2>
                 <p className="mt-2 text-sm text-zinc-400">
@@ -42,7 +42,7 @@ export function ContactSection() {
                   href={PROFILE.instagram}
                   target="_blank"
                   rel="me noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-[#0A0A0B] px-4 py-3 text-sm font-medium text-zinc-200 transition hover:border-zinc-700 hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#0A0A0B] px-4 py-3 text-sm font-medium text-zinc-200 transition hover:border-white/25 hover:text-white"
                 >
                   {PROFILE.instagramLabel}
                   <ArrowUpRight className="h-4 w-4 text-zinc-500" />
@@ -52,7 +52,7 @@ export function ContactSection() {
                   href={PROFILE.github}
                   target="_blank"
                   rel="me noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-[#0A0A0B] px-4 py-3 text-sm font-medium text-zinc-200 transition hover:border-zinc-700 hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#0A0A0B] px-4 py-3 text-sm font-medium text-zinc-200 transition hover:border-white/25 hover:text-white"
                 >
                   {PROFILE.githubLabel}
                   <ArrowUpRight className="h-4 w-4 text-zinc-500" />
@@ -63,22 +63,22 @@ export function ContactSection() {
         </div>
       </section>
 
-      <footer className="border-t border-zinc-900 py-8 text-xs text-zinc-500">
+      <footer className="border-t border-white/[0.06] py-8 text-xs text-zinc-500">
         <div className="mx-auto flex max-w-5xl flex-col justify-between gap-3 px-5 sm:flex-row sm:items-center sm:px-6">
           <span>
             © {new Date().getFullYear()} {PROFILE.name}
           </span>
           <div className="flex gap-5">
-            <a href="#top" className="hover:text-zinc-300">
+            <a href="#top" className="transition hover:text-zinc-300">
               Home
             </a>
-            <a href="#about" className="hover:text-zinc-300">
+            <a href="#about" className="transition hover:text-zinc-300">
               About
             </a>
-            <a href="#projects" className="hover:text-zinc-300">
+            <a href="#projects" className="transition hover:text-zinc-300">
               Projects
             </a>
-            <a href="#contact" className="hover:text-zinc-300">
+            <a href="#contact" className="transition hover:text-zinc-300">
               Contact
             </a>
           </div>
