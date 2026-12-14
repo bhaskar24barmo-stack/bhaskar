@@ -9,6 +9,8 @@ interface RevealProps {
   delay?: number;
 }
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -18,10 +20,10 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 18, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.45, delay, ease: "easeOut" }}
+      transition={{ duration: 0.55, delay, ease: EASE }}
       className={className}
     >
       {children}
