@@ -17,7 +17,7 @@ const SITE_DESCRIPTION =
   "17-year-old builder behind BARMO, creating Flowba (WhisperFlow AI), ONLYUS, and Looplab.";
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0B",
+  themeColor: "#09090B",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -122,7 +122,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={inter.variable}>
-      <body className="min-h-screen bg-[#0A0A0B] text-zinc-50 antialiased">
+      <body className="min-h-screen bg-[#09090B] text-zinc-50 antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

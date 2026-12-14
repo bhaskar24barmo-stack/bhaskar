@@ -1,8 +1,9 @@
 export interface ProjectItem {
   id: string;
+  number: string;
   title: string;
   status: string;
-  accent: "blue" | "rose" | "violet" | "cyan";
+  isPrimaryStatus?: boolean;
   summary: string;
   tags: string[];
   image: string;
@@ -12,8 +13,8 @@ export interface ProjectItem {
 
 export const PROFILE = {
   name: "Bhaskar",
-  headlineLead: "Building ideas into",
-  headlineAccent: "fast, useful software.",
+  headlineTop: "Building ideas into",
+  headlineBottom: "fast, useful software.",
   subheadline:
     "17-year-old builder creating AI tools, Android apps, and clean web products.",
   aboutLines: [
@@ -22,9 +23,9 @@ export const PROFILE = {
     "Every build teaches me what it takes to create lasting products.",
   ],
   facts: [
-    { label: "Age", value: "17", tone: "blue" as const },
-    { label: "Building", value: "AI & web apps", tone: "cyan" as const },
-    { label: "Goal", value: "Start a tech company", tone: "violet" as const },
+    { label: "Age", value: "17" },
+    { label: "Building", value: "AI & web apps" },
+    { label: "Goal", value: "Start a tech company" },
   ],
   skills: [
     "Kotlin",
@@ -49,9 +50,10 @@ export const PROFILE = {
 export const PROJECTS: ProjectItem[] = [
   {
     id: "flowba",
+    number: "01",
     title: "Flowba",
     status: "V1 live, more coming",
-    accent: "blue",
+    isPrimaryStatus: true,
     summary: "Voice-first Android assistant. Hold to talk over any app.",
     tags: ["Kotlin", "Android", "Voice AI"],
     image: "/assets/flowba.svg",
@@ -60,9 +62,9 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "onlyus",
+    number: "02",
     title: "ONLYUS",
     status: "Live",
-    accent: "rose",
     summary: "Private space for couples. Built for memories, not noisy feeds.",
     tags: ["Web App", "UI Design", "Product"],
     image: "/assets/onlyus-home.jpg",
@@ -71,9 +73,9 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "barmo",
+    number: "03",
     title: "BARMO",
     status: "Studio",
-    accent: "violet",
     summary: "My creative tech brand. Where new AI experiments begin.",
     tags: ["AI Lab", "Brand", "Experiments"],
     image: "/assets/barmo.jpg",
@@ -82,9 +84,9 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "looplab",
+    number: "04",
     title: "Looplab",
     status: "Live",
-    accent: "cyan",
     summary: "Zero-dependency motion library. Add clean motion to any site.",
     tags: ["JavaScript", "Motion", "Open Library"],
     image: "/assets/looplab.jpg",
