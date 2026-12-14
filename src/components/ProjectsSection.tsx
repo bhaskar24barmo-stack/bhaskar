@@ -39,7 +39,7 @@ export function ProjectsSection() {
               <motion.article
                 whileHover={reduced ? undefined : { y: -4 }}
                 transition={{ duration: 0.25, ease: EASE }}
-                className="group flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#101012] p-4 transition-colors duration-300 hover:border-white/[0.18] sm:p-5"
+                className="group flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#101012]/85 p-4 backdrop-blur-sm transition-colors duration-300 hover:border-white/[0.18] sm:p-5"
               >
                 <div>
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.06] bg-[#09090B]">

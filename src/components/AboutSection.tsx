@@ -83,7 +83,7 @@ export function AboutSection() {
               {PROFILE.facts.map((fact) => (
                 <div
                   key={fact.label}
-                  className="rounded-xl border border-white/[0.08] bg-[#101012] p-4 transition-colors hover:border-white/[0.16]"
+                  className="rounded-xl border border-white/[0.08] bg-[#101012]/80 p-4 backdrop-blur-sm transition-colors hover:border-white/[0.16]"
                 >
                   <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
                     {fact.label}

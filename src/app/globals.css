@@ -25,8 +25,38 @@ body {
   color: #ffffff;
 }
 
+@keyframes wall-drift {
+  0% {
+    transform: translate3d(-50%, 0px, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-48%, 26px, 0) scale(1.06);
+  }
+}
+
+@keyframes wall-drift-slow {
+  0% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-24px, -22px, 0) scale(1.08);
+  }
+}
+
+.animate-wall-drift {
+  animation: wall-drift 18s ease-in-out infinite alternate;
+}
+
+.animate-wall-drift-slow {
+  animation: wall-drift-slow 24s ease-in-out infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-wall-drift,
+  .animate-wall-drift-slow {
+    animation: none;
   }
 }

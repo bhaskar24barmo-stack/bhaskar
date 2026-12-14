@@ -18,7 +18,7 @@ export function ContactSection() {
       <section id="contact" className="py-20 sm:py-28">
         <div className="mx-auto max-w-5xl px-5 sm:px-6">
           <Reveal>
-            <div className="flex flex-col justify-between gap-8 rounded-2xl border border-white/[0.08] bg-[#101012] p-7 sm:flex-row sm:items-center sm:p-10">
+            <div className="flex flex-col justify-between gap-8 rounded-2xl border border-white/[0.08] bg-[#101012]/85 p-7 backdrop-blur-sm sm:flex-row sm:items-center sm:p-10">
               <div>
                 <p className="text-xs font-medium uppercase tracking-[0.18em] text-blue-400">
                   03 — Contact
