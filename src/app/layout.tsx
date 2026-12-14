@@ -1,41 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter, Manrope } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { PROFILE } from "@/data/portfolio";
 import { getSiteUrl } from "@/lib/site";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-manrope",
   display: "swap",
 });
 
 const SITE_URL = getSiteUrl();
 const SITE_TITLE = "Bhaskar | Young Tech Entrepreneur";
 const SITE_DESCRIPTION =
-  "Bhaskar is a 17-year-old student, independent builder, and young tech entrepreneur behind BARMO, building software and AI projects including Flowba (WhisperFlow AI), ONLYUS, and Looplab.";
+  "17-year-old builder behind BARMO, creating Flowba (WhisperFlow AI), ONLYUS, and Looplab.";
 
 export const viewport: Viewport = {
-  themeColor: "#08090D",
+  themeColor: "#0A0A0B",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
-  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
@@ -56,7 +41,6 @@ export const metadata: Metadata = {
       follow: true,
       "max-image-preview": "large",
       "max-snippet": -1,
-      "max-video-preview": -1,
     },
   },
   icons: {
@@ -82,7 +66,7 @@ export const metadata: Metadata = {
         url: "/assets/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Bhaskar — Young Tech Entrepreneur and Independent Builder",
+        alt: "Bhaskar — Young Tech Entrepreneur",
       },
     ],
   },
@@ -119,20 +103,11 @@ export default function RootLayout({
         image: `${SITE_URL}/assets/og.jpg`,
         jobTitle: "Young Tech Entrepreneur",
         description: SITE_DESCRIPTION,
-        email: `mailto:${PROFILE.email}`,
         brand: {
           "@type": "Brand",
           name: "BARMO",
           url: "https://barmo-mu.vercel.app/",
         },
-        knowsAbout: [
-          "Artificial Intelligence",
-          "Android Development",
-          "Kotlin",
-          "Python",
-          "Web Development",
-          "Voice AI",
-        ],
         sameAs: [
           PROFILE.instagram,
           PROFILE.github,
@@ -146,11 +121,8 @@ export default function RootLayout({
   };
 
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${manrope.variable}`}
-    >
-      <body className="min-h-screen bg-[#08090D] text-[#F5F7FA] antialiased selection:bg-[#4D8DFF]/30 selection:text-white">
+    <html lang="en" className={inter.variable}>
+      <body className="min-h-screen bg-[#0A0A0B] text-zinc-50 antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
