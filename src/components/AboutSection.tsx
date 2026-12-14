@@ -1,11 +1,29 @@
 import { PROFILE } from "@/data/portfolio";
 import { Reveal } from "@/components/Reveal";
 
+const FACT_TONES = {
+  blue: {
+    border: "border-blue-500/25",
+    bg: "from-blue-500/12 via-[#111115] to-[#111115]",
+    dot: "bg-blue-400",
+  },
+  cyan: {
+    border: "border-cyan-500/25",
+    bg: "from-cyan-500/12 via-[#111115] to-[#111115]",
+    dot: "bg-cyan-400",
+  },
+  violet: {
+    border: "border-violet-500/25",
+    bg: "from-violet-500/12 via-[#111115] to-[#111115]",
+    dot: "bg-violet-400",
+  },
+} as const;
+
 export function AboutSection() {
   return (
     <section
       id="about"
-      className="border-b border-white/[0.06] py-20 sm:py-24"
+      className="relative border-b border-white/[0.07] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
         <Reveal>
@@ -24,34 +42,52 @@ export function AboutSection() {
                 ))}
               </div>
 
-              {/* Simple Skills Row */}
               <div className="mt-7 flex flex-wrap gap-2">
-                {PROFILE.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-lg border border-white/[0.08] bg-[#111114] px-3 py-1.5 text-xs font-medium text-zinc-300"
-                  >
-                    {skill}
-                  </span>
-                ))}
+                {PROFILE.skills.map((skill, idx) => {
+                  const dotColors = [
+                    "bg-blue-400",
+                    "bg-cyan-400",
+                    "bg-violet-400",
+                    "bg-indigo-400",
+                  ];
+                  return (
+                    <span
+                      key={skill}
+                      className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#111115] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-blue-400/35"
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          dotColors[idx % dotColors.length]
+                        }`}
+                      />
+                      {skill}
+                    </span>
+                  );
+                })}
               </div>
             </div>
 
-            {/* 3 Quick Facts */}
-            <div className="grid gap-3">
-              {PROFILE.facts.map((fact) => (
-                <div
-                  key={fact.label}
-                  className="card-surface flex items-center justify-between gap-4 rounded-2xl px-5 py-4"
-                >
-                  <span className="text-xs font-medium uppercase tracking-wider text-zinc-500">
-                    {fact.label}
-                  </span>
-                  <span className="text-sm font-semibold text-white sm:text-base">
-                    {fact.value}
-                  </span>
-                </div>
-              ))}
+            {/* 3 Color-Tinted Quick Fact Cards */}
+            <div className="grid gap-3.5">
+              {PROFILE.facts.map((fact) => {
+                const style = FACT_TONES[fact.tone];
+                return (
+                  <div
+                    key={fact.label}
+                    className={`flex items-center justify-between gap-4 rounded-2xl border bg-gradient-to-r px-5 py-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] ${style.border} ${style.bg}`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className={`h-2 w-2 rounded-full ${style.dot}`} />
+                      <span className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+                        {fact.label}
+                      </span>
+                    </div>
+                    <span className="text-sm font-semibold text-white sm:text-base">
+                      {fact.value}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </Reveal>
