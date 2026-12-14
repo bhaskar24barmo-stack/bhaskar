@@ -22,27 +22,27 @@ export function ContactSection() {
     <>
       <section
         id="contact"
-        className="relative border-b border-white/[0.08] bg-[#06080E] py-16 sm:py-24"
+        className="relative border-b border-[#292F3B] bg-[#08090D] py-16 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <Reveal>
             <div className="grid gap-8 lg:grid-cols-[1fr_1.08fr] lg:items-end">
               <div>
-                <p className="font-mono-label text-xs uppercase tracking-[0.2em] text-sky-300">
-                  09 // Contact
+                <p className="font-label text-xs font-semibold uppercase tracking-[0.2em] text-[#4D8DFF]">
+                  08 // Contact
                 </p>
-                <h2 className="mt-2 font-display text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl">
-                  Let&apos;s Build Something.
+                <h2 className="mt-2 font-display text-3xl font-bold leading-[1.06] tracking-tight text-[#F5F7FA] sm:text-5xl">
+                  Have an Idea? Let&apos;s Build Something.
                 </h2>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-300 sm:text-base">
-                  Open to connecting with fellow builders, engineers, and AI
-                  curious minds.
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-[#A8B0BD] sm:text-base">
+                  Always open to connecting with builders, engineers, and
+                  creative minds exploring AI and software.
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-sky-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
+                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#4D8DFF] to-[#8B5CF6] px-5 py-3 font-label text-sm font-semibold text-[#08090D] transition hover:brightness-110"
                   >
                     <Mail className="h-4 w-4" />
                     Send Email
@@ -50,7 +50,7 @@ export function ContactSection() {
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-3 text-sm font-medium text-slate-200 transition hover:border-sky-400/50 hover:text-white"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#292F3B] bg-[#151923] px-4 py-3 font-label text-sm font-semibold text-[#F5F7FA] transition hover:border-[#4D8DFF]"
                   >
                     {copied ? (
                       <>
@@ -59,7 +59,7 @@ export function ContactSection() {
                       </>
                     ) : (
                       <>
-                        <Copy className="h-4 w-4 text-slate-400" />
+                        <Copy className="h-4 w-4 text-[#A8B0BD]" />
                         Copy Email
                       </>
                     )}
@@ -67,54 +67,54 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="divide-y divide-white/[0.08] rounded-3xl border border-white/[0.09] bg-[#0B0E16]">
+              <div className="divide-y divide-[#292F3B] rounded-3xl border border-[#292F3B] bg-[#151923]">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="group flex items-center justify-between gap-4 p-5 transition hover:bg-white/[0.03] sm:p-6"
+                  className="group flex items-center justify-between gap-4 p-5 transition hover:bg-[#11141B] sm:p-6"
                 >
                   <div>
-                    <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-slate-400">
+                    <p className="font-label text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A8B0BD]">
                       Email
                     </p>
-                    <p className="mt-1 font-display text-base font-semibold text-white transition group-hover:text-sky-300 sm:text-2xl">
+                    <p className="mt-1 font-display text-base font-bold text-[#F5F7FA] transition group-hover:text-[#4D8DFF] sm:text-2xl">
                       {PROFILE.email}
                     </p>
                   </div>
-                  <ArrowUpRight className="h-5 w-5 shrink-0 text-slate-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky-300" />
-                </a>
-
-                <a
-                  href={PROFILE.github}
-                  target="_blank"
-                  rel="me noopener noreferrer"
-                  className="group flex items-center justify-between gap-4 p-5 transition hover:bg-white/[0.03] sm:p-6"
-                >
-                  <div>
-                    <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-slate-400">
-                      GitHub
-                    </p>
-                    <p className="mt-1 font-display text-base font-semibold text-white transition group-hover:text-sky-300 sm:text-2xl">
-                      {PROFILE.githubHandle}
-                    </p>
-                  </div>
-                  <ArrowUpRight className="h-5 w-5 shrink-0 text-slate-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky-300" />
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-[#A8B0BD] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#4D8DFF]" />
                 </a>
 
                 <a
                   href={PROFILE.instagram}
                   target="_blank"
                   rel="me noopener noreferrer"
-                  className="group flex items-center justify-between gap-4 p-5 transition hover:bg-white/[0.03] sm:p-6"
+                  className="group flex items-center justify-between gap-4 p-5 transition hover:bg-[#11141B] sm:p-6"
                 >
                   <div>
-                    <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-slate-400">
+                    <p className="font-label text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A8B0BD]">
                       Instagram
                     </p>
-                    <p className="mt-1 font-display text-base font-semibold text-white transition group-hover:text-sky-300 sm:text-2xl">
+                    <p className="mt-1 font-display text-base font-bold text-[#F5F7FA] transition group-hover:text-[#4D8DFF] sm:text-2xl">
                       {PROFILE.instagramHandle}
                     </p>
                   </div>
-                  <ArrowUpRight className="h-5 w-5 shrink-0 text-slate-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky-300" />
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-[#A8B0BD] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#4D8DFF]" />
+                </a>
+
+                <a
+                  href={PROFILE.github}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  className="group flex items-center justify-between gap-4 p-5 transition hover:bg-[#11141B] sm:p-6"
+                >
+                  <div>
+                    <p className="font-label text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A8B0BD]">
+                      GitHub
+                    </p>
+                    <p className="mt-1 font-display text-base font-bold text-[#F5F7FA] transition group-hover:text-[#4D8DFF] sm:text-2xl">
+                      {PROFILE.githubHandle}
+                    </p>
+                  </div>
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-[#A8B0BD] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#4D8DFF]" />
                 </a>
               </div>
             </div>
@@ -122,35 +122,35 @@ export function ContactSection() {
         </div>
       </section>
 
-      <footer className="bg-[#040507] pb-24 pt-10 text-sm text-slate-400 lg:pb-10">
+      <footer className="bg-[#08090D] pb-24 pt-10 text-sm text-[#A8B0BD] md:pb-10">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-5 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>
-            <p className="font-display font-bold text-white">
+            <p className="font-display font-bold text-[#F5F7FA]">
               {PROFILE.name}{" "}
-              <span className="font-normal text-slate-400">
-                · {PROFILE.title}
+              <span className="font-normal text-[#A8B0BD]">
+                · Young Tech Entrepreneur
               </span>
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[#A8B0BD]/75">
               © {new Date().getFullYear()} {PROFILE.name}.{" "}
               {PROFILE.closingStatement}
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-5 text-xs font-medium text-slate-300">
-            <a href="#reel" className="transition hover:text-sky-300">
-              Vision Reel
+          <div className="flex flex-wrap gap-5 font-label text-xs font-semibold text-[#A8B0BD]">
+            <a href="#top" className="transition hover:text-[#4D8DFF]">
+              Home
             </a>
-            <a href="#about" className="transition hover:text-sky-300">
+            <a href="#about" className="transition hover:text-[#4D8DFF]">
               About
             </a>
-            <a href="#skills" className="transition hover:text-sky-300">
-              Skills
-            </a>
-            <a href="#projects" className="transition hover:text-sky-300">
+            <a href="#projects" className="transition hover:text-[#4D8DFF]">
               Projects
             </a>
-            <a href="#contact" className="transition hover:text-sky-300">
+            <a href="#lab" className="transition hover:text-[#4D8DFF]">
+              Lab
+            </a>
+            <a href="#contact" className="transition hover:text-[#4D8DFF]">
               Contact
             </a>
           </div>

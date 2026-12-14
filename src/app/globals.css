@@ -1,32 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --bg-void: #040507;
-  --bg-surface: #090b10;
-  --bg-elevated: #0f131b;
-  --bg-card: #131823;
-  --ink-primary: #f4f6fb;
-  --ink-secondary: #9ca3af;
-  --ink-muted: #64748b;
-  --accent-cyan: #38bdf8;
-  --accent-blue: #3b82f6;
-  --accent-indigo: #818cf8;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(56, 189, 248, 0.28);
+  --bg-primary: #08090d;
+  --bg-secondary: #11141b;
+  --bg-card: #151923;
+  --text-primary: #f5f7fa;
+  --text-secondary: #a8b0bd;
+  --accent-blue: #4d8dff;
+  --accent-violet: #8b5cf6;
+  --border-subtle: #292f3b;
   color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
-  background-color: var(--bg-void);
+  background-color: var(--bg-primary);
 }
 
 body {
   margin: 0;
-  background-color: var(--bg-void);
-  color: var(--ink-primary);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -37,24 +33,24 @@ h2,
 h3,
 h4,
 .font-display {
-  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-space-grotesk), var(--font-inter), system-ui, sans-serif;
   letter-spacing: -0.03em;
 }
 
-.font-mono-label {
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+.font-label {
+  font-family: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
 }
 
 ::selection {
-  background: rgba(56, 189, 248, 0.25);
-  color: #f8fafc;
+  background: rgba(77, 141, 255, 0.28);
+  color: #f5f7fa;
 }
 
-.bg-cinema-grid {
+.bg-studio-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
 .film-grain {
@@ -81,7 +77,7 @@ h4,
 }
 
 .animate-marquee {
-  animation: marquee-scroll 32s linear infinite;
+  animation: marquee-scroll 34s linear infinite;
 }
 
 @keyframes voice-bar {

@@ -6,7 +6,7 @@ import {
   X,
   ArrowUpRight,
   Home,
-  Film,
+  User,
   Layers,
   FlaskConical,
   Mail,
@@ -15,27 +15,16 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { PROFILE } from "@/data/portfolio";
 
 const NAV_ITEMS = [
-  { label: "Reel", href: "#reel" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Journey", href: "#journey" },
-  { label: "Lab", href: "#experiments" },
-  { label: "Vision", href: "#vision" },
-  { label: "Contact", href: "#contact" },
-];
-
-const MOBILE_DOCK_ITEMS = [
-  { label: "Home", href: "#top", icon: Home },
-  { label: "Reel", href: "#reel", icon: Film },
-  { label: "Projects", href: "#projects", icon: Layers },
-  { label: "Lab", href: "#experiments", icon: FlaskConical },
-  { label: "Contact", href: "#contact", icon: Mail },
+  { label: "HOME", href: "#top", sectionId: "top", icon: Home },
+  { label: "ABOUT", href: "#about", sectionId: "about", icon: User },
+  { label: "PROJECTS", href: "#projects", sectionId: "projects", icon: Layers },
+  { label: "LAB", href: "#lab", sectionId: "lab", icon: FlaskConical },
+  { label: "CONTACT", href: "#contact", sectionId: "contact", icon: Mail },
 ];
 
 export function ScrollChrome() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>("#top");
+  const [activeId, setActiveId] = useState<string>("top");
   const [scrolled, setScrolled] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
@@ -53,7 +42,7 @@ export function ScrollChrome() {
       if (barRef.current) {
         barRef.current.style.transform = `scaleX(${progress})`;
       }
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 28);
     };
 
     const onScroll = () => {
@@ -69,10 +58,9 @@ export function ScrollChrome() {
   }, []);
 
   useEffect(() => {
-    const ids = ["top", ...NAV_ITEMS.map((item) => item.href.slice(1))];
-    const sections = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
+    const sections = NAV_ITEMS.map((item) =>
+      document.getElementById(item.sectionId)
+    ).filter((el): el is HTMLElement => Boolean(el));
 
     if (sections.length === 0) return;
 
@@ -80,11 +68,11 @@ export function ScrollChrome() {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setActiveId(`#${entry.target.id}`);
+            setActiveId(entry.target.id);
           }
         }
       },
-      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+      { rootMargin: "-30% 0px -55% 0px", threshold: 0 }
     );
 
     sections.forEach((sec) => observer.observe(sec));
@@ -123,60 +111,71 @@ export function ScrollChrome() {
 
   return (
     <>
-      {/* Subtle desktop pointer ambient glow */}
+      {/* Subtle desktop pointer studio light */}
       <div
         ref={glowRef}
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-10 hidden md:block"
         style={{
           background:
-            "radial-gradient(520px circle at var(--mx, 50%) var(--my, 28%), rgba(56, 189, 248, 0.08), rgba(129, 140, 248, 0.03) 40%, transparent 72%)",
+            "radial-gradient(500px circle at var(--mx, 50%) var(--my, 28%), rgba(77, 141, 255, 0.08), rgba(139, 92, 246, 0.04) 42%, transparent 72%)",
         }}
       />
 
-      {/* Top scroll progress indicator */}
+      {/* Top scroll hairline progress */}
       <div
         ref={barRef}
         aria-hidden="true"
-        className="fixed left-0 right-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-400 transition-transform duration-75"
+        className="fixed left-0 right-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-[#4D8DFF] to-[#8B5CF6] transition-transform duration-75"
         style={{ transform: "scaleX(0)" }}
       />
 
-      {/* Sticky header */}
+      {/* Minimal transparent -> frosted header */}
       <header
         className={`fixed left-0 right-0 top-0 z-40 transition-all duration-300 ${
           scrolled
-            ? "border-b border-white/10 bg-[#040507]/85 backdrop-blur-xl"
-            : "border-b border-transparent bg-[#040507]/45 backdrop-blur-md"
+            ? "border-b border-[#292F3B] bg-[#08090D]/85 backdrop-blur-xl"
+            : "border-b border-transparent bg-transparent"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8">
           <a
             href="#top"
-            className="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            className="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#F5F7FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D8DFF]"
           >
-            <span className="relative flex h-7 w-7 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04]">
-              <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-sky-400 to-indigo-400 shadow-[0_0_12px_rgba(56,189,248,0.8)]" />
+            <span className="relative flex h-7 w-7 items-center justify-center rounded-lg border border-[#292F3B] bg-[#11141B]">
+              <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-[#4D8DFF] to-[#8B5CF6]" />
             </span>
-            <span className="font-display">Bhaskar</span>
-            <span className="rounded-full border border-sky-400/25 bg-sky-400/10 px-2 py-0.5 font-mono-label text-[10px] font-medium uppercase tracking-wider text-sky-300">
-              17 · AI
-            </span>
+            <span className="font-display">BHASKAR</span>
           </a>
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center gap-1 rounded-full border border-[#292F3B]/80 bg-[#11141B]/75 p-1 backdrop-blur-xl md:flex"
+          >
             {NAV_ITEMS.map((item) => {
-              const isActive = activeId === item.href;
+              const isActive = activeId === item.sectionId;
               return (
                 <a
                   key={item.href}
                   href={item.href}
-                  className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
+                  className={`relative rounded-full px-4 py-1.5 font-label text-[11px] font-semibold tracking-[0.14em] transition-colors ${
                     isActive
-                      ? "bg-white/10 text-white"
-                      : "text-slate-400 hover:bg-white/[0.05] hover:text-white"
+                      ? "text-[#F5F7FA]"
+                      : "text-[#A8B0BD] hover:text-[#F5F7FA]"
                   }`}
                 >
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 32,
+                      }}
+                      className="absolute inset-0 -z-10 rounded-full border border-[#4D8DFF]/35 bg-[#151923]"
+                    />
+                  )}
                   {item.label}
                 </a>
               );
@@ -185,8 +184,8 @@ export function ScrollChrome() {
 
           <div className="flex items-center gap-2.5">
             <a
-              href={`mailto:${PROFILE.email}`}
-              className="hidden items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-400/10 px-4 py-1.5 text-xs font-semibold text-sky-200 transition hover:border-sky-400/60 hover:bg-sky-400/20 sm:inline-flex"
+              href="#contact"
+              className="hidden items-center gap-1.5 rounded-full border border-[#4D8DFF]/40 bg-[#4D8DFF]/10 px-4 py-1.5 font-label text-xs font-semibold text-[#F5F7FA] transition hover:border-[#4D8DFF] hover:bg-[#4D8DFF] hover:text-[#08090D] sm:inline-flex"
             >
               Let&apos;s Talk
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -197,7 +196,7 @@ export function ScrollChrome() {
               aria-label={menuOpen ? "Close menu" : "Open navigation menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 transition hover:border-white/25 hover:text-white lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#292F3B] bg-[#11141B] text-[#F5F7FA] transition hover:border-[#4D8DFF] md:hidden"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -208,20 +207,20 @@ export function ScrollChrome() {
       {/* Mobile Floating Bottom App Dock */}
       <nav
         aria-label="Mobile quick dock"
-        className="fixed bottom-3 left-1/2 z-40 flex w-[min(94vw,400px)] -translate-x-1/2 items-center justify-between rounded-2xl border border-white/14 bg-[#090D16]/88 px-2 py-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.75)] backdrop-blur-2xl lg:hidden"
+        className="fixed bottom-3 left-1/2 z-40 flex w-[min(94vw,400px)] -translate-x-1/2 items-center justify-between rounded-2xl border border-[#292F3B] bg-[#11141B]/90 px-2 py-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.75)] backdrop-blur-2xl md:hidden"
         style={{ paddingBottom: "max(6px, env(safe-area-inset-bottom, 6px))" }}
       >
-        {MOBILE_DOCK_ITEMS.map((item) => {
+        {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
-          const active = activeId === item.href;
+          const active = activeId === item.sectionId;
           return (
             <a
               key={item.href}
               href={item.href}
-              className={`flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1.5 text-[10px] font-medium transition ${
+              className={`flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1.5 font-label text-[10px] font-semibold tracking-wider transition ${
                 active
-                  ? "bg-sky-400/15 text-sky-300"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-[#4D8DFF]/15 text-[#4D8DFF]"
+                  : "text-[#A8B0BD] hover:text-[#F5F7FA]"
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -239,24 +238,24 @@ export function ScrollChrome() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-[#040507]/96 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-50 bg-[#08090D]/96 backdrop-blur-2xl md:hidden"
           >
             <div className="flex h-full flex-col justify-between px-6 pb-10 pt-6">
               <div className="flex items-center justify-between">
-                <span className="font-display text-lg font-bold text-white">
-                  Bhaskar
+                <span className="font-display text-lg font-bold text-[#F5F7FA]">
+                  BHASKAR
                 </span>
                 <button
                   type="button"
                   aria-label="Close navigation menu"
                   onClick={() => setMenuOpen(false)}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.05] text-white"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#292F3B] bg-[#11141B] text-[#F5F7FA]"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
-              <nav aria-label="Mobile navigation" className="flex flex-col gap-1.5">
+              <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
                 {NAV_ITEMS.map((item, idx) => (
                   <motion.a
                     key={item.href}
@@ -264,22 +263,22 @@ export function ScrollChrome() {
                     onClick={() => setMenuOpen(false)}
                     initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.03 }}
-                    className="flex items-center justify-between border-b border-white/[0.07] py-3 font-display text-2xl font-semibold text-slate-200 transition hover:text-sky-300"
+                    transition={{ delay: idx * 0.04 }}
+                    className="flex items-center justify-between border-b border-[#292F3B] py-4 font-display text-2xl font-bold tracking-tight text-[#F5F7FA] transition hover:text-[#4D8DFF]"
                   >
                     <span>{item.label}</span>
-                    <span className="font-mono-label text-xs text-slate-500">
+                    <span className="font-label text-xs text-[#A8B0BD]">
                       0{idx + 1}
                     </span>
                   </motion.a>
                 ))}
               </nav>
 
-              <div className="space-y-3 border-t border-white/10 pt-5">
+              <div className="space-y-3 border-t border-[#292F3B] pt-5">
                 <a
                   href={`mailto:${PROFILE.email}`}
                   onClick={() => setMenuOpen(false)}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-sky-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#4D8DFF] px-5 py-3 font-label text-sm font-semibold text-[#08090D] transition hover:brightness-110"
                 >
                   {PROFILE.email}
                   <ArrowUpRight className="h-4 w-4" />

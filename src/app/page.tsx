@@ -9,13 +9,13 @@ import { InterestsAndVision } from "@/components/InterestsAndVision";
 import { ContactSection } from "@/components/ContactSection";
 
 const MARQUEE_ITEMS = [
-  "WhisperFlow AI",
   "Flowba",
+  "WhisperFlow AI",
   "ONLYUS",
   "BARMO",
   "Looplab",
   "Voice AI",
-  "Android & Web",
+  "Creative Tech",
 ];
 
 export default function HomePage() {
@@ -25,10 +25,9 @@ export default function HomePage() {
       <main>
         <HeroSection />
 
-        {/* Subtle kinetic brand marquee */}
         <div
           aria-hidden="true"
-          className="overflow-hidden border-b border-white/[0.08] bg-[#05070C] py-5 whitespace-nowrap"
+          className="overflow-hidden border-b border-[#292F3B] bg-[#08090D] py-5 whitespace-nowrap"
         >
           <div className="animate-marquee inline-flex items-center">
             {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map(
@@ -36,7 +35,7 @@ export default function HomePage() {
                 <span
                   key={`${item}-${idx}`}
                   className="mx-7 font-display text-2xl font-bold tracking-tight text-transparent sm:text-4xl"
-                  style={{ WebkitTextStroke: "1px rgba(148, 163, 184, 0.38)" }}
+                  style={{ WebkitTextStroke: "1px rgba(168, 176, 189, 0.38)" }}
                 >
                   {item}
                 </span>
@@ -47,9 +46,11 @@ export default function HomePage() {
 
         <CinemaShowcase />
         <AboutSection />
-        <SkillsSection />
         <ProjectsSection />
-        <JourneyAndExperiments />
+        <div id="lab">
+          <SkillsSection />
+          <JourneyAndExperiments />
+        </div>
         <InterestsAndVision />
         <ContactSection />
       </main>

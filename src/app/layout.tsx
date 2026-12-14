@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { PROFILE } from "@/data/portfolio";
 import { getSiteUrl } from "@/lib/site";
@@ -7,21 +7,21 @@ import { getSiteUrl } from "@/lib/site";
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
-  variable: "--font-display",
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
+const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-mono",
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -31,7 +31,7 @@ const SITE_DESCRIPTION =
   "Bhaskar is a 17-year-old student, independent builder, and young tech entrepreneur behind BARMO, building software and AI projects including Flowba (WhisperFlow AI), ONLYUS, and Looplab.";
 
 export const viewport: Viewport = {
-  themeColor: "#040507",
+  themeColor: "#08090D",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -148,9 +148,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${manrope.variable}`}
     >
-      <body className="min-h-screen bg-[#040507] text-[#F4F6FB] antialiased selection:bg-sky-400/25 selection:text-white">
+      <body className="min-h-screen bg-[#08090D] text-[#F5F7FA] antialiased selection:bg-[#4D8DFF]/30 selection:text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

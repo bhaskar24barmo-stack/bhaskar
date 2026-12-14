@@ -2,12 +2,14 @@ export interface ProjectItem {
   id: string;
   number: string;
   title: string;
+  categoryLabel: string;
   subtitle: string;
   status: string;
   statusTone: "active" | "live" | "vision";
   category: "ai" | "web" | "brand";
   summary: string;
   workingNow?: string;
+  plannedNote?: string;
   highlights: string[];
   stack: string[];
   primaryLink: { label: string; href: string };
@@ -49,12 +51,12 @@ export interface InterestItem {
 export const PROFILE = {
   name: "Bhaskar",
   age: 17,
-  title: "Student | AI Enthusiast | Independent Builder | Future Tech Entrepreneur",
-  badge: "17 · Student · Independent Builder",
-  headline: "Curious About AI. Driven to Build Big Things.",
+  title: "Young Tech Entrepreneur · Student · Independent Builder",
+  badge: "BHASKAR // BARMO",
+  heroHeadline: "Building Ideas Into Digital Experiences.",
   altHeadline: "17. Curious. Building the Future, One Idea at a Time.",
   description:
-    "17-year-old student & independent builder exploring AI, software, and digital products—turning bold ideas into real builds toward my own tech company.",
+    "I'm Bhaskar—a 17-year-old student and independent builder exploring AI, Android, and expressive web software. Under BARMO, I turn raw ideas into real products.",
   identityLine:
     "Young, curious, ambitious—obsessed with building things that make a difference.",
   manifestoStatement: "I don't want to just use the future. I want to help build it.",
@@ -106,19 +108,23 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "whisperflow",
     number: "01",
-    title: "WhisperFlow AI / Flowba",
-    subtitle: "Voice-First Android Assistant Concept",
-    status: "In Development",
+    title: "Flowba / WhisperFlow AI",
+    categoryLabel: "Voice AI · Android",
+    subtitle: "Intelligent Android Assistant Concept",
+    status: "Experimental · In Development",
     statusTone: "active",
     category: "ai",
     summary:
-      "Personal AI assistant living inside Android with a floating character and press-and-hold voice interaction.",
-    workingNow: "V1 sideload: floating character + hold-to-talk voice typing.",
+      "A voice-first personal AI assistant living inside Android—built around a floating interface and press-and-hold voice interaction.",
+    workingNow:
+      "Live V1 sideload build: floating character overlay + hold-to-talk voice typing.",
+    plannedNote:
+      "Planned (not live yet): customizable 3D character, translation, screen understanding, and hybrid on-device/cloud AI.",
     highlights: [
-      "Customizable 3D AI character",
-      "Voice typing & translation",
-      "Screen understanding",
-      "On-device + cloud AI",
+      "Floating assistant overlay",
+      "Hold-to-talk voice typing",
+      "Translation & speech AI (planned)",
+      "Screen understanding (planned)",
     ],
     stack: ["Kotlin", "Android", "Jetpack Compose", "AI & Speech APIs"],
     primaryLink: {
@@ -131,17 +137,18 @@ export const PROJECTS: ProjectItem[] = [
     id: "onlyus",
     number: "02",
     title: "ONLYUS",
+    categoryLabel: "Consumer Web · Product",
     subtitle: "Private Digital Space for Couples",
     status: "Live Site",
     statusTone: "live",
     category: "web",
     summary:
-      "A calm, intimate couples app built around connection, shared memories, and daily moments together.",
+      "An intimate couples experience focused on personal connection, shared memories, and daily moments without social feed noise.",
     highlights: [
-      "Days-together milestone & mood check-ins",
+      "Days-together milestone rhythm",
       "Interactive heartbeat pulse",
-      "Countdowns, date planner & bucket list",
-      "Shared notes & private journal",
+      "Date planner & bucket list",
+      "Private shared journal",
     ],
     stack: ["Web Experience", "Interactive UI", "Product Design"],
     primaryLink: {
@@ -154,18 +161,19 @@ export const PROJECTS: ProjectItem[] = [
     id: "barmo",
     number: "03",
     title: "BARMO",
+    categoryLabel: "Brand Ecosystem · Studio",
     subtitle: "Creative & Entrepreneurial Tech Brand",
     status: "Brand & Vision",
     statusTone: "vision",
     category: "brand",
     summary:
-      "My creative technology umbrella for AI, experimental software, and future-facing digital products.",
+      "My creative technology ecosystem exploring AI, experimental digital products, and the early foundation for a future company.",
     highlights: [
       "AI & experimental product lab",
-      "Human-centered creative software",
-      "Long-term company foundation",
+      "Creative software direction",
+      "Long-term company umbrella",
     ],
-    stack: ["AI Focus", "Product Vision", "Creative Dev"],
+    stack: ["AI Focus", "Product Vision", "Creative Development"],
     primaryLink: {
       label: "Visit BARMO",
       href: "https://barmo-mu.vercel.app/",
@@ -180,16 +188,17 @@ export const PROJECTS: ProjectItem[] = [
     id: "looplab",
     number: "04",
     title: "Looplab",
+    categoryLabel: "Open Library · Motion",
     subtitle: "Interactive Motion & 3D Design Library",
     status: "Live Site",
     statusTone: "live",
     category: "web",
     summary:
-      "Zero-dependency motion and 3D design library built for fast, expressive web interfaces.",
+      "A zero-dependency interactive motion and 3D design library built for fast, expressive creative frontend experimentation.",
     highlights: [
-      "Interactive motion & particle studies",
+      "Interactive motion primitives",
       "Brand-adaptive color themes",
-      "Drop-in zero-dependency script",
+      "Zero-dependency drop-in script",
     ],
     stack: ["JavaScript", "HTML / CSS", "Motion & 3D"],
     primaryLink: {
@@ -205,26 +214,30 @@ export const JOURNEY_STEPS: JourneyStep[] = [
     phase: "01",
     title: "Sparking Curiosity",
     period: "Foundation",
-    description: "Self-taught HTML, CSS, JavaScript, and Python through hands-on builds.",
+    description:
+      "Self-taught HTML, CSS, JavaScript, and Python through hands-on experiments.",
   },
   {
     phase: "02",
     title: "Mobile & Voice AI",
     period: "Exploration",
-    description: "Moved into Java, Kotlin, Jetpack Compose, and Whisper speech experiments.",
+    description:
+      "Moved into Java, Kotlin, Jetpack Compose, and Whisper speech pipelines.",
   },
   {
     phase: "03",
     title: "Shipping Live Builds",
     period: "Now · Age 17",
-    description: "Building WhisperFlow AI alongside ONLYUS, Looplab, and BARMO.",
+    description:
+      "Building Flowba / WhisperFlow AI alongside ONLYUS, BARMO, and Looplab.",
     active: true,
   },
   {
     phase: "04",
     title: "Tech Company",
     period: "Vision",
-    description: "Scaling AI experiments into a real, impactful technology company.",
+    description:
+      "Growing independent experiments into meaningful, large-scale digital products.",
   },
 ];
 
@@ -233,23 +246,26 @@ export const EXPERIMENTS: ExperimentItem[] = [
     id: "exp-voice",
     tag: "Voice AI",
     title: "Hold-to-Talk Floating Pipeline",
-    description: "Low-latency Android voice capture and transcription over any app.",
+    description:
+      "Low-latency Android voice capture and transcription over any active app.",
     focus: ["Kotlin", "Groq / Whisper"],
-    status: "Active",
+    status: "Experimental",
   },
   {
     id: "exp-3d",
-    tag: "3D & Motion",
-    title: "Interactive WebGL Systems",
-    description: "Touch-responsive 3D particle lattices and lightweight motion tools.",
-    focus: ["Three.js", "Looplab"],
+    tag: "Motion & WebGL",
+    title: "PBR Chrome & Glass Shaders",
+    description:
+      "Studio-lit reflective geometry and smooth scroll choreography without bloat.",
+    focus: ["Three.js", "GSAP"],
     status: "Iterating",
   },
   {
     id: "exp-ai-workflows",
     tag: "Product Lab",
     title: "Rapid AI Prototyping",
-    description: "Going from concept sketch to working UI with Antigravity & AI tools.",
+    description:
+      "Turning raw concepts into interactive products with Antigravity & AI tools.",
     focus: ["Antigravity", "Product UI"],
     status: "Daily",
   },
@@ -260,24 +276,24 @@ export const INTERESTS: InterestItem[] = [
     id: "ai",
     title: "Artificial Intelligence",
     subtitle: "Future Interface",
-    description: "Voice, reasoning, and multimodal software that feels alive.",
+    description: "Voice, reasoning, and software that feels genuinely intuitive.",
   },
   {
     id: "football",
     title: "Football",
     subtitle: "Pitch Mindset",
-    description: "Speed, vision, teamwork, and composure under pressure.",
+    description: "Vision, pace, teamwork, and composure under pressure.",
   },
   {
     id: "creativity",
     title: "Creative Tech",
-    subtitle: "Taste + Code",
-    description: "Typography, lighting, and 3D craft that make products memorable.",
+    subtitle: "Craft + Code",
+    description: "Editorial typography, lighting, and motion with intent.",
   },
   {
     id: "entrepreneurship",
     title: "Big Products",
     subtitle: "Founder Drive",
-    description: "Turning focused ideas into scalable tech companies.",
+    description: "Turning focused builds into enduring technology companies.",
   },
 ];
