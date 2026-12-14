@@ -24,11 +24,7 @@ export function HeroSection() {
   const imageY = useTransform(scrollYProgress, [0, 1], [0, 28]);
 
   return (
-    <section
-      ref={sectionRef}
-      id="top"
-      className="relative overflow-hidden border-b border-white/[0.07]"
-    >
+    <section ref={sectionRef} id="top" className="relative overflow-hidden">
       <div className="mx-auto grid max-w-5xl items-center gap-12 px-5 pb-20 pt-14 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:gap-14 md:py-28">
         <div>
           <motion.p
@@ -83,7 +79,7 @@ export function HeroSection() {
               whileHover={reduced ? undefined : { y: -2 }}
               whileTap={reduced ? undefined : { scale: 0.98 }}
               transition={{ duration: 0.18 }}
-              className="group inline-flex items-center gap-2 rounded-xl bg-blue-500 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-400"
+              className="group inline-flex items-center gap-2 rounded-xl bg-blue-500 px-5 py-3 text-sm font-medium text-white shadow-[0_6px_24px_rgba(59,130,246,0.28),inset_0_1px_0_0_rgba(255,255,255,0.25)] transition-colors hover:bg-blue-400"
             >
               See my work
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -94,14 +90,14 @@ export function HeroSection() {
               whileHover={reduced ? undefined : { y: -2 }}
               whileTap={reduced ? undefined : { scale: 0.98 }}
               transition={{ duration: 0.18 }}
-              className="inline-flex items-center rounded-xl border border-white/[0.12] bg-[#101012] px-5 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-white/25 hover:text-white"
+              className="inline-flex items-center rounded-xl border border-white/[0.1] bg-[#101012]/90 px-5 py-3 text-sm font-medium text-zinc-200 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-colors hover:border-white/25 hover:text-white"
             >
               Contact
             </motion.a>
           </motion.div>
         </div>
 
-        {/* Main Landing Page Portrait */}
+        {/* Main Landing Page Portrait with gallery framing */}
         <motion.div
           style={reduced ? undefined : { y: imageY }}
           initial={
@@ -113,22 +109,32 @@ export function HeroSection() {
           transition={{ duration: 0.8, delay: 0.12, ease: EASE }}
           className="mx-auto w-full max-w-[360px] md:max-w-none"
         >
-          <div className="relative aspect-[4/4.8] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#101012]">
+          <div className="group relative aspect-[4/4.8] overflow-hidden rounded-2xl border border-white/[0.09] bg-[#101012] shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
             <Image
               src="/assets/hero.jpg"
               alt="Monochrome portrait of Bhaskar"
               fill
               priority
               sizes="(max-width: 768px) 88vw, 380px"
-              className="object-cover object-top"
+              className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/40 via-transparent to-transparent"
+              className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/[0.08]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/45 via-transparent to-transparent"
             />
           </div>
         </motion.div>
       </div>
+
+      {/* Feathered section hairline divider */}
+      <div
+        aria-hidden="true"
+        className="mx-auto h-px max-w-5xl bg-gradient-to-r from-transparent via-white/[0.1] to-transparent"
+      />
     </section>
   );
 }

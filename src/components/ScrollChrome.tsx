@@ -67,7 +67,6 @@ export function ScrollChrome() {
 
   return (
     <>
-      {/* Silky spring-damped scroll progress bar */}
       {!reduced && (
         <motion.div
           aria-hidden="true"
@@ -77,21 +76,25 @@ export function ScrollChrome() {
       )}
 
       <header
-        className={`sticky top-0 z-40 transition-colors duration-300 ${
+        className={`sticky top-0 z-40 transition-all duration-300 ${
           scrolled
-            ? "border-b border-white/[0.08] bg-[#09090B]/85 backdrop-blur-xl"
-            : "border-b border-transparent bg-[#09090B]/60 backdrop-blur-md"
+            ? "bg-[#09090B]/80 backdrop-blur-xl"
+            : "bg-[#09090B]/45 backdrop-blur-md"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-6">
           <a
             href="#top"
-            className="text-sm font-semibold tracking-tight text-white"
+            className="flex items-center gap-2 text-sm font-semibold tracking-tight text-white transition-opacity hover:opacity-90"
           >
-            Bhaskar
+            <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
+            <span>Bhaskar</span>
           </a>
 
-          <nav aria-label="Primary" className="hidden items-center gap-1 sm:flex">
+          <nav
+            aria-label="Primary"
+            className="hidden items-center gap-1 rounded-full border border-white/[0.07] bg-white/[0.02] p-1 sm:flex"
+          >
             {LINKS.map((link) => {
               const isActive = active === link.id;
               return (
@@ -112,7 +115,7 @@ export function ScrollChrome() {
                         stiffness: 380,
                         damping: 32,
                       }}
-                      className="absolute inset-0 -z-10 rounded-full bg-white/[0.08]"
+                      className="absolute inset-0 -z-10 rounded-full bg-white/[0.09] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]"
                     />
                   )}
                   {link.label}
@@ -123,7 +126,7 @@ export function ScrollChrome() {
 
           <a
             href="#contact"
-            className="hidden rounded-full border border-white/[0.1] px-3.5 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-white/25 hover:text-white sm:inline-flex"
+            className="hidden rounded-full border border-white/[0.1] bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-zinc-300 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition hover:border-white/25 hover:bg-white/[0.06] hover:text-white sm:inline-flex"
           >
             Get in touch
           </a>
@@ -139,6 +142,14 @@ export function ScrollChrome() {
           </button>
         </div>
 
+        {/* Feathered bottom hairline on scroll */}
+        <div
+          aria-hidden="true"
+          className={`h-px w-full bg-gradient-to-r from-transparent via-white/[0.1] to-transparent transition-opacity duration-300 ${
+            scrolled ? "opacity-100" : "opacity-0"
+          }`}
+        />
+
         <AnimatePresence>
           {open && (
             <motion.nav
@@ -147,7 +158,7 @@ export function ScrollChrome() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.22, ease: "easeOut" }}
-              className="overflow-hidden border-t border-white/[0.08] bg-[#09090B] px-5 sm:hidden"
+              className="overflow-hidden border-t border-white/[0.08] bg-[#09090B]/95 px-5 backdrop-blur-xl sm:hidden"
             >
               <div className="flex flex-col gap-1 py-4">
                 {LINKS.map((link) => (

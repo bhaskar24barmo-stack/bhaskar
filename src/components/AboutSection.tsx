@@ -27,7 +27,7 @@ export function AboutSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative overflow-hidden border-b border-white/[0.07] py-20 sm:py-28"
+      className="relative overflow-hidden py-20 sm:py-28"
     >
       <div className="mx-auto grid max-w-5xl items-center gap-12 px-5 sm:px-6 md:grid-cols-[0.82fr_1.18fr] md:gap-16">
         {/* Second Photo: Black-and-white portrait with hand */}
@@ -46,18 +46,22 @@ export function AboutSection() {
           transition={{ duration: 0.75, ease: EASE }}
           className="mx-auto w-full max-w-[340px] md:max-w-none"
         >
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#101012]">
+          <div className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/[0.09] bg-[#101012] shadow-[0_24px_70px_rgba(0,0,0,0.6)]">
             <Image
               src="/assets/about.jpg"
               alt="Black and white portrait of Bhaskar in a blazer"
               fill
               loading="lazy"
               sizes="(max-width: 768px) 88vw, 360px"
-              className="object-cover object-top"
+              className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/35 via-transparent to-transparent"
+              className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/[0.08]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/40 via-transparent to-transparent"
             />
           </div>
         </motion.div>
@@ -83,7 +87,7 @@ export function AboutSection() {
               {PROFILE.facts.map((fact) => (
                 <div
                   key={fact.label}
-                  className="rounded-xl border border-white/[0.08] bg-[#101012]/80 p-4 backdrop-blur-sm transition-colors hover:border-white/[0.16]"
+                  className="rounded-xl border border-white/[0.08] bg-[#101012]/80 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-sm transition-colors hover:border-white/[0.18]"
                 >
                   <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
                     {fact.label}
@@ -101,7 +105,7 @@ export function AboutSection() {
               {PROFILE.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-lg border border-white/[0.08] bg-[#101012] px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white/20 hover:text-white"
+                  className="rounded-lg border border-white/[0.08] bg-[#101012]/85 px-3 py-1.5 text-xs font-medium text-zinc-300 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] transition-colors hover:border-white/20 hover:bg-white/[0.06] hover:text-white"
                 >
                   {skill}
                 </span>
@@ -110,6 +114,12 @@ export function AboutSection() {
           </Reveal>
         </div>
       </div>
+
+      {/* Feathered section hairline divider */}
+      <div
+        aria-hidden="true"
+        className="mx-auto mt-20 h-px max-w-5xl bg-gradient-to-r from-transparent via-white/[0.1] to-transparent sm:mt-28"
+      />
     </section>
   );
 }
