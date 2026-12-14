@@ -1,25 +1,9 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight, Play } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
-
-const ParticleField = dynamic(
-  () => import("@/components/ParticleField").then((m) => m.ParticleField),
-  { ssr: false }
-);
-
-const Interactive3DCore = dynamic(
-  () => import("@/components/Interactive3DCore").then((m) => m.Interactive3DCore),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="h-[280px] w-full animate-pulse rounded-3xl border border-white/10 bg-[#0A1120] sm:h-[320px]" />
-    ),
-  }
-);
 
 export function HeroSection() {
   const shouldReduceMotion = useReducedMotion();
@@ -29,10 +13,10 @@ export function HeroSection() {
       id="top"
       className="relative flex min-h-screen items-center overflow-hidden border-b border-white/[0.08] bg-[#040507] pb-14 pt-24 sm:pb-16 sm:pt-28"
     >
-      {/* Architectural grid + ambient rim light */}
+      {/* Clean architectural grid + subtle rim glow */}
       <div
         aria-hidden="true"
-        className="bg-cinema-grid pointer-events-none absolute inset-0 opacity-65"
+        className="bg-cinema-grid pointer-events-none absolute inset-0 opacity-60"
       />
       <div
         aria-hidden="true"
@@ -43,11 +27,8 @@ export function HeroSection() {
         className="pointer-events-none absolute -right-24 bottom-8 h-[420px] w-[420px] rounded-full bg-indigo-500/14 blur-[140px]"
       />
 
-      {/* Ambient 3D Particle Field */}
-      <ParticleField />
-
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 lg:px-8">
-        {/* Left Identity Column — crisp & minimal text */}
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12 lg:px-8">
+        {/* Left Identity Column */}
         <div>
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
@@ -74,7 +55,7 @@ export function HeroSection() {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.1 }}
-            className="font-display text-[clamp(2.35rem,6vw,4.5rem)] font-bold leading-[1.01] tracking-[-0.035em] text-white"
+            className="font-display text-[clamp(2.4rem,6vw,4.6rem)] font-bold leading-[1.01] tracking-[-0.035em] text-white"
           >
             Curious About{" "}
             <span className="bg-gradient-to-r from-sky-300 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
@@ -96,7 +77,7 @@ export function HeroSection() {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.24 }}
-            className="mt-6 flex flex-wrap items-center gap-3"
+            className="mt-7 flex flex-wrap items-center gap-3"
           >
             <a
               href="#projects"
@@ -115,25 +96,47 @@ export function HeroSection() {
             </a>
           </motion.div>
 
-          {/* Compact 3D Interactive Core directly reachable on mobile & desktop */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="mt-7 lg:hidden"
+            initial={shouldReduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.65, delay: 0.34 }}
+            className="mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-white/[0.08] pt-5"
           >
-            <Interactive3DCore compact />
+            <div>
+              <p className="font-mono-label text-[10px] uppercase tracking-wider text-slate-500">
+                Focus
+              </p>
+              <p className="mt-1 text-xs font-medium text-slate-200 sm:text-sm">
+                Voice AI &amp; Android
+              </p>
+            </div>
+            <div>
+              <p className="font-mono-label text-[10px] uppercase tracking-wider text-slate-500">
+                Building
+              </p>
+              <p className="mt-1 text-xs font-medium text-slate-200 sm:text-sm">
+                WhisperFlow AI
+              </p>
+            </div>
+            <div>
+              <p className="font-mono-label text-[10px] uppercase tracking-wider text-slate-500">
+                Goal
+              </p>
+              <p className="mt-1 text-xs font-medium text-slate-200 sm:text-sm">
+                Tech Company
+              </p>
+            </div>
           </motion.div>
         </div>
 
-        {/* Right Stage: Portrait + Desktop 3D Interactive Switcher */}
+        {/* Right Portrait Stage */}
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto w-full max-w-[440px]"
         >
-          <div className="relative aspect-[4/4.6] w-full overflow-hidden rounded-3xl border border-white/10 bg-[#0B0D14] shadow-[0_24px_80px_rgba(0,0,0,0.7)]">
+          <div className="relative aspect-[4/4.8] w-full overflow-hidden rounded-3xl border border-white/10 bg-[#0B0D14] shadow-[0_24px_80px_rgba(0,0,0,0.7)]">
             <Image
               src="/assets/hero.jpg"
               alt="Monochrome studio portrait of Bhaskar, young tech entrepreneur and independent builder"
@@ -161,11 +164,6 @@ export function HeroSection() {
                 Building
               </span>
             </div>
-          </div>
-
-          {/* Desktop Interactive 3D Lab Card */}
-          <div className="mt-5 hidden lg:block">
-            <Interactive3DCore compact />
           </div>
         </motion.div>
       </div>
