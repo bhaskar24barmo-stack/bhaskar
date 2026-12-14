@@ -1,7 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import {
+  Menu,
+  X,
+  ArrowUpRight,
+  Home,
+  Film,
+  Layers,
+  FlaskConical,
+  Mail,
+} from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { PROFILE } from "@/data/portfolio";
 
@@ -16,9 +25,17 @@ const NAV_ITEMS = [
   { label: "Contact", href: "#contact" },
 ];
 
+const MOBILE_DOCK_ITEMS = [
+  { label: "Home", href: "#top", icon: Home },
+  { label: "Reel", href: "#reel", icon: Film },
+  { label: "Projects", href: "#projects", icon: Layers },
+  { label: "Lab", href: "#experiments", icon: FlaskConical },
+  { label: "Contact", href: "#contact", icon: Mail },
+];
+
 export function ScrollChrome() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>("");
+  const [activeId, setActiveId] = useState<string>("#top");
   const [scrolled, setScrolled] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
@@ -31,7 +48,8 @@ export function ScrollChrome() {
       ticking = false;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      const progress =
+        docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
       if (barRef.current) {
         barRef.current.style.transform = `scaleX(${progress})`;
       }
@@ -51,9 +69,10 @@ export function ScrollChrome() {
   }, []);
 
   useEffect(() => {
-    const sections = NAV_ITEMS.map((item) =>
-      document.getElementById(item.href.slice(1))
-    ).filter((el): el is HTMLElement => Boolean(el));
+    const ids = ["top", ...NAV_ITEMS.map((item) => item.href.slice(1))];
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
 
     if (sections.length === 0) return;
 
@@ -123,7 +142,7 @@ export function ScrollChrome() {
         style={{ transform: "scaleX(0)" }}
       />
 
-      {/* Sticky navigation */}
+      {/* Sticky header */}
       <header
         className={`fixed left-0 right-0 top-0 z-40 transition-all duration-300 ${
           scrolled
@@ -140,8 +159,8 @@ export function ScrollChrome() {
               <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-sky-400 to-indigo-400 shadow-[0_0_12px_rgba(56,189,248,0.8)]" />
             </span>
             <span className="font-display">Bhaskar</span>
-            <span className="hidden rounded-full border border-sky-400/25 bg-sky-400/10 px-2 py-0.5 font-mono-label text-[10px] font-medium uppercase tracking-wider text-sky-300 sm:inline-block">
-              17 · Builder
+            <span className="rounded-full border border-sky-400/25 bg-sky-400/10 px-2 py-0.5 font-mono-label text-[10px] font-medium uppercase tracking-wider text-sky-300">
+              17 · AI
             </span>
           </a>
 
@@ -164,7 +183,7 @@ export function ScrollChrome() {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <a
               href={`mailto:${PROFILE.email}`}
               className="hidden items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-400/10 px-4 py-1.5 text-xs font-semibold text-sky-200 transition hover:border-sky-400/60 hover:bg-sky-400/20 sm:inline-flex"
@@ -186,6 +205,32 @@ export function ScrollChrome() {
         </div>
       </header>
 
+      {/* Mobile Floating Bottom App Dock */}
+      <nav
+        aria-label="Mobile quick dock"
+        className="fixed bottom-3 left-1/2 z-40 flex w-[min(94vw,400px)] -translate-x-1/2 items-center justify-between rounded-2xl border border-white/14 bg-[#090D16]/88 px-2 py-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.75)] backdrop-blur-2xl lg:hidden"
+        style={{ paddingBottom: "max(6px, env(safe-area-inset-bottom, 6px))" }}
+      >
+        {MOBILE_DOCK_ITEMS.map((item) => {
+          const Icon = item.icon;
+          const active = activeId === item.href;
+          return (
+            <a
+              key={item.href}
+              href={item.href}
+              className={`flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1.5 text-[10px] font-medium transition ${
+                active
+                  ? "bg-sky-400/15 text-sky-300"
+                  : "text-slate-400 hover:text-white"
+              }`}
+            >
+              <Icon className="h-4 w-4" />
+              <span>{item.label}</span>
+            </a>
+          );
+        })}
+      </nav>
+
       {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {menuOpen && (
@@ -194,10 +239,24 @@ export function ScrollChrome() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-30 bg-[#040507]/95 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-50 bg-[#040507]/96 backdrop-blur-2xl lg:hidden"
           >
-            <div className="flex h-full flex-col justify-between px-6 pb-10 pt-24">
-              <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
+            <div className="flex h-full flex-col justify-between px-6 pb-10 pt-6">
+              <div className="flex items-center justify-between">
+                <span className="font-display text-lg font-bold text-white">
+                  Bhaskar
+                </span>
+                <button
+                  type="button"
+                  aria-label="Close navigation menu"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.05] text-white"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <nav aria-label="Mobile navigation" className="flex flex-col gap-1.5">
                 {NAV_ITEMS.map((item, idx) => (
                   <motion.a
                     key={item.href}
@@ -206,7 +265,7 @@ export function ScrollChrome() {
                     initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: idx * 0.03 }}
-                    className="flex items-center justify-between border-b border-white/[0.07] py-3.5 font-display text-2xl font-semibold text-slate-200 transition hover:text-sky-300"
+                    className="flex items-center justify-between border-b border-white/[0.07] py-3 font-display text-2xl font-semibold text-slate-200 transition hover:text-sky-300"
                   >
                     <span>{item.label}</span>
                     <span className="font-mono-label text-xs text-slate-500">
@@ -216,10 +275,7 @@ export function ScrollChrome() {
                 ))}
               </nav>
 
-              <div className="space-y-3 border-t border-white/10 pt-6">
-                <p className="font-mono-label text-xs uppercase tracking-widest text-slate-400">
-                  Direct Contact
-                </p>
+              <div className="space-y-3 border-t border-white/10 pt-5">
                 <a
                   href={`mailto:${PROFILE.email}`}
                   onClick={() => setMenuOpen(false)}

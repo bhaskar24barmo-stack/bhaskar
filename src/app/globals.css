@@ -50,7 +50,6 @@ h4,
   color: #f8fafc;
 }
 
-/* Subtle architectural grid overlay */
 .bg-cinema-grid {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
@@ -58,13 +57,20 @@ h4,
   background-size: 64px 64px;
 }
 
-/* Subtle cinema film-grain overlay for video theater & dark surfaces */
 .film-grain {
   background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
   background-size: 24px 24px;
 }
 
-/* Marquee animation */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @keyframes marquee-scroll {
   from {
     transform: translateX(0);

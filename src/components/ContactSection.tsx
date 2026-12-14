@@ -14,7 +14,7 @@ export function ContactSection() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Fallback ignored if clipboard unavailable
+      // Clipboard fallback ignored
     }
   };
 
@@ -22,21 +22,21 @@ export function ContactSection() {
     <>
       <section
         id="contact"
-        className="relative border-b border-white/[0.08] bg-[#06080E] py-20 sm:py-28"
+        className="relative border-b border-white/[0.08] bg-[#06080E] py-16 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-end">
+            <div className="grid gap-8 lg:grid-cols-[1fr_1.08fr] lg:items-end">
               <div>
                 <p className="font-mono-label text-xs uppercase tracking-[0.2em] text-sky-300">
-                  09 // Contact &amp; Collaboration
+                  09 // Contact
                 </p>
-                <h2 className="mt-3 font-display text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl">
-                  Have an Idea? Let&apos;s Build Something Meaningful.
+                <h2 className="mt-2 font-display text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl">
+                  Let&apos;s Build Something.
                 </h2>
-                <p className="mt-4 max-w-md text-base leading-relaxed text-slate-300">
-                  Always open to connecting with fellow builders, engineers,
-                  designers, and curious minds exploring AI and product craft.
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-300 sm:text-base">
+                  Open to connecting with fellow builders, engineers, and AI
+                  curious minds.
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -70,13 +70,13 @@ export function ContactSection() {
               <div className="divide-y divide-white/[0.08] rounded-3xl border border-white/[0.09] bg-[#0B0E16]">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="group flex items-center justify-between gap-4 p-6 transition hover:bg-white/[0.03]"
+                  className="group flex items-center justify-between gap-4 p-5 transition hover:bg-white/[0.03] sm:p-6"
                 >
                   <div>
-                    <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                    <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-slate-400">
                       Email
                     </p>
-                    <p className="mt-1 font-display text-lg font-semibold text-white transition group-hover:text-sky-300 sm:text-2xl">
+                    <p className="mt-1 font-display text-base font-semibold text-white transition group-hover:text-sky-300 sm:text-2xl">
                       {PROFILE.email}
                     </p>
                   </div>
@@ -87,13 +87,13 @@ export function ContactSection() {
                   href={PROFILE.github}
                   target="_blank"
                   rel="me noopener noreferrer"
-                  className="group flex items-center justify-between gap-4 p-6 transition hover:bg-white/[0.03]"
+                  className="group flex items-center justify-between gap-4 p-5 transition hover:bg-white/[0.03] sm:p-6"
                 >
                   <div>
-                    <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                    <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-slate-400">
                       GitHub
                     </p>
-                    <p className="mt-1 font-display text-lg font-semibold text-white transition group-hover:text-sky-300 sm:text-2xl">
+                    <p className="mt-1 font-display text-base font-semibold text-white transition group-hover:text-sky-300 sm:text-2xl">
                       {PROFILE.githubHandle}
                     </p>
                   </div>
@@ -104,13 +104,13 @@ export function ContactSection() {
                   href={PROFILE.instagram}
                   target="_blank"
                   rel="me noopener noreferrer"
-                  className="group flex items-center justify-between gap-4 p-6 transition hover:bg-white/[0.03]"
+                  className="group flex items-center justify-between gap-4 p-5 transition hover:bg-white/[0.03] sm:p-6"
                 >
                   <div>
-                    <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                    <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-slate-400">
                       Instagram
                     </p>
-                    <p className="mt-1 font-display text-lg font-semibold text-white transition group-hover:text-sky-300 sm:text-2xl">
+                    <p className="mt-1 font-display text-base font-semibold text-white transition group-hover:text-sky-300 sm:text-2xl">
                       {PROFILE.instagramHandle}
                     </p>
                   </div>
@@ -122,7 +122,7 @@ export function ContactSection() {
         </div>
       </section>
 
-      <footer className="bg-[#040507] py-10 text-sm text-slate-400">
+      <footer className="bg-[#040507] pb-24 pt-10 text-sm text-slate-400 lg:pb-10">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-5 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>
             <p className="font-display font-bold text-white">
@@ -132,7 +132,8 @@ export function ContactSection() {
               </span>
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              © {new Date().getFullYear()} {PROFILE.name}. {PROFILE.closingStatement}
+              © {new Date().getFullYear()} {PROFILE.name}.{" "}
+              {PROFILE.closingStatement}
             </p>
           </div>
 
