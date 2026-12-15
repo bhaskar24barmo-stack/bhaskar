@@ -12,8 +12,12 @@ export function AboutSection() {
     >
       <div className="mx-auto grid max-w-5xl items-center gap-12 px-5 sm:px-6 md:grid-cols-[0.82fr_1.18fr] md:gap-16">
         <Reveal>
-          <div className="mx-auto w-full max-w-[340px] md:max-w-none">
-            <div className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/[0.09] bg-[#101012] shadow-[0_24px_70px_rgba(0,0,0,0.6)]">
+          <div className="relative mx-auto w-full max-w-[340px] md:max-w-none">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-br from-blue-500/12 via-transparent to-indigo-500/12 opacity-70 blur-2xl"
+            />
+            <div className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/[0.11] bg-[#101012] shadow-[0_24px_70px_rgba(0,0,0,0.65),inset_0_1px_0_0_rgba(255,255,255,0.1)] transition-colors duration-500 hover:border-white/[0.2]">
               <Image
                 src="/assets/about.jpg"
                 alt="Black and white portrait of Bhaskar Reddy adjusting his dark blazer"
@@ -21,7 +25,7 @@ export function AboutSection() {
                 loading="lazy"
                 quality={85}
                 sizes="(max-width: 768px) 340px, 360px"
-                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transform-none"
+                className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transform-none"
               />
               <div
                 aria-hidden="true"
@@ -60,8 +64,12 @@ export function AboutSection() {
               {PROFILE.facts.map((fact) => (
                 <div
                   key={fact.label}
-                  className="rounded-xl border border-white/[0.08] bg-[#101012]/80 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-sm transition-colors hover:border-white/[0.18]"
+                  className="group relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#101012]/85 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-white/[0.2] motion-reduce:transform-none"
                 >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none"
+                  />
                   <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
                     {fact.label}
                   </p>
@@ -81,8 +89,12 @@ export function AboutSection() {
               {PROFILE.technologies.map((tech) => (
                 <li
                   key={tech}
-                  className="rounded-lg border border-white/[0.08] bg-[#101012]/85 px-3 py-1.5 text-xs font-medium text-zinc-300 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] transition-colors hover:border-white/20 hover:bg-white/[0.06] hover:text-white"
+                  className="group inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#101012]/85 px-3 py-1.5 text-xs font-medium text-zinc-300 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400/35 hover:bg-blue-500/[0.08] hover:text-white motion-reduce:transform-none"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="h-1 w-1 rounded-full bg-blue-400/70 transition-colors group-hover:bg-blue-300"
+                  />
                   {tech}
                 </li>
               ))}

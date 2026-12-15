@@ -92,10 +92,10 @@ export function ScrollChrome() {
       />
 
       <header
-        className={`sticky top-0 z-40 transition-colors duration-300 ${
+        className={`sticky top-0 z-40 transition-all duration-300 ${
           scrolled
-            ? "bg-[#09090B]/85 backdrop-blur-xl"
-            : "bg-[#09090B]/55 backdrop-blur-md"
+            ? "bg-[#09090B]/88 shadow-[0_8px_30px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+            : "bg-[#09090B]/50 backdrop-blur-md"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-6">
@@ -121,10 +121,10 @@ export function ScrollChrome() {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ${
                     isActive
-                      ? "bg-white/[0.1] text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]"
-                      : "text-zinc-400 hover:text-white"
+                      ? "bg-white/[0.11] text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)]"
+                      : "text-zinc-400 hover:bg-white/[0.04] hover:text-white"
                   }`}
                 >
                   {link.label}
@@ -165,7 +165,7 @@ export function ScrollChrome() {
         {open && (
           <nav
             aria-label="Mobile"
-            className="border-t border-white/[0.08] bg-[#09090B]/95 px-5 backdrop-blur-xl sm:hidden"
+            className="animate-menu-in border-t border-white/[0.08] bg-[#09090B]/95 px-5 backdrop-blur-xl sm:hidden"
           >
             <div className="flex flex-col gap-1 py-4">
               {LINKS.map((link) => (

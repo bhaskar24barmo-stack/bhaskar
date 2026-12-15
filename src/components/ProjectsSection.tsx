@@ -6,10 +6,10 @@ import { Reveal } from "@/components/Reveal";
 
 function ProjectCard({ project }: { project: ProjectItem }) {
   return (
-    <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#101012]/85 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07),0_16px_40px_rgba(0,0,0,0.4)] backdrop-blur-sm transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-white/[0.18] motion-reduce:transform-none sm:p-5">
+    <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#101012]/85 p-4 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07),0_16px_40px_rgba(0,0,0,0.45)] backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-white/[0.2] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_24px_60px_rgba(0,0,0,0.6)] motion-reduce:transform-none sm:p-5">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px origin-center scale-x-0 bg-gradient-to-r from-transparent via-blue-400/70 to-transparent transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 motion-reduce:transform-none motion-reduce:transition-none"
       />
 
       <div>
@@ -21,7 +21,11 @@ function ProjectCard({ project }: { project: ProjectItem }) {
             loading="lazy"
             quality={85}
             sizes="(max-width: 768px) 92vw, 460px"
-            className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transform-none"
+            className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] motion-reduce:transform-none"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/45 via-transparent to-transparent"
           />
           <div
             aria-hidden="true"
@@ -57,8 +61,9 @@ function ProjectCard({ project }: { project: ProjectItem }) {
           {project.summary}
         </p>
 
-        <p className="mt-2.5 text-xs font-medium text-blue-300">
-          Outcome: <span className="text-zinc-300">{project.outcome}</span>
+        <p className="mt-3 flex items-center gap-2 rounded-lg border border-white/[0.06] bg-white/[0.025] px-3 py-1.5 text-xs font-medium text-blue-300">
+          <span>Outcome:</span>
+          <span className="text-zinc-200">{project.outcome}</span>
         </p>
       </div>
 
@@ -67,7 +72,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
           {project.tags.slice(0, 3).map((tag) => (
             <li
               key={tag}
-              className="rounded-md border border-white/[0.07] bg-[#09090B]/90 px-2.5 py-1 text-xs text-zinc-300"
+              className="rounded-md border border-white/[0.07] bg-[#09090B]/90 px-2.5 py-1 text-xs text-zinc-300 transition-colors hover:border-white/[0.16] hover:text-zinc-100"
             >
               {tag}
             </li>
@@ -81,7 +86,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Visit ${project.title} live website`}
-              className="group/btn inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.2)] transition-colors hover:bg-blue-500 active:scale-[0.98]"
+              className="btn-shine group/btn inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white shadow-[0_4px_14px_rgba(37,99,235,0.28),inset_0_1px_0_0_rgba(255,255,255,0.2)] transition-all duration-200 hover:bg-blue-500 active:scale-[0.98]"
             >
               Visit
               <ArrowUpRight
@@ -110,9 +115,15 @@ function ProjectCard({ project }: { project: ProjectItem }) {
           <Link
             href={`/projects/${project.slug}`}
             aria-label={`Read ${project.title} case study`}
-            className="ml-auto text-xs font-medium text-blue-400 transition-colors hover:text-blue-300"
+            className="group/link ml-auto inline-flex items-center gap-1 text-xs font-medium text-blue-400 transition-colors hover:text-blue-300"
           >
-            Case study →
+            Case study
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform duration-200 group-hover/link:translate-x-0.5 motion-reduce:transform-none"
+            >
+              →
+            </span>
           </Link>
         </div>
       </div>
@@ -152,8 +163,12 @@ export function ProjectsSection() {
         <Reveal delay={0.1}>
           <div
             id="barmo"
-            className="mt-10 flex flex-col justify-between gap-5 rounded-2xl border border-white/[0.08] bg-[#101012]/80 p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-sm sm:flex-row sm:items-center sm:p-7"
+            className="group relative mt-10 flex flex-col justify-between gap-5 overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-[#11141C]/90 via-[#101012]/85 to-[#0D1018]/90 p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_18px_45px_rgba(0,0,0,0.45)] backdrop-blur-sm transition-colors duration-300 hover:border-white/[0.18] sm:flex-row sm:items-center sm:p-7"
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px origin-center scale-x-0 bg-gradient-to-r from-transparent via-blue-400/60 to-transparent transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 motion-reduce:transform-none motion-reduce:transition-none"
+            />
             <div className="max-w-2xl">
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-blue-400">
                 {PROFILE.barmo.subtitle}
@@ -170,7 +185,7 @@ export function ProjectsSection() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit BARMO studio website"
-              className="group/btn inline-flex shrink-0 items-center gap-1 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.2)] transition-colors hover:bg-blue-500 active:scale-[0.98]"
+              className="btn-shine group/btn inline-flex shrink-0 items-center gap-1 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white shadow-[0_4px_14px_rgba(37,99,235,0.28),inset_0_1px_0_0_rgba(255,255,255,0.2)] transition-all duration-200 hover:bg-blue-500 active:scale-[0.98]"
             >
               Visit BARMO
               <ArrowUpRight

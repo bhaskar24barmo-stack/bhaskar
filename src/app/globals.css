@@ -58,11 +58,45 @@ button:focus-visible,
 @keyframes hero-fade-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 16px, 0);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.85);
+    opacity: 0;
   }
 }
 
@@ -114,19 +148,35 @@ button:focus-visible,
 }
 
 .animate-page-fade {
-  animation: page-fade 0.35s ease-out both;
+  animation: page-fade 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-hero-line {
-  animation: hero-line-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-line-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
 }
 
 .animate-hero-line-delay {
-  animation: hero-line-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  animation: hero-line-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
 }
 
 .animate-hero-fade {
-  animation: hero-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  animation: hero-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.animate-hero-fade-delay {
+  animation: hero-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+
+.animate-hero-card {
+  animation: hero-card-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+.animate-menu-in {
+  animation: menu-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 .animate-wall-drift {
@@ -145,6 +195,31 @@ button:focus-visible,
   animation: wall-beam 16s ease-in-out infinite;
 }
 
+/* Tactile specular sweep on primary CTA buttons */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 100%
+  );
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-shine:hover::after {
+  transform: translateX(110%) skewX(-18deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -153,10 +228,17 @@ button:focus-visible,
   .animate-hero-line,
   .animate-hero-line-delay,
   .animate-hero-fade,
+  .animate-hero-fade-delay,
+  .animate-hero-card,
+  .animate-menu-in,
+  .animate-pulse-dot,
   .animate-wall-drift,
   .animate-wall-drift-slow,
   .animate-wall-drift-reverse,
   .animate-wall-beam {
     animation: none !important;
+  }
+  .btn-shine::after {
+    display: none;
   }
 }
