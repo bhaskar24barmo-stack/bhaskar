@@ -49,7 +49,7 @@ export const PROFILE = {
     "I'm an AI Builder and App Developer interested in creating useful digital products and exploring emerging technologies.",
     "My journey is driven by curiosity and a desire to turn ideas into working software.",
     "I work on different types of projects, from voice-first AI applications and Android software to web products, developer tools and creative technology experiments.",
-    "Some of my projects include Flowba (formerly WhisperFlow AI), ONLYUS, Looplab and Voice CRM. I also use BARMO as my creative technology identity for exploring new ideas and products.",
+    "Some of my projects include Flowba, ONLYUS, Looplab and Voice CRM. I also use BARMO as my creative technology identity for exploring new ideas and products.",
     "I enjoy experimenting with technologies, learning through practical development and continuously improving the products I build.",
     "For me, the best way to understand technology is to build something with it.",
     "I believe in learning by building, experimenting and sharing the journey.",
@@ -98,20 +98,21 @@ export const PROJECTS: ProjectItem[] = [
     slug: "flowba",
     number: "01",
     title: "Flowba",
-    officialName: "Flowba (formerly WhisperFlow AI)",
+    officialName: "Flowba",
     category: "AI Application / Android / Voice AI",
     status: "V1 live, more coming",
     isPrimaryStatus: true,
     featuredOnHome: true,
     summary:
-      "Flowba (formerly WhisperFlow AI) is a voice-first Android companion for hands-free speech input and AI conversations.",
-    outcome: "TODO: add metric/result",
+      "Flowba (also WhisperFlow AI) is a voice-first Android companion for hands-free speech input and AI conversations.",
+    // TODO: add real metric
+    outcome: "V1 live on Android",
     problem:
       "Typing and switching between applications can interrupt a user's workflow. Flowba explores a voice-first interface that works directly over Android apps.",
     purpose:
       "To explore how voice interaction and artificial intelligence can make everyday mobile workflows more natural and convenient.",
     overview:
-      "Flowba (formerly WhisperFlow AI) is a privacy-first native Android voice companion built with Kotlin and Jetpack Compose, paired with a Next.js App Router backend and Supabase Postgres schema. It explores floating radial controls, hold-to-talk speech-to-text, Talk mode conversations, and cross-app text insertion.",
+      "Flowba is a privacy-first native Android voice companion built with Kotlin and Jetpack Compose, paired with a Next.js App Router backend and Supabase Postgres schema. It explores floating radial controls, hold-to-talk speech-to-text, Talk mode conversations, and cross-app text insertion.",
     features: [
       "Floating assistant interface with hold-to-talk speech input",
       "Cross-app speech-to-text dictation powered by Groq Whisper via backend API",
@@ -150,7 +151,8 @@ export const PROJECTS: ProjectItem[] = [
     featuredOnHome: true,
     summary:
       "ONLYUS is a private digital space for couples built around shared memories and a focused two-person experience.",
-    outcome: "TODO: add metric/result",
+    // TODO: add real metric
+    outcome: "Live web app",
     problem:
       "Many social platforms are built around public feeds, followers, and noise rather than private connection between two people.",
     purpose:
@@ -193,7 +195,8 @@ export const PROJECTS: ProjectItem[] = [
     featuredOnHome: true,
     summary:
       "BARMO is Bhaskar Reddy's creative technology brand exploring AI experiments, digital products, and new ideas.",
-    outcome: "TODO: add metric/result",
+    // TODO: add real metric
+    outcome: "Creative tech studio brand",
     problem:
       "Independent software experiments need a unified creative identity as ideas grow from prototypes into focused digital products.",
     purpose:
@@ -224,7 +227,8 @@ export const PROJECTS: ProjectItem[] = [
     featuredOnHome: true,
     summary:
       "Looplab is a zero-dependency JavaScript motion library designed to add clean, lightweight animations to websites.",
-    outcome: "TODO: add metric/result",
+    // TODO: add real metric
+    outcome: "Live, zero-dependency library",
     problem:
       "Developers often want clean, brand-adaptive animations without adding heavy dependency trees or bloated runtimes.",
     purpose:
@@ -254,7 +258,8 @@ export const PROJECTS: ProjectItem[] = [
     featuredOnHome: false,
     summary:
       "Voice CRM turns spoken updates into structured customer leads, meeting notes, and follow-up tasks.",
-    outcome: "TODO: add metric/result",
+    // TODO: add real metric
+    outcome: "In development",
     problem:
       "Manually logging meeting notes, customer updates, leads, and follow-up tasks interrupts everyday work.",
     purpose:

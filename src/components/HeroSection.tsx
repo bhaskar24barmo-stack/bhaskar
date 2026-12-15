@@ -34,7 +34,10 @@ export function HeroSection() {
               className="group inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white shadow-[0_6px_24px_rgba(37,99,235,0.32),inset_0_1px_0_0_rgba(255,255,255,0.25)] transition duration-200 hover:-translate-y-0.5 hover:bg-blue-500 active:scale-[0.98] motion-reduce:transform-none"
             >
               See my work
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none" />
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none"
+              />
             </a>
           </div>
         </div>
@@ -47,7 +50,7 @@ export function HeroSection() {
               fill
               priority
               quality={85}
-              sizes="(max-width: 768px) 90vw, 380px"
+              sizes="(max-width: 768px) 360px, 380px"
               className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transform-none"
             />
             <div

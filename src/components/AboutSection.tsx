@@ -20,7 +20,7 @@ export function AboutSection() {
                 fill
                 loading="lazy"
                 quality={85}
-                sizes="(max-width: 768px) 90vw, 360px"
+                sizes="(max-width: 768px) 340px, 360px"
                 className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transform-none"
               />
               <div
@@ -94,7 +94,10 @@ export function AboutSection() {
                 className="group inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 transition-colors hover:text-blue-300"
               >
                 Read full About Bhaskar Reddy
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none" />
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none"
+                />
               </Link>
             </div>
           </Reveal>

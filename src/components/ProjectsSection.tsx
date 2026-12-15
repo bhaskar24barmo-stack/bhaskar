@@ -84,7 +84,10 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               className="group/btn inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.2)] transition-colors hover:bg-blue-500 active:scale-[0.98]"
             >
               Visit
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5 motion-reduce:transform-none" />
+              <ArrowUpRight
+                aria-hidden="true"
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5 motion-reduce:transform-none"
+              />
             </a>
           )}
 
@@ -97,7 +100,10 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               className="inline-flex items-center gap-1 rounded-lg border border-white/[0.12] bg-[#09090B]/90 px-3 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-white/25 hover:text-white"
             >
               GitHub
-              <ArrowUpRight className="h-3.5 w-3.5 text-zinc-400" />
+              <ArrowUpRight
+                aria-hidden="true"
+                className="h-3.5 w-3.5 text-zinc-400"
+              />
             </a>
           )}
 
@@ -164,10 +170,13 @@ export function ProjectsSection() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit BARMO studio website"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/[0.12] bg-[#09090B]/90 px-4 py-2.5 text-xs font-medium text-zinc-200 transition-colors hover:border-white/25 hover:text-white"
+              className="group/btn inline-flex shrink-0 items-center gap-1 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.2)] transition-colors hover:bg-blue-500 active:scale-[0.98]"
             >
               Visit BARMO
-              <ArrowUpRight className="h-3.5 w-3.5 text-zinc-400" />
+              <ArrowUpRight
+                aria-hidden="true"
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5 motion-reduce:transform-none"
+              />
             </a>
           </div>
         </Reveal>

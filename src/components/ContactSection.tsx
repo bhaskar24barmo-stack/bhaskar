@@ -43,7 +43,7 @@ export function ContactSection() {
                     aria-label={`Send an email to ${PROFILE.email}`}
                     className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white shadow-[0_6px_24px_rgba(37,99,235,0.3),inset_0_1px_0_0_rgba(255,255,255,0.25)] transition duration-200 hover:-translate-y-0.5 hover:bg-blue-500 active:scale-[0.98] motion-reduce:transform-none"
                   >
-                    <Mail className="h-4 w-4" />
+                    <Mail aria-hidden="true" className="h-4 w-4" />
                     Send a message
                   </a>
 
@@ -55,7 +55,10 @@ export function ContactSection() {
                     className="group inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#09090B]/90 px-4 py-3 text-sm font-medium text-zinc-200 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] transition duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:text-white motion-reduce:transform-none"
                   >
                     {PROFILE.linkedinLabel}
-                    <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-200 motion-reduce:transform-none" />
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-200 motion-reduce:transform-none"
+                    />
                   </a>
 
                   <a
@@ -66,7 +69,10 @@ export function ContactSection() {
                     className="group inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#09090B]/90 px-4 py-3 text-sm font-medium text-zinc-200 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] transition duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:text-white motion-reduce:transform-none"
                   >
                     {PROFILE.githubLabel}
-                    <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-200 motion-reduce:transform-none" />
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-200 motion-reduce:transform-none"
+                    />
                   </a>
 
                   <a
@@ -77,7 +83,10 @@ export function ContactSection() {
                     className="group inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#09090B]/90 px-4 py-3 text-sm font-medium text-zinc-200 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] transition duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:text-white motion-reduce:transform-none"
                   >
                     {PROFILE.instagramLabel}
-                    <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-200 motion-reduce:transform-none" />
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-200 motion-reduce:transform-none"
+                    />
                   </a>
                 </div>
               </div>

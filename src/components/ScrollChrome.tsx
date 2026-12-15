@@ -103,7 +103,10 @@ export function ScrollChrome() {
             href="/"
             className="flex items-center gap-2 text-sm font-semibold tracking-tight text-white transition-opacity hover:opacity-90"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-blue-500"
+            />
             <span>Bhaskar Reddy</span>
           </Link>
 
@@ -144,7 +147,11 @@ export function ScrollChrome() {
             onClick={() => setOpen((v) => !v)}
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#101012] text-zinc-300 transition hover:text-white sm:hidden"
           >
-            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {open ? (
+              <X aria-hidden="true" className="h-4 w-4" />
+            ) : (
+              <Menu aria-hidden="true" className="h-4 w-4" />
+            )}
           </button>
         </div>
 
