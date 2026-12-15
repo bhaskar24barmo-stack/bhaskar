@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   AnimatePresence,
@@ -11,13 +13,14 @@ import {
 import { Menu, X } from "lucide-react";
 
 const LINKS = [
-  { label: "Home", href: "#top", id: "top" },
-  { label: "About", href: "#about", id: "about" },
-  { label: "Projects", href: "#projects", id: "projects" },
-  { label: "Contact", href: "#contact", id: "contact" },
+  { label: "Home", href: "/#top", id: "top" },
+  { label: "About", href: "/about", id: "about" },
+  { label: "Projects", href: "/#projects", id: "projects" },
+  { label: "Contact", href: "/#contact", id: "contact" },
 ];
 
 export function ScrollChrome() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("top");
   const [scrolled, setScrolled] = useState(false);
@@ -38,9 +41,18 @@ export function ScrollChrome() {
   }, []);
 
   useEffect(() => {
-    const els = LINKS.map((l) => document.getElementById(l.id)).filter(
-      (el): el is HTMLElement => Boolean(el)
-    );
+    if (pathname === "/about") {
+      setActive("about");
+      return;
+    }
+    if (pathname.startsWith("/projects")) {
+      setActive("projects");
+      return;
+    }
+
+    const els = ["top", "about", "projects", "contact"]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
     if (els.length === 0) return;
 
     const obs = new IntersectionObserver(
@@ -54,7 +66,7 @@ export function ScrollChrome() {
 
     els.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -83,13 +95,13 @@ export function ScrollChrome() {
         }`}
       >
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-6">
-          <a
-            href="#top"
+          <Link
+            href="/"
             className="flex items-center gap-2 text-sm font-semibold tracking-tight text-white transition-opacity hover:opacity-90"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
-            <span>Bhaskar</span>
-          </a>
+            <span>Bhaskar Reddy</span>
+          </Link>
 
           <nav
             aria-label="Primary"
@@ -98,7 +110,7 @@ export function ScrollChrome() {
             {LINKS.map((link) => {
               const isActive = active === link.id;
               return (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
                   className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
@@ -119,17 +131,17 @@ export function ScrollChrome() {
                     />
                   )}
                   {link.label}
-                </a>
+                </Link>
               );
             })}
           </nav>
 
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="hidden rounded-full border border-white/[0.1] bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-zinc-300 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition hover:border-white/25 hover:bg-white/[0.06] hover:text-white sm:inline-flex"
           >
             Get in touch
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -142,7 +154,6 @@ export function ScrollChrome() {
           </button>
         </div>
 
-        {/* Feathered bottom hairline on scroll */}
         <div
           aria-hidden="true"
           className={`h-px w-full bg-gradient-to-r from-transparent via-white/[0.1] to-transparent transition-opacity duration-300 ${
@@ -162,14 +173,14 @@ export function ScrollChrome() {
             >
               <div className="flex flex-col gap-1 py-4">
                 {LINKS.map((link) => (
-                  <a
+                  <Link
                     key={link.href}
                     href={link.href}
                     onClick={() => setOpen(false)}
                     className="rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-white/[0.04] hover:text-white"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </motion.nav>

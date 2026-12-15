@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
@@ -24,16 +25,16 @@ export function ContactSection() {
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/40 to-transparent"
               />
 
-              <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-center">
+              <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
                 <div>
                   <p className="text-xs font-medium uppercase tracking-[0.18em] text-blue-400">
                     03 — Contact
                   </p>
                   <h2 className="mt-2.5 text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">
-                    Let&apos;s build something.
+                    {PROFILE.contactHeading}
                   </h2>
-                  <p className="mt-2 text-sm text-zinc-400">
-                    Open to collaborations, feedback, and tech ideas.
+                  <p className="mt-2 max-w-md text-sm text-zinc-400">
+                    {PROFILE.contactDescription}
                   </p>
                 </div>
 
@@ -50,13 +51,13 @@ export function ContactSection() {
                   </motion.button>
 
                   <motion.a
-                    href={PROFILE.instagram}
+                    href={PROFILE.linkedin}
                     target="_blank"
                     rel="me noopener noreferrer"
                     whileHover={reduced ? undefined : { y: -2 }}
                     className="group inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#09090B]/90 px-4 py-3 text-sm font-medium text-zinc-200 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] transition-colors hover:border-white/25 hover:text-white"
                   >
-                    {PROFILE.instagramLabel}
+                    {PROFILE.linkedinLabel}
                     <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-200" />
                   </motion.a>
 
@@ -68,6 +69,17 @@ export function ContactSection() {
                     className="group inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#09090B]/90 px-4 py-3 text-sm font-medium text-zinc-200 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] transition-colors hover:border-white/25 hover:text-white"
                   >
                     {PROFILE.githubLabel}
+                    <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-200" />
+                  </motion.a>
+
+                  <motion.a
+                    href={PROFILE.instagram}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    whileHover={reduced ? undefined : { y: -2 }}
+                    className="group inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#09090B]/90 px-4 py-3 text-sm font-medium text-zinc-200 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] transition-colors hover:border-white/25 hover:text-white"
+                  >
+                    {PROFILE.instagramLabel}
                     <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-200" />
                   </motion.a>
                 </div>
@@ -84,27 +96,30 @@ export function ContactSection() {
         />
         <div className="mx-auto flex max-w-5xl flex-col justify-between gap-3 px-5 sm:flex-row sm:items-center sm:px-6">
           <span>
-            © {new Date().getFullYear()} {PROFILE.name}
+            © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.role}
           </span>
-          <div className="flex gap-5">
-            <a href="#top" className="transition-colors hover:text-zinc-300">
+          <div className="flex flex-wrap gap-5">
+            <Link href="/" className="transition-colors hover:text-zinc-300">
               Home
-            </a>
-            <a href="#about" className="transition-colors hover:text-zinc-300">
+            </Link>
+            <Link
+              href="/about"
+              className="transition-colors hover:text-zinc-300"
+            >
               About
-            </a>
-            <a
-              href="#projects"
+            </Link>
+            <Link
+              href="/#projects"
               className="transition-colors hover:text-zinc-300"
             >
               Projects
-            </a>
-            <a
-              href="#contact"
+            </Link>
+            <Link
+              href="/#contact"
               className="transition-colors hover:text-zinc-300"
             >
               Contact
-            </a>
+            </Link>
           </div>
         </div>
       </footer>

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { PROFILE } from "@/data/portfolio";
+import { PROFILE, SITE_URL } from "@/data/portfolio";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -10,10 +10,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const SITE_URL = "https://bhaskar-reddy.in";
-const SITE_TITLE = "Bhaskar | Young Tech Entrepreneur";
+const SITE_TITLE = "Bhaskar Reddy | AI Builder & App Developer";
 const SITE_DESCRIPTION =
-  "17-year-old builder behind BARMO, creating Flowba (WhisperFlow AI), ONLYUS, and Looplab.";
+  "Meet Bhaskar Reddy, an AI Builder and App Developer creating AI-powered tools, Android applications, web products, and creative technology experiments.";
 
 export const viewport: Viewport = {
   themeColor: "#09090B",
@@ -23,15 +22,15 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://bhaskar-reddy.in"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: "%s | Bhaskar",
+    template: "%s",
   },
   description: SITE_DESCRIPTION,
   authors: [{ name: PROFILE.name, url: SITE_URL }],
   creator: PROFILE.name,
-  publisher: "BARMO",
+  publisher: PROFILE.name,
   robots: {
     index: true,
     follow: true,
@@ -55,7 +54,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "/",
-    siteName: "Bhaskar",
+    siteName: PROFILE.name,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [
@@ -63,7 +62,7 @@ export const metadata: Metadata = {
         url: "/assets/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Bhaskar — Young Tech Entrepreneur",
+        alt: "Bhaskar Reddy — AI Builder & App Developer",
       },
     ],
   },
@@ -86,32 +85,43 @@ export default function RootLayout({
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
-        url: SITE_URL,
+        url: `${SITE_URL}/`,
         name: SITE_TITLE,
         description: SITE_DESCRIPTION,
         inLanguage: "en",
+        publisher: {
+          "@id": `${SITE_URL}/#person`,
+        },
       },
       {
         "@type": "Person",
         "@id": `${SITE_URL}/#person`,
         name: PROFILE.name,
-        url: SITE_URL,
-        mainEntityOfPage: SITE_URL,
-        image: `${SITE_URL}/assets/og.jpg`,
-        jobTitle: "Young Tech Entrepreneur",
-        description: SITE_DESCRIPTION,
-        brand: {
-          "@type": "Brand",
-          name: "BARMO",
-          url: "https://barmo-mu.vercel.app/",
-        },
+        url: `${SITE_URL}/`,
+        mainEntityOfPage: `${SITE_URL}/`,
+        image: `${SITE_URL}/assets/hero.jpg`,
+        jobTitle: PROFILE.role,
+        description:
+          "Bhaskar Reddy is an independent AI builder and app developer creating AI-powered tools, Android applications, web products, and creative technology experiments.",
+        knowsAbout: [
+          "Artificial Intelligence",
+          "Voice AI",
+          "Android Development",
+          "Kotlin",
+          "Jetpack Compose",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+        ],
         sameAs: [
-          PROFILE.instagram,
+          PROFILE.linkedin,
           PROFILE.github,
+          PROFILE.instagram,
           "https://whisperflow-ai.vercel.app/",
           "https://onlyus-nu.vercel.app/",
           "https://barmo-mu.vercel.app/",
           "https://looplab-nu.vercel.app/",
+          "https://voice-crm-landing.vercel.app/",
         ],
       },
     ],

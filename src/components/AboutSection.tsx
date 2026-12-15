@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 import {
   motion,
@@ -8,6 +9,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { Reveal } from "@/components/Reveal";
 
@@ -30,7 +32,7 @@ export function AboutSection() {
       className="relative overflow-hidden py-20 sm:py-28"
     >
       <div className="mx-auto grid max-w-5xl items-center gap-12 px-5 sm:px-6 md:grid-cols-[0.82fr_1.18fr] md:gap-16">
-        {/* Second Photo: Black-and-white portrait with hand */}
+        {/* Monochrome portrait with hand */}
         <motion.div
           style={reduced ? undefined : { y: photoY }}
           initial={
@@ -49,7 +51,7 @@ export function AboutSection() {
           <div className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/[0.09] bg-[#101012] shadow-[0_24px_70px_rgba(0,0,0,0.6)]">
             <Image
               src="/assets/about.jpg"
-              alt="Black and white portrait of Bhaskar in a blazer"
+              alt="Black and white portrait of Bhaskar Reddy in a blazer"
               fill
               loading="lazy"
               sizes="(max-width: 768px) 88vw, 360px"
@@ -69,21 +71,25 @@ export function AboutSection() {
         <div>
           <Reveal>
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-blue-400">
-              01 — About
+              01 — About Bhaskar Reddy
             </p>
             <h2 className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
-              Built to learn by shipping.
+              {PROFILE.aboutHeading}
             </h2>
 
             <div className="mt-5 space-y-2.5 text-base leading-relaxed text-zinc-400">
-              {PROFILE.aboutLines.map((line) => (
+              {PROFILE.aboutParagraphs.map((line) => (
                 <p key={line}>{line}</p>
               ))}
             </div>
+
+            <p className="mt-5 border-l-2 border-blue-500/60 pl-4 text-sm font-medium text-zinc-200">
+              &ldquo;{PROFILE.philosophy}&rdquo;
+            </p>
           </Reveal>
 
           <Reveal delay={0.08}>
-            <div className="mt-8 grid grid-cols-3 gap-3">
+            <div className="mt-7 grid gap-3 sm:grid-cols-3">
               {PROFILE.facts.map((fact) => (
                 <div
                   key={fact.label}
@@ -92,7 +98,7 @@ export function AboutSection() {
                   <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
                     {fact.label}
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-white sm:text-base">
+                  <p className="mt-1 text-sm font-semibold text-white">
                     {fact.value}
                   </p>
                 </div>
@@ -101,21 +107,33 @@ export function AboutSection() {
           </Reveal>
 
           <Reveal delay={0.14}>
-            <div className="mt-7 flex flex-wrap gap-2">
-              {PROFILE.skills.map((skill) => (
+            <p className="mt-7 text-xs font-medium uppercase tracking-wider text-zinc-500">
+              Technologies explored in projects
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {PROFILE.technologies.map((tech) => (
                 <span
-                  key={skill}
+                  key={tech}
                   className="rounded-lg border border-white/[0.08] bg-[#101012]/85 px-3 py-1.5 text-xs font-medium text-zinc-300 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] transition-colors hover:border-white/20 hover:bg-white/[0.06] hover:text-white"
                 >
-                  {skill}
+                  {tech}
                 </span>
               ))}
+            </div>
+
+            <div className="mt-7">
+              <Link
+                href="/about"
+                className="group inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 transition-colors hover:text-blue-300"
+              >
+                Read full About Bhaskar Reddy
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </Link>
             </div>
           </Reveal>
         </div>
       </div>
 
-      {/* Feathered section hairline divider */}
       <div
         aria-hidden="true"
         className="mx-auto mt-20 h-px max-w-5xl bg-gradient-to-r from-transparent via-white/[0.1] to-transparent sm:mt-28"

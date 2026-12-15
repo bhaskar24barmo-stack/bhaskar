@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 import {
   motion,
@@ -33,7 +34,7 @@ export function HeroSection() {
             transition={{ duration: 0.45, ease: EASE }}
             className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-blue-400"
           >
-            Bhaskar · 17 · Independent Builder
+            {PROFILE.name} · {PROFILE.role}
           </motion.p>
 
           <h1 className="text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl sm:leading-[1.03]">
@@ -65,7 +66,7 @@ export function HeroSection() {
             transition={{ duration: 0.55, delay: 0.18, ease: EASE }}
             className="mt-6 max-w-md text-base leading-relaxed text-zinc-400 sm:text-lg"
           >
-            {PROFILE.subheadline}
+            {PROFILE.intro}
           </motion.p>
 
           <motion.div
@@ -81,23 +82,36 @@ export function HeroSection() {
               transition={{ duration: 0.18 }}
               className="group inline-flex items-center gap-2 rounded-xl bg-blue-500 px-5 py-3 text-sm font-medium text-white shadow-[0_6px_24px_rgba(59,130,246,0.28),inset_0_1px_0_0_rgba(255,255,255,0.25)] transition-colors hover:bg-blue-400"
             >
-              See my work
+              Explore My Work
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </motion.a>
+
+            <motion.div
+              whileHover={reduced ? undefined : { y: -2 }}
+              whileTap={reduced ? undefined : { scale: 0.98 }}
+              transition={{ duration: 0.18 }}
+            >
+              <Link
+                href="/about"
+                className="inline-flex items-center rounded-xl border border-white/[0.1] bg-[#101012]/90 px-5 py-3 text-sm font-medium text-zinc-200 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-colors hover:border-white/25 hover:text-white"
+              >
+                About Me
+              </Link>
+            </motion.div>
 
             <motion.a
               href="#contact"
               whileHover={reduced ? undefined : { y: -2 }}
               whileTap={reduced ? undefined : { scale: 0.98 }}
               transition={{ duration: 0.18 }}
-              className="inline-flex items-center rounded-xl border border-white/[0.1] bg-[#101012]/90 px-5 py-3 text-sm font-medium text-zinc-200 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-colors hover:border-white/25 hover:text-white"
+              className="inline-flex items-center rounded-xl border border-white/[0.08] px-4 py-3 text-sm font-medium text-zinc-400 transition-colors hover:border-white/20 hover:text-white"
             >
               Contact
             </motion.a>
           </motion.div>
         </div>
 
-        {/* Main Landing Page Portrait with gallery framing */}
+        {/* Main Landing Page Portrait */}
         <motion.div
           style={reduced ? undefined : { y: imageY }}
           initial={
@@ -112,7 +126,7 @@ export function HeroSection() {
           <div className="group relative aspect-[4/4.8] overflow-hidden rounded-2xl border border-white/[0.09] bg-[#101012] shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
             <Image
               src="/assets/hero.jpg"
-              alt="Monochrome portrait of Bhaskar"
+              alt="Monochrome portrait of Bhaskar Reddy, AI Builder and App Developer"
               fill
               priority
               sizes="(max-width: 768px) 88vw, 380px"
@@ -130,7 +144,6 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      {/* Feathered section hairline divider */}
       <div
         aria-hidden="true"
         className="mx-auto h-px max-w-5xl bg-gradient-to-r from-transparent via-white/[0.1] to-transparent"
