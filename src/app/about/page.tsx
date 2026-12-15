@@ -7,9 +7,9 @@ import { ScrollChrome } from "@/components/ScrollChrome";
 import { ContactSection } from "@/components/ContactSection";
 import { PROFILE, PROJECTS, SITE_URL } from "@/data/portfolio";
 
-const ABOUT_TITLE = "About Bhaskar Reddy | AI Builder & App Developer";
+const ABOUT_TITLE = "About Bhaskar Reddy | Young Tech Entrepreneur";
 const ABOUT_DESCRIPTION =
-  "Learn about Bhaskar Reddy, an AI Builder and App Developer creating voice-first AI applications, Android software, web products, and creative technology experiments.";
+  "Learn about Bhaskar Reddy, an Android and AI developer creating Flowba, ONLYUS, BARMO, Looplab, and Voice CRM.";
 
 export const metadata: Metadata = {
   title: ABOUT_TITLE,
@@ -19,15 +19,16 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "profile",
+    locale: "en_IN",
     url: "/about",
     title: ABOUT_TITLE,
     description: ABOUT_DESCRIPTION,
     images: [
       {
         url: "/assets/about.jpg",
-        width: 800,
-        height: 1000,
-        alt: "Portrait of Bhaskar Reddy, AI Builder and App Developer",
+        width: 900,
+        height: 1104,
+        alt: "Portrait of Bhaskar Reddy, Android and AI developer",
       },
     ],
   },
@@ -54,7 +55,7 @@ export default function AboutPage() {
       jobTitle: PROFILE.role,
       url: `${SITE_URL}/`,
       image: `${SITE_URL}/assets/about.jpg`,
-      sameAs: [PROFILE.linkedin, PROFILE.github, PROFILE.instagram],
+      sameAs: [PROFILE.github, PROFILE.instagram, PROFILE.linkedin],
     },
   };
 
@@ -66,14 +67,14 @@ export default function AboutPage() {
       />
       <PageBackdrop />
       <ScrollChrome />
-      <main>
+      <main id="main-content" className="animate-page-fade">
         <section className="mx-auto max-w-5xl px-5 pb-20 pt-12 sm:px-6 sm:pt-16">
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 transition-colors hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Back to home
+            Back to homepage
           </Link>
 
           <div className="mt-8 grid items-start gap-12 md:grid-cols-[0.82fr_1.18fr] md:gap-16">
@@ -81,10 +82,11 @@ export default function AboutPage() {
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/[0.09] bg-[#101012] shadow-[0_24px_70px_rgba(0,0,0,0.6)]">
                 <Image
                   src="/assets/about.jpg"
-                  alt="Black and white portrait of Bhaskar Reddy"
+                  alt="Black and white portrait of Bhaskar Reddy in a dark blazer"
                   fill
                   priority
-                  sizes="(max-width: 768px) 88vw, 360px"
+                  quality={85}
+                  sizes="(max-width: 768px) 90vw, 360px"
                   className="object-cover object-top"
                 />
                 <div
@@ -98,28 +100,31 @@ export default function AboutPage() {
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="me noopener noreferrer"
+                  aria-label="Bhaskar Reddy on LinkedIn"
                   className="inline-flex items-center gap-1 rounded-lg border border-white/[0.1] bg-[#101012]/85 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white/25 hover:text-white"
                 >
                   LinkedIn
-                  <ArrowUpRight className="h-3 w-3 text-zinc-500" />
+                  <ArrowUpRight className="h-3 w-3 text-zinc-400" />
                 </a>
                 <a
                   href={PROFILE.github}
                   target="_blank"
                   rel="me noopener noreferrer"
+                  aria-label="Bhaskar Reddy on GitHub"
                   className="inline-flex items-center gap-1 rounded-lg border border-white/[0.1] bg-[#101012]/85 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white/25 hover:text-white"
                 >
                   GitHub
-                  <ArrowUpRight className="h-3 w-3 text-zinc-500" />
+                  <ArrowUpRight className="h-3 w-3 text-zinc-400" />
                 </a>
                 <a
                   href={PROFILE.instagram}
                   target="_blank"
                   rel="me noopener noreferrer"
+                  aria-label="Bhaskar Reddy on Instagram"
                   className="inline-flex items-center gap-1 rounded-lg border border-white/[0.1] bg-[#101012]/85 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white/25 hover:text-white"
                 >
                   Instagram
-                  <ArrowUpRight className="h-3 w-3 text-zinc-500" />
+                  <ArrowUpRight className="h-3 w-3 text-zinc-400" />
                 </a>
               </div>
             </div>
@@ -132,7 +137,7 @@ export default function AboutPage() {
                 {PROFILE.role}
               </h1>
 
-              <div className="mt-6 space-y-4 text-base leading-relaxed text-zinc-400">
+              <div className="mt-6 space-y-4 text-base leading-relaxed text-zinc-300">
                 {PROFILE.fullAboutParagraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -149,18 +154,18 @@ export default function AboutPage() {
 
               <div className="mt-9">
                 <h2 className="text-lg font-semibold tracking-tight text-white">
-                  Technologies Explored
+                  Tech stack
                 </h2>
-                <div className="mt-3 flex flex-wrap gap-2">
+                <ul className="mt-3 flex flex-wrap gap-2" aria-label="Technologies">
                   {PROFILE.technologies.map((tech) => (
-                    <span
+                    <li
                       key={tech}
                       className="rounded-lg border border-white/[0.08] bg-[#101012]/85 px-3 py-1.5 text-xs font-medium text-zinc-300"
                     >
                       {tech}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
               <div className="mt-10">
@@ -178,7 +183,7 @@ export default function AboutPage() {
                         <span className="text-sm font-semibold text-white">
                           {project.title}
                         </span>
-                        <span className="text-[11px] text-zinc-500">
+                        <span className="text-[11px] text-zinc-400">
                           {project.status}
                         </span>
                       </div>

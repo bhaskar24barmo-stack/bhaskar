@@ -10,7 +10,7 @@ export default function HomePage() {
     <>
       <PageBackdrop />
       <ScrollChrome />
-      <main>
+      <main id="main-content" className="animate-page-fade">
         <HeroSection />
         <AboutSection />
         <ProjectsSection />

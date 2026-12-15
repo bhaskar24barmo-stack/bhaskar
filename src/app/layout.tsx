@@ -10,9 +10,10 @@ const inter = Inter({
   display: "swap",
 });
 
-const SITE_TITLE = "Bhaskar Reddy | AI Builder & App Developer";
+const SITE_TITLE =
+  "Bhaskar Reddy – Young Tech Entrepreneur | Android & AI Developer";
 const SITE_DESCRIPTION =
-  "Meet Bhaskar Reddy, an AI Builder and App Developer creating AI-powered tools, Android applications, web products, and creative technology experiments.";
+  "Bhaskar Reddy builds Android and AI products including Flowba, ONLYUS, BARMO, and Looplab. Explore case studies, code, and contact info.";
 
 export const viewport: Viewport = {
   themeColor: "#09090B",
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: "/",
     siteName: PROFILE.name,
     title: SITE_TITLE,
@@ -62,7 +63,7 @@ export const metadata: Metadata = {
         url: "/assets/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Bhaskar Reddy — AI Builder & App Developer",
+        alt: "Bhaskar Reddy — Young Tech Entrepreneur | Android & AI Developer",
       },
     ],
   },
@@ -88,7 +89,7 @@ export default function RootLayout({
         url: `${SITE_URL}/`,
         name: SITE_TITLE,
         description: SITE_DESCRIPTION,
-        inLanguage: "en",
+        inLanguage: "en-IN",
         publisher: {
           "@id": `${SITE_URL}/#person`,
         },
@@ -101,27 +102,15 @@ export default function RootLayout({
         mainEntityOfPage: `${SITE_URL}/`,
         image: `${SITE_URL}/assets/hero.jpg`,
         jobTitle: PROFILE.role,
-        description:
-          "Bhaskar Reddy is an independent AI builder and app developer creating AI-powered tools, Android applications, web products, and creative technology experiments.",
-        knowsAbout: [
-          "Artificial Intelligence",
-          "Voice AI",
-          "Android Development",
-          "Kotlin",
-          "Jetpack Compose",
-          "Next.js",
-          "TypeScript",
-          "JavaScript",
-        ],
+        description: SITE_DESCRIPTION,
         sameAs: [
-          PROFILE.linkedin,
           PROFILE.github,
           PROFILE.instagram,
+          PROFILE.linkedin,
           "https://whisperflow-ai.vercel.app/",
           "https://onlyus-nu.vercel.app/",
           "https://barmo-mu.vercel.app/",
           "https://looplab-nu.vercel.app/",
-          "https://voice-crm-landing.vercel.app/",
         ],
       },
     ],
@@ -130,6 +119,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <body className="min-h-screen bg-transparent text-zinc-50 antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        >
+          Skip to content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

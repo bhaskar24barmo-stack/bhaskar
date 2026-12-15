@@ -25,6 +25,47 @@ body {
   color: #ffffff;
 }
 
+/* Visible keyboard focus ring on all interactive controls */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Subtle page-load fade and hero masked line reveal */
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-line-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @keyframes wall-drift {
   0% {
     transform: translate3d(-50%, 0px, 0) scale(1);
@@ -72,6 +113,22 @@ body {
   }
 }
 
+.animate-page-fade {
+  animation: page-fade 0.35s ease-out both;
+}
+
+.animate-hero-line {
+  animation: hero-line-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-line-delay {
+  animation: hero-line-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.animate-hero-fade {
+  animation: hero-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
 .animate-wall-drift {
   animation: wall-drift 14s ease-in-out infinite alternate;
 }
@@ -92,10 +149,14 @@ body {
   html {
     scroll-behavior: auto;
   }
+  .animate-page-fade,
+  .animate-hero-line,
+  .animate-hero-line-delay,
+  .animate-hero-fade,
   .animate-wall-drift,
   .animate-wall-drift-slow,
   .animate-wall-drift-reverse,
   .animate-wall-beam {
-    animation: none;
+    animation: none !important;
   }
 }

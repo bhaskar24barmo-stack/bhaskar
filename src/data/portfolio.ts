@@ -7,7 +7,9 @@ export interface ProjectItem {
   category: string;
   status: string;
   isPrimaryStatus?: boolean;
+  featuredOnHome: boolean;
   summary: string;
+  outcome: string;
   problem: string;
   purpose: string;
   overview: string;
@@ -27,13 +29,13 @@ export const SITE_URL = "https://bhaskar-reddy.in";
 
 export const PROFILE = {
   name: "Bhaskar Reddy",
-  role: "AI Builder & App Developer",
+  role: "Young Tech Entrepreneur | Android & AI Developer",
   shortDescription:
     "AI Builder & App Developer building digital products and exploring the future of technology.",
   headlineTop: "Building ideas into",
-  headlineBottom: "intelligent digital products.",
+  headlineBottom: "fast, useful software.",
   intro:
-    "I'm Bhaskar Reddy, an AI Builder and App Developer creating digital products, exploring artificial intelligence and turning ideas into working applications.",
+    "I'm Bhaskar Reddy, an AI Builder and App Developer creating Android apps, voice AI tools, and clean web products.",
   aboutHeading: "Built to learn by shipping.",
   aboutParagraphs: [
     "I enjoy building software and learning through real projects. My interests include voice AI, Android applications, web development and creative technology.",
@@ -47,15 +49,15 @@ export const PROFILE = {
     "I'm an AI Builder and App Developer interested in creating useful digital products and exploring emerging technologies.",
     "My journey is driven by curiosity and a desire to turn ideas into working software.",
     "I work on different types of projects, from voice-first AI applications and Android software to web products, developer tools and creative technology experiments.",
-    "Some of my projects include Flowba, ONLYUS, Looplab and Voice CRM. I also use BARMO as my creative technology identity for exploring new ideas and products.",
+    "Some of my projects include Flowba (formerly WhisperFlow AI), ONLYUS, Looplab and Voice CRM. I also use BARMO as my creative technology identity for exploring new ideas and products.",
     "I enjoy experimenting with technologies, learning through practical development and continuously improving the products I build.",
     "For me, the best way to understand technology is to build something with it.",
     "I believe in learning by building, experimenting and sharing the journey.",
   ],
   facts: [
-    { label: "Role", value: "AI Builder & App Developer" },
+    { label: "Focus", value: "Android & AI" },
     { label: "Brand", value: "BARMO" },
-    { label: "Focus", value: "Voice AI, Android & Web" },
+    { label: "Approach", value: "Learn by building" },
   ],
   technologies: [
     "Kotlin",
@@ -81,14 +83,13 @@ export const PROFILE = {
   contactHeading: "Let's build something.",
   contactDescription:
     "Open to meaningful collaborations, feedback, and interesting technology ideas.",
+  email: "gnbhaskar636@gmail.com",
   linkedin: "https://www.linkedin.com/in/bhaskar-gn-80aa083a8/",
   linkedinLabel: "LinkedIn",
   github: "https://github.com/bhaskar24barmo-stack",
   githubLabel: "GitHub",
   instagram: "https://www.instagram.com/_barmo_24/",
   instagramLabel: "Instagram",
-  // Kept split so raw email does not appear in plain page text
-  mailParts: ["gnbhaskar636", "gmail.com"] as const,
 };
 
 export const PROJECTS: ProjectItem[] = [
@@ -97,18 +98,20 @@ export const PROJECTS: ProjectItem[] = [
     slug: "flowba",
     number: "01",
     title: "Flowba",
-    officialName: "Flowba AI (formerly WhisperFlow AI)",
+    officialName: "Flowba (formerly WhisperFlow AI)",
     category: "AI Application / Android / Voice AI",
     status: "V1 live, more coming",
     isPrimaryStatus: true,
+    featuredOnHome: true,
     summary:
-      "Flowba is a voice-first AI companion exploring smarter interaction with Android devices through speech, AI conversations and cross-app voice input.",
+      "Flowba (formerly WhisperFlow AI) is a voice-first Android companion for hands-free speech input and AI conversations.",
+    outcome: "TODO: add metric/result",
     problem:
       "Typing and switching between applications can interrupt a user's workflow. Flowba explores a voice-first interface that works directly over Android apps.",
     purpose:
       "To explore how voice interaction and artificial intelligence can make everyday mobile workflows more natural and convenient.",
     overview:
-      "Flowba AI is a privacy-first native Android voice companion built with Kotlin and Jetpack Compose, paired with a Next.js App Router backend and Supabase Postgres schema. It explores floating radial controls, hold-to-talk speech-to-text, Talk mode conversations, and cross-app text insertion.",
+      "Flowba (formerly WhisperFlow AI) is a privacy-first native Android voice companion built with Kotlin and Jetpack Compose, paired with a Next.js App Router backend and Supabase Postgres schema. It explores floating radial controls, hold-to-talk speech-to-text, Talk mode conversations, and cross-app text insertion.",
     features: [
       "Floating assistant interface with hold-to-talk speech input",
       "Cross-app speech-to-text dictation powered by Groq Whisper via backend API",
@@ -131,7 +134,8 @@ export const PROJECTS: ProjectItem[] = [
     ],
     tags: ["Kotlin", "Android", "Voice AI"],
     image: "/assets/flowba.svg",
-    imageAlt: "Flowba AI voice-first Android companion interface preview",
+    imageAlt:
+      "Flowba voice-first Android companion interface showing hold-to-talk waveform",
     href: "https://whisperflow-ai.vercel.app/",
     githubHref: "https://github.com/bhaskar24barmo-stack/flow",
   },
@@ -143,8 +147,10 @@ export const PROJECTS: ProjectItem[] = [
     officialName: "ONLYUS",
     category: "Web Application / Product Design",
     status: "Live",
+    featuredOnHome: true,
     summary:
-      "ONLYUS is a private digital space for couples, designed around shared memories and a focused two-person experience.",
+      "ONLYUS is a private digital space for couples built around shared memories and a focused two-person experience.",
+    outcome: "TODO: add metric/result",
     problem:
       "Many social platforms are built around public feeds, followers, and noise rather than private connection between two people.",
     purpose:
@@ -163,14 +169,14 @@ export const PROJECTS: ProjectItem[] = [
       "TypeScript",
       "React",
       "Tailwind CSS",
-      "Framer Motion",
       "Zustand",
       "Supabase",
       "PWA / Capacitor",
     ],
     tags: ["TypeScript", "Web App", "Product"],
     image: "/assets/onlyus-home.jpg",
-    imageAlt: "ONLYUS private couples application home screen",
+    imageAlt:
+      "ONLYUS couples application home screen showing days together counter and pulse interaction",
     href: "https://onlyus-nu.vercel.app/",
     githubHref: "https://github.com/bhaskar24barmo-stack/clean-repo",
     extraGithubHref: "https://github.com/bhaskar24barmo-stack/us",
@@ -183,9 +189,11 @@ export const PROJECTS: ProjectItem[] = [
     title: "BARMO",
     officialName: "BARMO",
     category: "Creative Technology / Studio",
-    status: "Brand & Studio",
+    status: "Studio",
+    featuredOnHome: true,
     summary:
-      "BARMO is a creative technology brand exploring AI, software, digital products and new ideas.",
+      "BARMO is Bhaskar Reddy's creative technology brand exploring AI experiments, digital products, and new ideas.",
+    outcome: "TODO: add metric/result",
     problem:
       "Independent software experiments need a unified creative identity as ideas grow from prototypes into focused digital products.",
     purpose:
@@ -200,7 +208,8 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ["AI experiments", "Web development", "Product design"],
     tags: ["AI Lab", "Studio", "Creative Tech"],
     image: "/assets/barmo.jpg",
-    imageAlt: "BARMO creative technology brand and studio website",
+    imageAlt:
+      "BARMO creative technology studio landing interface featuring Build The Unknown headline",
     href: "https://barmo-mu.vercel.app/",
     githubHref: "https://github.com/bhaskar24barmo-stack",
   },
@@ -212,8 +221,10 @@ export const PROJECTS: ProjectItem[] = [
     officialName: "Looplab",
     category: "Developer Tools / JavaScript",
     status: "Live",
+    featuredOnHome: true,
     summary:
-      "Looplab is a zero-dependency JavaScript motion library designed to bring clean, lightweight animations to modern websites.",
+      "Looplab is a zero-dependency JavaScript motion library designed to add clean, lightweight animations to websites.",
+    outcome: "TODO: add metric/result",
     problem:
       "Developers often want clean, brand-adaptive animations without adding heavy dependency trees or bloated runtimes.",
     purpose:
@@ -228,7 +239,8 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ["JavaScript", "HTML", "CSS"],
     tags: ["JavaScript", "Motion", "Developer Tools"],
     image: "/assets/looplab.jpg",
-    imageAlt: "Looplab zero-dependency JavaScript motion library interface",
+    imageAlt:
+      "Looplab JavaScript motion library mobile preview showing Motion and 3D for any website",
     href: "https://looplab-nu.vercel.app/",
   },
   {
@@ -239,8 +251,10 @@ export const PROJECTS: ProjectItem[] = [
     officialName: "Voice CRM",
     category: "AI Application / Voice CRM",
     status: "In Development",
+    featuredOnHome: false,
     summary:
-      "Voice CRM is a voice-powered CRM that explores how AI can transform natural conversations into organized customer updates, leads, notes and follow-up tasks.",
+      "Voice CRM turns spoken updates into structured customer leads, meeting notes, and follow-up tasks.",
+    outcome: "TODO: add metric/result",
     problem:
       "Manually logging meeting notes, customer updates, leads, and follow-up tasks interrupts everyday work.",
     purpose:
@@ -265,11 +279,14 @@ export const PROJECTS: ProjectItem[] = [
     ],
     tags: ["Next.js", "Supabase", "Voice AI"],
     image: "/assets/voice-crm.svg",
-    imageAlt: "Voice CRM workspace transforming spoken conversations into CRM records",
+    imageAlt:
+      "Voice CRM workspace diagram showing voice notes structured into CRM tasks and leads",
     href: "https://voice-crm-landing.vercel.app/",
     githubHref: "https://github.com/bhaskar24barmo-stack/voice-crm",
   },
 ];
+
+export const HOME_PROJECTS = PROJECTS.filter((p) => p.featuredOnHome);
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
   return PROJECTS.find((p) => p.slug === slug);
