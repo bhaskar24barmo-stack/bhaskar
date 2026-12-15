@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { PROFILE } from "@/data/portfolio";
-import { getSiteUrl } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -11,7 +10,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const SITE_URL = getSiteUrl();
+const SITE_URL = "https://bhaskar-reddy.in";
 const SITE_TITLE = "Bhaskar | Young Tech Entrepreneur";
 const SITE_DESCRIPTION =
   "17-year-old builder behind BARMO, creating Flowba (WhisperFlow AI), ONLYUS, and Looplab.";
@@ -24,7 +23,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL("https://bhaskar-reddy.in"),
   title: {
     default: SITE_TITLE,
     template: "%s | Bhaskar",
@@ -49,11 +48,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-    ? {
-        google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
-      }
-    : undefined,
+  verification: {
+    google: "9Ps0ICNjFHDmearxERBCq0dWF4CQ680PhmIKJ74UPNM",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
