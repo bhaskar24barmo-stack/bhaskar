@@ -31,7 +31,7 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
           observer.disconnect();
         }
       },
-      { threshold: 0.05 }
+      { threshold: 0.06, rootMargin: "0px 0px -30px 0px" }
     );
 
     observer.observe(el);
@@ -41,11 +41,14 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${Math.round(delay * 1000)}ms` }}
+      style={{
+        transitionDelay: `${Math.round(delay * 1000)}ms`,
+        transform: visible
+          ? "perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) scale(1)"
+          : "perspective(1000px) translate3d(0, 22px, 0) rotateX(3.5deg) scale(0.985)",
+      }}
       className={`transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none ${
-        visible
-          ? "translate-y-0 scale-100 opacity-100"
-          : "translate-y-5 scale-[0.985] opacity-0"
+        visible ? "opacity-100" : "opacity-0"
       } ${className}`}
     >
       {children}

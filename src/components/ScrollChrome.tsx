@@ -66,7 +66,7 @@ export function ScrollChrome() {
       <div
         ref={barRef}
         aria-hidden="true"
-        className="fixed left-0 right-0 top-0 z-50 h-[2px] origin-left bg-blue-500 transition-transform duration-75 motion-reduce:hidden"
+        className="fixed left-0 right-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-400 shadow-[0_0_12px_rgba(56,189,248,0.55)] transition-transform duration-75 motion-reduce:hidden"
         style={{ transform: "scaleX(0)" }}
       />
 
