@@ -77,14 +77,14 @@ export function ScrollChrome() {
             : "bg-[#09090B]/55 backdrop-blur-md"
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 xl:max-w-6xl">
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight text-white transition-opacity hover:opacity-90"
+            className="flex shrink-0 items-center gap-2 text-[13px] font-semibold tracking-tight text-white transition-opacity hover:opacity-90 sm:text-sm"
           >
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-blue-500"
+              className="h-1.5 w-1.5 rounded-full bg-sky-400"
             />
             <span>Bhaskar Reddy × BARMO</span>
           </Link>
@@ -112,12 +112,13 @@ export function ScrollChrome() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <Link
               href="/contact"
-              className="hidden rounded-full bg-blue-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.2)] transition hover:bg-blue-500 sm:inline-flex"
+              className="inline-flex min-h-[34px] items-center rounded-full bg-gradient-to-r from-blue-600 to-sky-500 px-3 py-1 text-[11px] font-medium text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22)] transition hover:brightness-110 sm:px-3.5 sm:py-1.5 sm:text-xs"
             >
-              Start a project
+              <span className="sm:hidden">Quote</span>
+              <span className="hidden sm:inline">Start a project</span>
             </Link>
 
             <button
@@ -125,7 +126,7 @@ export function ScrollChrome() {
               aria-label={open ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#101012] text-zinc-300 transition hover:text-white lg:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#0B0E17] text-slate-300 transition hover:text-white lg:hidden"
             >
               {open ? (
                 <X aria-hidden="true" className="h-4 w-4" />
@@ -146,18 +147,18 @@ export function ScrollChrome() {
         {open && (
           <nav
             aria-label="Mobile"
-            className="animate-menu-in border-t border-white/[0.08] bg-[#09090B]/95 px-5 backdrop-blur-xl lg:hidden"
+            className="animate-menu-in border-t border-white/[0.08] bg-[#05060A]/95 px-4 backdrop-blur-xl lg:hidden"
           >
-            <div className="flex flex-col gap-1 py-4">
+            <div className="grid grid-cols-2 gap-2 py-4">
               {LINKS.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className={`rounded-lg px-3 py-2.5 text-sm font-medium transition hover:bg-white/[0.04] hover:text-white ${
+                  className={`flex min-h-[44px] items-center rounded-xl border px-3.5 py-2.5 text-sm font-medium transition ${
                     isRouteActive(link.match)
-                      ? "bg-white/[0.06] text-white"
-                      : "text-zinc-300"
+                      ? "border-sky-400/35 bg-sky-400/10 text-white"
+                      : "border-white/[0.07] bg-[#0B0E17]/90 text-slate-300 hover:border-white/20 hover:text-white"
                   }`}
                 >
                   {link.label}
@@ -166,9 +167,9 @@ export function ScrollChrome() {
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
-                className="mt-2 rounded-xl bg-blue-600 px-3.5 py-2.5 text-center text-sm font-medium text-white transition hover:bg-blue-500"
+                className="col-span-2 mt-1 flex min-h-[44px] items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-4 py-2.5 text-sm font-medium text-white shadow-[0_6px_20px_rgba(37,99,235,0.3)]"
               >
-                Start a project
+                Start a project / Request Quote
               </Link>
             </div>
           </nav>

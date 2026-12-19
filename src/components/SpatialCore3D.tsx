@@ -2,16 +2,76 @@
 
 import { useEffect, useRef } from "react";
 
+export type CoreAccent = "sky" | "indigo" | "emerald";
+
 interface SpatialCore3DProps {
   className?: string;
+  accent?: CoreAccent;
 }
 
+const ACCENT_PALETTES: Record<
+  CoreAccent,
+  {
+    glowA: string;
+    glowB: string;
+    ringA: string;
+    ringB: string;
+    frontRgb: string;
+    backRgb: string;
+    nodeFront: string;
+    nodeBack: string;
+    core: string;
+  }
+> = {
+  sky: {
+    glowA: "rgba(56, 189, 248, 0.28)",
+    glowB: "rgba(59, 130, 246, 0.14)",
+    ringA: "rgba(56, 189, 248, 0.34)",
+    ringB: "rgba(129, 140, 248, 0.26)",
+    frontRgb: "56, 189, 248",
+    backRgb: "99, 102, 241",
+    nodeFront: "#7DD3FC",
+    nodeBack: "#6366F1",
+    core: "rgba(186, 230, 253, 0.94)",
+  },
+  indigo: {
+    glowA: "rgba(129, 140, 248, 0.28)",
+    glowB: "rgba(99, 102, 241, 0.15)",
+    ringA: "rgba(165, 180, 252, 0.34)",
+    ringB: "rgba(56, 189, 248, 0.24)",
+    frontRgb: "165, 180, 252",
+    backRgb: "59, 130, 246",
+    nodeFront: "#C7D2FE",
+    nodeBack: "#38BDF8",
+    core: "rgba(224, 231, 255, 0.94)",
+  },
+  emerald: {
+    glowA: "rgba(52, 211, 153, 0.26)",
+    glowB: "rgba(14, 165, 233, 0.14)",
+    ringA: "rgba(52, 211, 153, 0.34)",
+    ringB: "rgba(56, 189, 248, 0.26)",
+    frontRgb: "52, 211, 153",
+    backRgb: "56, 189, 248",
+    nodeFront: "#6EE7B7",
+    nodeBack: "#38BDF8",
+    core: "rgba(209, 250, 229, 0.94)",
+  },
+};
+
 /**
- * Interactive dual-shell 3D wireframe lattice + tilted orbital rings + depth particles,
- * reactive to pointer movement and scroll velocity, with IntersectionObserver & reduced-motion support.
+ * Interactive dual-shell 3D wireframe lattice + tilted orbital rings + orbiting particles,
+ * reactive to pointer movement, scroll velocity, and studio accent modes.
  */
-export function SpatialCore3D({ className = "" }: SpatialCore3DProps) {
+export function SpatialCore3D({
+  className = "",
+  accent = "sky",
+}: SpatialCore3DProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const accentRef = useRef<CoreAccent>(accent);
+
+  useEffect(() => {
+    accentRef.current = accent;
+  }, [accent]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -23,7 +83,6 @@ export function SpatialCore3D({ className = "" }: SpatialCore3DProps) {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    // Outer geodesic nodes + inner core nodes
     const outerNodes: [number, number, number][] = [
       [0, 1.24, 0],
       [0, -1.24, 0],
@@ -52,22 +111,28 @@ export function SpatialCore3D({ className = "" }: SpatialCore3DProps) {
       [1, 8], [1, 9], [1, 12], [1, 13],
     ];
 
-    // Orbital ring points
-    const ringCount = 28;
+    const ringCount = 30;
     const ringA: [number, number, number][] = Array.from(
       { length: ringCount },
       (_, i) => {
         const a = (i / ringCount) * Math.PI * 2;
-        return [Math.cos(a) * 1.52, Math.sin(a) * 0.42, Math.sin(a) * 1.46];
+        return [Math.cos(a) * 1.54, Math.sin(a) * 0.42, Math.sin(a) * 1.48];
       }
     );
     const ringB: [number, number, number][] = Array.from(
       { length: ringCount },
       (_, i) => {
         const a = (i / ringCount) * Math.PI * 2;
-        return [Math.cos(a) * 1.38, -Math.sin(a) * 0.72, Math.sin(a) * 1.18];
+        return [Math.cos(a) * 1.4, -Math.sin(a) * 0.72, Math.sin(a) * 1.2];
       }
     );
+
+    const dustSeeds = Array.from({ length: 14 }, (_, i) => ({
+      angle: (i / 14) * Math.PI * 2,
+      radius: 1.55 + (i % 3) * 0.2,
+      tilt: ((i % 5) - 2) * 0.26,
+      speed: 0.45 + (i % 4) * 0.16,
+    }));
 
     let rx = 0.42;
     let ry = 0.35;
@@ -106,8 +171,8 @@ export function SpatialCore3D({ className = "" }: SpatialCore3DProps) {
       const y2 = y * cosX - z1 * sinX;
       const z2 = y * sinX + z1 * cosX;
 
-      const scale = Math.min(w, h) * 0.255;
-      const depth = 3.8 / (3.8 - z2);
+      const scale = Math.min(w, h) * 0.25;
+      const depth = 3.85 / (3.85 - z2);
       return {
         sx: w / 2 + x1 * scale * depth,
         sy: h / 2 - y2 * scale * depth,
@@ -136,6 +201,7 @@ export function SpatialCore3D({ className = "" }: SpatialCore3DProps) {
     };
 
     const drawFrame = () => {
+      const palette = ACCENT_PALETTES[accentRef.current];
       const w = canvas.width;
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
@@ -143,27 +209,38 @@ export function SpatialCore3D({ className = "" }: SpatialCore3DProps) {
       const ax = rx + smoothPY * 0.45;
       const ay = ry + smoothPX * 0.55;
 
-      // Ambient dual-tone core glow (cyan + indigo)
       const grad = ctx.createRadialGradient(
         w / 2,
         h / 2,
         4,
         w / 2,
         h / 2,
-        Math.min(w, h) * 0.46
+        Math.min(w, h) * 0.47
       );
-      grad.addColorStop(0, "rgba(56, 189, 248, 0.26)");
-      grad.addColorStop(0.45, "rgba(59, 130, 246, 0.14)");
-      grad.addColorStop(0.75, "rgba(129, 140, 248, 0.06)");
+      grad.addColorStop(0, palette.glowA);
+      grad.addColorStop(0.45, palette.glowB);
       grad.addColorStop(1, "rgba(5, 6, 10, 0)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Orbital rings
-      drawRing(ringA, ax, ay * 1.15, w, h, "rgba(56, 189, 248, 0.28)");
-      drawRing(ringB, ax * 0.85, -ay * 0.9, w, h, "rgba(129, 140, 248, 0.24)");
+      drawRing(ringA, ax, ay * 1.15, w, h, palette.ringA);
+      drawRing(ringB, ax * 0.85, -ay * 0.9, w, h, palette.ringB);
 
-      // Outer lattice
+      // Orbiting particles
+      for (const d of dustSeeds) {
+        const a = d.angle + ry * d.speed;
+        const px = Math.cos(a) * d.radius;
+        const py = Math.sin(a * 0.8) * d.tilt;
+        const pz = Math.sin(a) * d.radius;
+        const sp = project(px, py, pz, ax, ay * 0.5, w, h);
+        ctx.fillStyle = sp.z > 0 ? palette.nodeFront : palette.nodeBack;
+        ctx.globalAlpha = Math.max(0.25, Math.min(0.85, 0.5 + sp.z * 0.2));
+        ctx.beginPath();
+        ctx.arc(sp.sx, sp.sy, Math.max(1.2, w / 280), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
       const pts = outerNodes.map(([vx, vy, vz]) =>
         project(vx, vy, vz, ax, ay, w, h)
       );
@@ -177,8 +254,8 @@ export function SpatialCore3D({ className = "" }: SpatialCore3DProps) {
         );
         ctx.strokeStyle =
           pa.z + pb.z > 0.3
-            ? `rgba(56, 189, 248, ${depthAlpha.toFixed(2)})`
-            : `rgba(99, 102, 241, ${(depthAlpha * 0.78).toFixed(2)})`;
+            ? `rgba(${palette.frontRgb}, ${depthAlpha.toFixed(2)})`
+            : `rgba(${palette.backRgb}, ${(depthAlpha * 0.78).toFixed(2)})`;
         ctx.lineWidth = Math.max(1, (w / 320) * 1.2);
         ctx.beginPath();
         ctx.moveTo(pa.sx, pa.sy);
@@ -186,18 +263,16 @@ export function SpatialCore3D({ className = "" }: SpatialCore3DProps) {
         ctx.stroke();
       }
 
-      // Luminous vertices
       for (const p of pts) {
         const radius = Math.max(1.8, (p.z + 1.55) * 1.45 * (w / 320));
-        ctx.fillStyle = p.z > 0.15 ? "#7DD3FC" : "#6366F1";
+        ctx.fillStyle = p.z > 0.15 ? palette.nodeFront : palette.nodeBack;
         ctx.beginPath();
         ctx.arc(p.sx, p.sy, radius, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Inner crystal core
       const center = project(0, 0, 0, ax, ay, w, h);
-      ctx.fillStyle = "rgba(186, 230, 253, 0.92)";
+      ctx.fillStyle = palette.core;
       ctx.beginPath();
       ctx.arc(center.sx, center.sy, Math.max(3, (w / 320) * 3.8), 0, Math.PI * 2);
       ctx.fill();
@@ -208,7 +283,7 @@ export function SpatialCore3D({ className = "" }: SpatialCore3DProps) {
         smoothPX += (pointerX - smoothPX) * 0.08;
         smoothPY += (pointerY - smoothPY) * 0.08;
         scrollBoost *= 0.92;
-        ry += 0.006 + scrollBoost;
+        ry += 0.0065 + scrollBoost;
         rx = 0.4 + Math.sin(ry * 0.65) * 0.14;
         drawFrame();
         rafId = requestAnimationFrame(tick);
