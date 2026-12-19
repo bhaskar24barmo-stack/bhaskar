@@ -20,7 +20,7 @@ export function AboutSection() {
             <div className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/[0.11] bg-[#101012] shadow-[0_24px_70px_rgba(0,0,0,0.65),inset_0_1px_0_0_rgba(255,255,255,0.1)] transition-colors duration-500 hover:border-white/[0.2]">
               <Image
                 src="/assets/about.jpg"
-                alt="Black and white portrait of Bhaskar Reddy adjusting his dark blazer"
+                alt="Bhaskar Reddy, founder of BARMO, adjusting his dark blazer in a black-and-white portrait"
                 fill
                 loading="lazy"
                 quality={85}

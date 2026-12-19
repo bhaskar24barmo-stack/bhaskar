@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
@@ -12,29 +13,20 @@ export function HeroSection() {
               <span className="animate-pulse-dot absolute inline-flex h-full w-full rounded-full bg-blue-400" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-400" />
             </span>
-            <span>
-              {PROFILE.name} · {PROFILE.role}
-            </span>
+            <span>{PROFILE.combinedRole}</span>
           </p>
 
-          <h1 className="text-3xl font-semibold leading-[1.08] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl lg:leading-[1.03]">
+          <h1 className="text-4xl font-semibold leading-[1.04] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
             <span className="block overflow-hidden">
-              <span className="animate-hero-line block">
-                {PROFILE.headlineTop}
-              </span>
-            </span>{" "}
-            <span className="block overflow-hidden">
-              <span className="animate-hero-line-delay block text-zinc-300">
-                {PROFILE.headlineBottom}
-              </span>
+              <span className="animate-hero-line block">{PROFILE.name}</span>
             </span>
           </h1>
 
-          <p className="animate-hero-fade mt-6 max-w-md text-base leading-relaxed text-zinc-400 sm:text-lg">
+          <p className="animate-hero-fade mt-5 max-w-lg text-base leading-relaxed text-zinc-300 sm:text-lg">
             {PROFILE.intro}
           </p>
 
-          <div className="animate-hero-fade-delay mt-8">
+          <div className="animate-hero-fade-delay mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#projects"
               className="btn-shine group inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white shadow-[0_6px_24px_rgba(37,99,235,0.34),inset_0_1px_0_0_rgba(255,255,255,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-[0_12px_32px_rgba(37,99,235,0.45),inset_0_1px_0_0_rgba(255,255,255,0.3)] active:scale-[0.98] motion-reduce:transform-none"
@@ -45,6 +37,12 @@ export function HeroSection() {
                 className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none"
               />
             </a>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.12] bg-[#101012]/90 px-4 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-white/25 hover:text-white"
+            >
+              BARMO Services
+            </Link>
           </div>
         </div>
 
@@ -56,7 +54,7 @@ export function HeroSection() {
           <div className="group relative aspect-[4/4.8] overflow-hidden rounded-2xl border border-white/[0.11] bg-[#101012] shadow-[0_24px_70px_rgba(0,0,0,0.7),inset_0_1px_0_0_rgba(255,255,255,0.12)] transition-colors duration-500 hover:border-white/[0.2]">
             <Image
               src="/assets/hero.jpg"
-              alt="Monochrome studio portrait of Bhaskar Reddy, Android and AI developer"
+              alt="Bhaskar Reddy, founder of BARMO — monochrome studio portrait"
               fill
               priority
               quality={85}

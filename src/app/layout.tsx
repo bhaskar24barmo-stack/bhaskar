@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { PROFILE, SITE_URL } from "@/data/portfolio";
+import { getGlobalGraphJsonLd } from "@/lib/schema";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -11,9 +13,11 @@ const inter = Inter({
 });
 
 const SITE_TITLE =
-  "Bhaskar Reddy – Young Tech Entrepreneur | Android & AI Developer";
+  "Bhaskar Reddy – AI Builder & App Developer | Founder of BARMO";
 const SITE_DESCRIPTION =
-  "Bhaskar Reddy builds Android and AI products including Flowba, ONLYUS, BARMO, and Looplab. Explore case studies, code, and contact info.";
+  "Bhaskar Reddy is an AI Builder, App Developer, and founder of BARMO creating Flowba, ONLYUS, BARMO AR, BARMO VR, Looplab, and custom AI software solutions.";
+
+const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 
 export const viewport: Viewport = {
   themeColor: "#09090B",
@@ -29,9 +33,22 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description: SITE_DESCRIPTION,
+  keywords: [
+    "Bhaskar Reddy",
+    "Bhaskar Reddy BARMO",
+    "Bhaskar Reddy AI Builder",
+    "Bhaskar Reddy Founder",
+    "BARMO Technology",
+    "BARMO AI Studio",
+    "Flowba",
+    "ONLYUS",
+    "BARMO AR",
+    "BARMO VR",
+    "Looplab",
+  ],
   authors: [{ name: PROFILE.name, url: SITE_URL }],
   creator: PROFILE.name,
-  publisher: PROFILE.name,
+  publisher: "BARMO",
   robots: {
     index: true,
     follow: true,
@@ -54,8 +71,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "/",
-    siteName: PROFILE.name,
+    url: SITE_URL,
+    siteName: "Bhaskar Reddy × BARMO",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [
@@ -63,7 +80,13 @@ export const metadata: Metadata = {
         url: "/assets/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Bhaskar Reddy — Young Tech Entrepreneur | Android & AI Developer",
+        alt: "Bhaskar Reddy — AI Builder, App Developer & Founder of BARMO",
+      },
+      {
+        url: "/assets/hero.jpg",
+        width: 900,
+        height: 1080,
+        alt: "Bhaskar Reddy, Founder of BARMO",
       },
     ],
   },
@@ -80,42 +103,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        url: `${SITE_URL}/`,
-        name: SITE_TITLE,
-        description: SITE_DESCRIPTION,
-        inLanguage: "en-IN",
-        publisher: {
-          "@id": `${SITE_URL}/#person`,
-        },
-      },
-      {
-        "@type": "Person",
-        "@id": `${SITE_URL}/#person`,
-        name: PROFILE.name,
-        url: SITE_URL,
-        mainEntityOfPage: `${SITE_URL}/`,
-        image: `${SITE_URL}/assets/hero.jpg`,
-        jobTitle: PROFILE.role,
-        description: SITE_DESCRIPTION,
-        sameAs: [
-          PROFILE.github,
-          "https://www.instagram.com/buildwithbarmo/",
-          PROFILE.instagram,
-          PROFILE.linkedin,
-          "https://whisperflow-ai.vercel.app/",
-          "https://onlyus-nu.vercel.app/",
-          "https://barmo-mu.vercel.app/",
-          "https://looplab-nu.vercel.app/",
-        ],
-      },
-    ],
-  };
+  const globalJsonLd = getGlobalGraphJsonLd();
 
   return (
     <html lang="en" className={inter.variable}>
@@ -128,8 +116,19 @@ export default function RootLayout({
         </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
         />
+        {GA_MEASUREMENT_ID ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${GA_MEASUREMENT_ID}');`}
+            </Script>
+          </>
+        ) : null}
         {children}
       </body>
     </html>

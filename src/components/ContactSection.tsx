@@ -1,9 +1,13 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
-import { PROFILE } from "@/data/portfolio";
+import { PROFILE, getWhatsAppHref } from "@/data/portfolio";
 import { Reveal } from "@/components/Reveal";
 
 export function ContactSection() {
+  const whatsappHref = getWhatsAppHref(
+    "Hi Bhaskar, I saw your portfolio and BARMO studio and would like to discuss a project."
+  );
+
   return (
     <>
       <section id="contact" className="pb-20 sm:pb-28">
@@ -22,7 +26,7 @@ export function ContactSection() {
               <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
                 <div>
                   <p className="text-xs font-medium uppercase tracking-[0.18em] text-blue-400">
-                    03 — Contact
+                    Start a Project
                   </p>
                   <h2 className="mt-2.5 text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">
                     {PROFILE.contactHeading}
@@ -42,14 +46,37 @@ export function ContactSection() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/contact"
+                    className="btn-shine inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white shadow-[0_6px_24px_rgba(37,99,235,0.32),inset_0_1px_0_0_rgba(255,255,255,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-[0_12px_30px_rgba(37,99,235,0.42),inset_0_1px_0_0_rgba(255,255,255,0.3)] active:scale-[0.98] motion-reduce:transform-none"
+                  >
+                    Request a Quote
+                  </Link>
+
                   <a
                     href={`mailto:${PROFILE.email}`}
                     aria-label={`Send an email to ${PROFILE.email}`}
-                    className="btn-shine inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white shadow-[0_6px_24px_rgba(37,99,235,0.32),inset_0_1px_0_0_rgba(255,255,255,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-[0_12px_30px_rgba(37,99,235,0.42),inset_0_1px_0_0_rgba(255,255,255,0.3)] active:scale-[0.98] motion-reduce:transform-none"
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-[#09090B]/90 px-4 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-white/25 hover:text-white"
                   >
-                    <Mail aria-hidden="true" className="h-4 w-4" />
-                    Send a message
+                    <Mail aria-hidden="true" className="h-4 w-4 text-zinc-400" />
+                    Email
                   </a>
+
+                  {whatsappHref && (
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Contact BARMO on WhatsApp Business"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.12] bg-[#09090B]/90 px-4 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-white/25 hover:text-white"
+                    >
+                      WhatsApp
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="h-4 w-4 text-zinc-400"
+                      />
+                    </a>
+                  )}
 
                   <a
                     href={PROFILE.linkedin}
@@ -83,10 +110,10 @@ export function ContactSection() {
                     href={PROFILE.instagram}
                     target="_blank"
                     rel="me noopener noreferrer"
-                    aria-label="Bhaskar Reddy on Instagram"
+                    aria-label="Bhaskar Reddy on Instagram (@_barmo_24)"
                     className="group inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#09090B]/90 px-4 py-3 text-sm font-medium text-zinc-200 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] transition duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:text-white motion-reduce:transform-none"
                   >
-                    {PROFILE.instagramLabel}
+                    Instagram
                     <ArrowUpRight
                       aria-hidden="true"
                       className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-200 motion-reduce:transform-none"
@@ -99,34 +126,98 @@ export function ContactSection() {
         </div>
       </section>
 
-      <footer className="py-8 text-xs text-zinc-400">
+      <footer className="py-10 text-xs text-zinc-400">
         <div
           aria-hidden="true"
           className="mx-auto mb-8 h-px max-w-5xl bg-gradient-to-r from-transparent via-white/[0.08] to-transparent"
         />
-        <div className="mx-auto flex max-w-5xl flex-col justify-between gap-3 px-5 sm:flex-row sm:items-center sm:px-6">
-          <span>
-            © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.role}
-          </span>
-          <nav aria-label="Footer" className="flex flex-wrap gap-5">
-            <Link href="/" className="transition-colors hover:text-white">
-              Home
-            </Link>
+        <div className="mx-auto grid max-w-5xl gap-8 px-5 sm:grid-cols-[1.2fr_1fr_1fr] sm:px-6">
+          <div>
+            <p className="text-sm font-semibold text-white">
+              © {PROFILE.name} · BARMO
+            </p>
+            <p className="mt-2 max-w-xs leading-relaxed text-zinc-400">
+              AI Builder, App Developer &amp; Founder of BARMO. Building
+              software products and practical AI tools.
+            </p>
+          </div>
+
+          <nav aria-label="Footer studio navigation" className="flex flex-col gap-2">
+            <span className="font-semibold uppercase tracking-wider text-zinc-300">
+              Platform
+            </span>
             <Link href="/about" className="transition-colors hover:text-white">
-              About
+              About Bhaskar Reddy
             </Link>
+            <Link href="/barmo" className="transition-colors hover:text-white">
+              About BARMO
+            </Link>
+            <Link href="/services" className="transition-colors hover:text-white">
+              Services &amp; Quotes
+            </Link>
+            <Link href="/projects" className="transition-colors hover:text-white">
+              Projects &amp; Case Studies
+            </Link>
+            <Link href="/experiments" className="transition-colors hover:text-white">
+              AI Experiments
+            </Link>
+            <Link href="/insights" className="transition-colors hover:text-white">
+              Insights
+            </Link>
+          </nav>
+
+          <nav aria-label="Footer projects and profiles" className="flex flex-col gap-2">
+            <span className="font-semibold uppercase tracking-wider text-zinc-300">
+              Projects &amp; Profiles
+            </span>
             <Link
-              href="/#projects"
+              href="/projects/flowba"
               className="transition-colors hover:text-white"
             >
-              Projects
+              Flowba
             </Link>
             <Link
-              href="/#contact"
+              href="/projects/onlyus"
               className="transition-colors hover:text-white"
             >
-              Contact
+              ONLYUS
             </Link>
+            <Link
+              href="/projects/barmo-ar"
+              className="transition-colors hover:text-white"
+            >
+              BARMO AR (COME RA)
+            </Link>
+            <Link
+              href="/projects/barmo-vr"
+              className="transition-colors hover:text-white"
+            >
+              BARMO VR
+            </Link>
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="me noopener noreferrer"
+              className="transition-colors hover:text-white"
+            >
+              GitHub
+            </a>
+            <a
+              href={PROFILE.instagram}
+              target="_blank"
+              rel="me noopener noreferrer"
+              className="transition-colors hover:text-white"
+            >
+              Instagram (@_barmo_24)
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="me noopener noreferrer"
+              className="transition-colors hover:text-white"
+            >
+              LinkedIn
+            </a>
           </nav>
         </div>
       </footer>

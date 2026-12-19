@@ -7,9 +7,9 @@ import { ScrollChrome } from "@/components/ScrollChrome";
 import { ContactSection } from "@/components/ContactSection";
 import { PROFILE, PROJECTS, SITE_URL } from "@/data/portfolio";
 
-const ABOUT_TITLE = "About Bhaskar Reddy | Young Tech Entrepreneur";
+const ABOUT_TITLE = "About Bhaskar Reddy | AI Builder, App Developer & Founder of BARMO";
 const ABOUT_DESCRIPTION =
-  "Learn about Bhaskar Reddy, an Android and AI developer creating Flowba, ONLYUS, BARMO, Looplab, and Voice CRM.";
+  "Meet Bhaskar Reddy, AI Builder, App Developer, and founder of BARMO creating Flowba, ONLYUS, BARMO AR, BARMO VR, Looplab, and custom business software.";
 
 export const metadata: Metadata = {
   title: ABOUT_TITLE,
@@ -52,10 +52,10 @@ export default function AboutPage() {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
       name: PROFILE.name,
-      jobTitle: PROFILE.role,
-      url: `${SITE_URL}/`,
+      jobTitle: PROFILE.combinedRole,
+      url: SITE_URL,
       image: `${SITE_URL}/assets/about.jpg`,
-      sameAs: [PROFILE.github, PROFILE.instagram, PROFILE.linkedin],
+      sameAs: [PROFILE.github, PROFILE.linkedin, PROFILE.instagram],
     },
   };
 
@@ -82,11 +82,11 @@ export default function AboutPage() {
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/[0.09] bg-[#101012] shadow-[0_24px_70px_rgba(0,0,0,0.6)]">
                 <Image
                   src="/assets/about.jpg"
-                  alt="Black and white portrait of Bhaskar Reddy in a dark blazer"
+                  alt="Bhaskar Reddy, AI Builder, App Developer and Founder of BARMO"
                   fill
                   priority
                   quality={85}
-                  sizes="(max-width: 768px) 90vw, 360px"
+                  sizes="(max-width: 768px) 340px, 360px"
                   className="object-cover object-top"
                 />
                 <div
@@ -134,7 +134,7 @@ export default function AboutPage() {
                 About {PROFILE.name}
               </p>
               <h1 className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-5xl sm:leading-[1.06]">
-                {PROFILE.role}
+                {PROFILE.combinedRole}
               </h1>
 
               <div className="mt-6 space-y-4 text-base leading-relaxed text-zinc-300">

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#090B10"/>
+  <rect x="70" y="54" width="660" height="392" rx="26" fill="#0E121B" stroke="#27272A" stroke-width="2"/>
+  <circle cx="400" cy="215" r="96" stroke="#1D4ED8" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="400" cy="215" r="64" fill="#172554" stroke="#3B82F6" stroke-width="2"/>
+  <circle cx="400" cy="215" r="24" fill="#60A5FA"/>
+  <rect x="260" y="352" width="280" height="44" rx="22" fill="#101522" stroke="#3B82F6"/>
+  <text x="400" y="379" fill="#E2E8F0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">BARMO AI OS · SARVAM VOICE</text>
+</svg>

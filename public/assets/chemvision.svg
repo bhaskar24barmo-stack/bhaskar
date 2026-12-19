@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#090B10"/>
+  <rect x="76" y="56" width="648" height="388" rx="24" fill="#0E121B" stroke="#27272A" stroke-width="2"/>
+  <polygon points="240,190 296,158 352,190 352,254 296,286 240,254" stroke="#60A5FA" stroke-width="2.5" fill="#172554" fill-opacity="0.45"/>
+  <polygon points="352,190 408,158 464,190 464,254 408,286 352,254" stroke="#38BDF8" stroke-width="2.5" fill="#0F172A"/>
+  <line x1="464" y1="222" x2="544" y2="222" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="566" cy="222" r="24" fill="#1D4ED8" stroke="#93C5FD" stroke-width="2"/>
+  <rect x="218" y="346" width="364" height="40" rx="14" fill="#101624" stroke="#27272A"/>
+  <text x="400" y="371" fill="#CBD5E1" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">CHEMVISION AI · REACTION PROMPT + TUTOR</text>
+</svg>

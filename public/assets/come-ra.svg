@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#090A0F"/>
+  <rect x="64" y="46" width="672" height="408" rx="30" fill="#0D1018" stroke="#27272A" stroke-width="2"/>
+  <rect x="86" y="68" width="628" height="364" rx="20" fill="#070910" stroke="#1E293B"/>
+  <!-- Camera viewfinder grid lines -->
+  <line x1="295" y1="68" x2="295" y2="432" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 6"/>
+  <line x1="505" y1="68" x2="505" y2="432" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 6"/>
+  <line x1="86" y1="190" x2="714" y2="190" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 6"/>
+  <line x1="86" y1="310" x2="714" y2="310" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 6"/>
+  <!-- Target lock reticle -->
+  <circle cx="400" cy="245" r="76" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.75"/>
+  <circle cx="400" cy="245" r="46" stroke="#60A5FA" stroke-width="2"/>
+  <circle cx="400" cy="245" r="6" fill="#60A5FA"/>
+  <path d="M352 192H334V210M448 192H466V210M352 298H334V280M448 298H466V280" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Top-left HUD badge -->
+  <rect x="108" y="90" width="166" height="32" rx="16" fill="#172554" stroke="#3B82F6"/>
+  <circle cx="128" cy="106" r="4" fill="#60A5FA"/>
+  <text x="142" y="111" fill="#E2E8F0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">COME RA · CAMERA AR</text>
+  <!-- Top-right HP / Radar pill -->
+  <rect x="530" y="90" width="162" height="32" rx="16" fill="#0F172A" stroke="#27272A"/>
+  <text x="611" y="111" fill="#93C5FD" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">100 HP · 360° RING</text>
+  <!-- Bottom-left MediaPipe lock indicator -->
+  <rect x="108" y="376" width="212" height="34" rx="10" fill="#0F172A" stroke="#1E293B"/>
+  <text x="124" y="397" fill="#CBD5E1" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500">Vision Lock · WebXR / APK</text>
+  <!-- Bottom-right trigger pill -->
+  <rect x="562" y="372" width="130" height="38" rx="19" fill="#2563EB"/>
+  <text x="627" y="396" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">PULSE · TAG</text>
+</svg>
