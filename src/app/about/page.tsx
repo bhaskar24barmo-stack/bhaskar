@@ -5,6 +5,9 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { PageBackdrop } from "@/components/PageBackdrop";
 import { ScrollChrome } from "@/components/ScrollChrome";
 import { ContactSection } from "@/components/ContactSection";
+import { RevealText } from "@/components/RevealText";
+import { TiltCard } from "@/components/TiltCard";
+import { OrbitTech3D } from "@/components/OrbitTech3D";
 import { PROFILE, PROJECTS, SITE_URL } from "@/data/portfolio";
 
 const ABOUT_TITLE = "About Bhaskar Reddy | AI Builder, App Developer & Founder of BARMO";
@@ -130,12 +133,15 @@ export default function AboutPage() {
             </div>
 
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-blue-400">
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-cyan-400">
                 About {PROFILE.name}
               </p>
-              <h1 className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-5xl sm:leading-[1.06]">
-                {PROFILE.combinedRole}
-              </h1>
+              <RevealText
+                as="h1"
+                mode="mask"
+                text={PROFILE.combinedRole}
+                className="text-hero-gradient mt-2.5 pb-1 text-3xl font-semibold tracking-[-0.03em] sm:text-5xl sm:leading-[1.06]"
+              />
 
               <div className="mt-6 space-y-4 text-base leading-relaxed text-zinc-300">
                 {PROFILE.fullAboutParagraphs.map((paragraph) => (
@@ -153,19 +159,10 @@ export default function AboutPage() {
               </div>
 
               <div className="mt-9">
-                <h2 className="text-lg font-semibold tracking-tight text-white">
-                  Tech stack
+                <h2 className="mb-3 text-lg font-semibold tracking-tight text-white">
+                  Interactive Tech Stack
                 </h2>
-                <ul className="mt-3 flex flex-wrap gap-2" aria-label="Technologies">
-                  {PROFILE.technologies.map((tech) => (
-                    <li
-                      key={tech}
-                      className="rounded-lg border border-white/[0.08] bg-[#101012]/85 px-3 py-1.5 text-xs font-medium text-zinc-300"
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
+                <OrbitTech3D />
               </div>
 
               <div className="mt-10">
@@ -174,23 +171,24 @@ export default function AboutPage() {
                 </h2>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
                   {PROJECTS.map((project) => (
-                    <Link
-                      key={project.id}
-                      href={`/projects/${project.slug}`}
-                      className="rounded-xl border border-white/[0.08] bg-[#101012]/80 p-4 transition-colors hover:border-white/[0.2]"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-semibold text-white">
-                          {project.title}
-                        </span>
-                        <span className="text-[11px] text-zinc-400">
-                          {project.status}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-xs text-zinc-400">
-                        {project.category}
-                      </p>
-                    </Link>
+                    <TiltCard key={project.id} intensity={5} cursorTag="project" className="rounded-xl">
+                      <Link
+                        href={`/projects/${project.slug}`}
+                        className="block rounded-xl border border-white/[0.09] bg-[#101218]/85 p-4 transition-colors hover:border-cyan-400/35"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-sm font-semibold text-white">
+                            {project.title}
+                          </span>
+                          <span className="text-[11px] text-cyan-300">
+                            {project.status}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs text-slate-400">
+                          {project.category}
+                        </p>
+                      </Link>
+                    </TiltCard>
                   ))}
                 </div>
               </div>

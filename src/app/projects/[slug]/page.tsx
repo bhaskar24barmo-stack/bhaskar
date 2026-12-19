@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowUpRight, CheckCircle2, Compass } from "lucide-react";
 import { PageBackdrop } from "@/components/PageBackdrop";
 import { ScrollChrome } from "@/components/ScrollChrome";
 import { ContactSection } from "@/components/ContactSection";
+import { RevealText } from "@/components/RevealText";
+import { MagneticButton } from "@/components/MagneticButton";
 import { PROFILE, PROJECTS, SITE_URL, getProjectBySlug } from "@/data/portfolio";
 
 export function generateStaticParams() {
@@ -147,26 +149,28 @@ export default async function ProjectDetailPage({
             </span>
           </div>
 
-          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
-            {project.officialName}
-          </h1>
+          <RevealText
+            as="h1"
+            mode="mask"
+            text={project.officialName}
+            className="text-hero-gradient mt-3 pb-1 text-3xl font-semibold tracking-[-0.03em] sm:text-5xl"
+          />
 
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
             {project.summary}
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             {project.href && (
-              <a
+              <MagneticButton
                 href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Visit live ${project.title} site`}
-                className="btn-shine inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-500"
+                external
+                ariaLabel={`Visit live ${project.title} site`}
+                className="btn-shine gap-1.5 rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-[#09090B] transition-colors hover:bg-cyan-300"
               >
-                Visit Live Site
+                <span>Visit Live Site</span>
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-              </a>
+              </MagneticButton>
             )}
             {project.githubHref && (
               <a

@@ -5,6 +5,8 @@ import { ArrowLeft, FlaskConical } from "lucide-react";
 import { PageBackdrop } from "@/components/PageBackdrop";
 import { ScrollChrome } from "@/components/ScrollChrome";
 import { ContactSection } from "@/components/ContactSection";
+import { RevealText } from "@/components/RevealText";
+import { TiltCard } from "@/components/TiltCard";
 import { AI_EXPERIMENTS } from "@/data/business";
 import { PROJECTS } from "@/data/portfolio";
 
@@ -52,13 +54,16 @@ export default function ExperimentsPage() {
           </Link>
 
           <div className="mt-7 max-w-3xl">
-            <p className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-blue-400">
+            <p className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-cyan-400">
               <FlaskConical aria-hidden="true" className="h-3.5 w-3.5" />
               BARMO R&amp;D Lab
             </p>
-            <h1 className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
-              AI Experiments &amp; Working Prototypes
-            </h1>
+            <RevealText
+              as="h1"
+              mode="mask"
+              text="AI Experiments & Working Prototypes"
+              className="text-hero-gradient mt-2.5 pb-1 text-3xl font-semibold tracking-[-0.03em] sm:text-5xl"
+            />
             <p className="mt-3 text-base leading-relaxed text-zinc-300">
               Experimental builds testing voice agents, computer vision,
               edtech chemistry AI, and cryptographic audit trails. Every item
@@ -69,10 +74,10 @@ export default function ExperimentsPage() {
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {AI_EXPERIMENTS.map((exp) => (
-              <article
-                key={exp.id}
-                className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#101012]/85 p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)]"
-              >
+              <TiltCard key={exp.id} intensity={6} className="h-full rounded-2xl">
+                <article
+                  className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#101218]/88 p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] backdrop-blur-md"
+                >
                 <div>
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.07] bg-[#09090B]">
                     <Image
@@ -119,11 +124,12 @@ export default function ExperimentsPage() {
                       </li>
                     ))}
                   </ul>
-                  <p className="text-[11px] leading-relaxed text-zinc-400">
+                  <p className="text-[11px] leading-relaxed text-slate-400">
                     {exp.caveat}
                   </p>
                 </div>
               </article>
+              </TiltCard>
             ))}
           </div>
 

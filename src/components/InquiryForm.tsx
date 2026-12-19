@@ -111,7 +111,7 @@ export function InquiryForm({ defaultService = "" }: InquiryFormProps) {
       aria-label="BARMO project quote request form"
     >
       <div>
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-blue-400">
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-cyan-400">
           Request a Quote
         </p>
         <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-white sm:text-2xl">
@@ -295,7 +295,7 @@ export function InquiryForm({ defaultService = "" }: InquiryFormProps) {
         <button
           type="submit"
           disabled={submitting}
-          className="btn-shine inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white shadow-[0_6px_24px_rgba(37,99,235,0.32),inset_0_1px_0_0_rgba(255,255,255,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 disabled:opacity-60 motion-reduce:transform-none"
+          className="btn-shine inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 text-sm font-semibold text-[#09090B] shadow-[0_8px_24px_rgba(34,211,238,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-cyan-300 disabled:opacity-60 motion-reduce:transform-none"
         >
           <Send aria-hidden="true" className="h-4 w-4" />
           {submitting ? "Preparing brief..." : "Request Custom Quote"}

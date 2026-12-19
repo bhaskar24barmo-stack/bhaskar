@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { ArrowRight, Menu, X } from "lucide-react";
 
 const LINKS = [
   { label: "Home", href: "/", match: "/" },
@@ -19,30 +20,17 @@ export function ScrollChrome() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const barRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const progress =
-        docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
-      if (barRef.current) {
-        barRef.current.style.transform = `scaleX(${progress})`;
-      }
-      setScrolled(window.scrollY > 20);
-    };
-
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    };
-
-    update();
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -63,17 +51,16 @@ export function ScrollChrome() {
 
   return (
     <>
-      <div
-        ref={barRef}
+      <motion.div
         aria-hidden="true"
-        className="fixed left-0 right-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-400 shadow-[0_0_12px_rgba(56,189,248,0.55)] transition-transform duration-75 motion-reduce:hidden"
-        style={{ transform: "scaleX(0)" }}
+        style={{ scaleX }}
+        className="fixed left-0 right-0 top-0 z-50 h-[2px] origin-left bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.65)] motion-reduce:hidden"
       />
 
       <header
         className={`sticky top-0 z-40 transition-all duration-300 ${
           scrolled
-            ? "bg-[#09090B]/90 shadow-[0_8px_30px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+            ? "bg-[#09090B]/90 shadow-[0_8px_30px_rgba(0,0,0,0.5)] backdrop-blur-xl"
             : "bg-[#09090B]/55 backdrop-blur-md"
         }`}
       >
@@ -84,7 +71,7 @@ export function ScrollChrome() {
           >
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-sky-400"
+              className="h-1.5 w-1.5 rounded-full bg-cyan-400"
             />
             <span>Bhaskar Reddy × BARMO</span>
           </Link>
@@ -103,7 +90,7 @@ export function ScrollChrome() {
                   className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-200 ${
                     isActive
                       ? "bg-white/[0.11] text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)]"
-                      : "text-zinc-400 hover:bg-white/[0.04] hover:text-white"
+                      : "text-slate-400 hover:bg-white/[0.04] hover:text-white"
                   }`}
                 >
                   {link.label}
@@ -115,10 +102,9 @@ export function ScrollChrome() {
           <div className="flex items-center gap-2">
             <Link
               href="/contact"
-              className="inline-flex min-h-[34px] items-center rounded-full bg-gradient-to-r from-blue-600 to-sky-500 px-3 py-1 text-[11px] font-medium text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22)] transition hover:brightness-110 sm:px-3.5 sm:py-1.5 sm:text-xs"
+              className="hidden min-h-[38px] items-center rounded-full bg-cyan-400 px-4 py-1.5 text-xs font-semibold text-[#09090B] transition hover:bg-cyan-300 lg:inline-flex"
             >
-              <span className="sm:hidden">Quote</span>
-              <span className="hidden sm:inline">Start a project</span>
+              Start a project
             </Link>
 
             <button
@@ -126,12 +112,12 @@ export function ScrollChrome() {
               aria-label={open ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#0B0E17] text-slate-300 transition hover:text-white lg:hidden"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#101218] text-slate-200 transition hover:border-cyan-400/40 hover:text-white lg:hidden"
             >
               {open ? (
-                <X aria-hidden="true" className="h-4 w-4" />
+                <X aria-hidden="true" className="h-5 w-5" />
               ) : (
-                <Menu aria-hidden="true" className="h-4 w-4" />
+                <Menu aria-hidden="true" className="h-5 w-5" />
               )}
             </button>
           </div>
@@ -139,42 +125,91 @@ export function ScrollChrome() {
 
         <div
           aria-hidden="true"
-          className={`h-px w-full bg-gradient-to-r from-transparent via-white/[0.1] to-transparent transition-opacity duration-300 ${
+          className={`h-px w-full bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent transition-opacity duration-300 ${
             scrolled ? "opacity-100" : "opacity-0"
           }`}
         />
-
-        {open && (
-          <nav
-            aria-label="Mobile"
-            className="animate-menu-in border-t border-white/[0.08] bg-[#05060A]/95 px-4 backdrop-blur-xl lg:hidden"
-          >
-            <div className="grid grid-cols-2 gap-2 py-4">
-              {LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className={`flex min-h-[44px] items-center rounded-xl border px-3.5 py-2.5 text-sm font-medium transition ${
-                    isRouteActive(link.match)
-                      ? "border-sky-400/35 bg-sky-400/10 text-white"
-                      : "border-white/[0.07] bg-[#0B0E17]/90 text-slate-300 hover:border-white/20 hover:text-white"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <Link
-                href="/contact"
-                onClick={() => setOpen(false)}
-                className="col-span-2 mt-1 flex min-h-[44px] items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-4 py-2.5 text-sm font-medium text-white shadow-[0_6px_20px_rgba(37,99,235,0.3)]"
-              >
-                Start a project / Request Quote
-              </Link>
-            </div>
-          </nav>
-        )}
       </header>
+
+      {/* Mobile Bottom-Sheet Full-Screen Navigation Overlay */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex flex-col justify-end bg-black/75 backdrop-blur-md lg:hidden"
+            onClick={() => setOpen(false)}
+          >
+            <motion.nav
+              aria-label="Mobile navigation"
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ type: "spring", stiffness: 320, damping: 32 }}
+              onClick={(e) => e.stopPropagation()}
+              className="rounded-t-3xl border-t border-white/[0.12] bg-[#0B0E17] px-5 pb-8 pt-5 shadow-[0_-24px_60px_rgba(0,0,0,0.85)]"
+            >
+              <div className="mx-auto mb-5 h-1 w-12 rounded-full bg-white/20" />
+              <div className="mb-4 flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-400">
+                  Navigation
+                </span>
+                <button
+                  type="button"
+                  aria-label="Close navigation menu"
+                  onClick={() => setOpen(false)}
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#09090B] text-slate-200"
+                >
+                  <X aria-hidden="true" className="h-5 w-5" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                {LINKS.map((link) => {
+                  const active = isRouteActive(link.match);
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      className={`flex min-h-[48px] items-center justify-between rounded-xl border px-4 text-sm font-medium transition ${
+                        active
+                          ? "border-cyan-400/40 bg-cyan-400/12 text-white"
+                          : "border-white/[0.08] bg-[#09090B]/90 text-slate-200"
+                      }`}
+                    >
+                      <span>{link.label}</span>
+                    </Link>
+                  );
+                })}
+                <Link
+                  href="/contact"
+                  onClick={() => setOpen(false)}
+                  className="col-span-2 mt-1 flex min-h-[52px] items-center justify-between rounded-xl bg-cyan-400 px-5 text-sm font-semibold text-[#09090B]"
+                >
+                  <span>Start a project / Request Quote</span>
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </Link>
+              </div>
+            </motion.nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Mobile sticky thumb-friendly Start a Project CTA */}
+      {pathname !== "/contact" && (
+        <div className="fixed bottom-4 right-4 z-40 lg:hidden">
+          <Link
+            href="/contact"
+            className="btn-shine inline-flex min-h-[48px] items-center gap-2 rounded-full bg-cyan-400 px-5 py-3 text-xs font-semibold text-[#09090B] shadow-[0_10px_30px_rgba(34,211,238,0.35)] transition active:scale-95"
+          >
+            <span>Start a project</span>
+            <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      )}
     </>
   );
 }

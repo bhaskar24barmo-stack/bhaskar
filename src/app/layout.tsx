@@ -4,6 +4,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { PROFILE, SITE_URL } from "@/data/portfolio";
 import { getGlobalGraphJsonLd } from "@/lib/schema";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { CustomCursor } from "@/components/CustomCursor";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -129,7 +131,10 @@ export default function RootLayout({
             </Script>
           </>
         ) : null}
-        {children}
+        <SmoothScrollProvider>
+          <CustomCursor />
+          {children}
+        </SmoothScrollProvider>
       </body>
     </html>
   );

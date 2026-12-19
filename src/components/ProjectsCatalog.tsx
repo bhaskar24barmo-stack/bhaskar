@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECTS, type DevelopmentStage } from "@/data/portfolio";
+import { TiltCard } from "@/components/TiltCard";
 
 type FilterKey = "all" | "live" | "prototypes" | "studio";
 
@@ -47,8 +48,8 @@ export function ProjectsCatalog() {
               onClick={() => setFilter(item.key)}
               className={`rounded-full px-4 py-2 text-xs font-medium transition-colors ${
                 active
-                  ? "bg-blue-600 text-white"
-                  : "border border-white/[0.1] bg-[#101012] text-zinc-300 hover:border-white/25 hover:text-white"
+                  ? "bg-cyan-400 font-semibold text-[#09090B]"
+                  : "border border-white/[0.1] bg-[#101218] text-slate-300 hover:border-cyan-400/40 hover:text-white"
               }`}
             >
               {item.label}
@@ -59,10 +60,8 @@ export function ProjectsCatalog() {
 
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         {visibleProjects.map((project) => (
-          <article
-            key={project.id}
-            className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#101012]/85 p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)]"
-          >
+          <TiltCard key={project.id} intensity={6} cursorTag="project" className="h-full rounded-2xl">
+            <article className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#101218]/88 p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] backdrop-blur-md">
             <div>
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.07] bg-[#09090B]">
                 <Image
@@ -122,7 +121,7 @@ export function ProjectsCatalog() {
                     href={project.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white transition hover:bg-blue-500"
+                    className="btn-shine inline-flex min-h-[38px] items-center gap-1 rounded-lg bg-cyan-400 px-3.5 py-2 text-xs font-semibold text-[#09090B] transition hover:bg-cyan-300"
                   >
                     Visit
                     <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -141,13 +140,14 @@ export function ProjectsCatalog() {
                 )}
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="ml-auto text-xs font-medium text-blue-400 hover:text-blue-300"
+                  className="ml-auto text-xs font-medium text-cyan-300 hover:text-cyan-200"
                 >
                   Read case study →
                 </Link>
               </div>
             </div>
           </article>
+          </TiltCard>
         ))}
       </div>
     </div>
