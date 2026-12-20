@@ -69,6 +69,7 @@ export function ProjectsCatalog() {
                   alt={project.imageAlt}
                   fill
                   loading="lazy"
+                  unoptimized={project.image.endsWith(".svg")}
                   quality={85}
                   sizes="(max-width: 768px) 92vw, 460px"
                   className="object-cover object-top"

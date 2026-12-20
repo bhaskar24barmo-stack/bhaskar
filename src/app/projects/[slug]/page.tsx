@@ -209,6 +209,7 @@ export default async function ProjectDetailPage({
                   alt={project.imageAlt}
                   fill
                   priority
+                  unoptimized={project.image.endsWith(".svg")}
                   quality={85}
                   sizes="(max-width: 896px) 94vw, 840px"
                   className="object-cover object-top"

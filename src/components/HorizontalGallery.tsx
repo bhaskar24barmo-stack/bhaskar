@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
@@ -33,15 +32,13 @@ function GalleryProjectCard({ project }: { project: ProjectItem }) {
             aria-label={`Open ${project.title} case study`}
             className="block"
           >
-            <motion.div
-              layoutId={`project-media-${project.slug}`}
-              className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#09090B]"
-            >
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#09090B]">
               <Image
                 src={project.image}
                 alt={project.imageAlt}
                 fill
-                loading="lazy"
+                loading="eager"
+                unoptimized={project.image.endsWith(".svg")}
                 quality={85}
                 sizes="(max-width: 768px) 84vw, 440px"
                 className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transform-none"
@@ -50,7 +47,7 @@ function GalleryProjectCard({ project }: { project: ProjectItem }) {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/60 via-transparent to-transparent"
               />
-            </motion.div>
+            </div>
           </Link>
 
           <div className="mt-4 flex items-center justify-between gap-2">
@@ -115,7 +112,8 @@ function GalleryProjectCard({ project }: { project: ProjectItem }) {
 }
 
 export function HorizontalGallery() {
-  const sectionRef = useRef<HTMLDivElement>(null);
+  const runwayRef = useRef<HTMLDivElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const mobileTrackRef = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
@@ -123,36 +121,57 @@ export function HorizontalGallery() {
   const items = PROJECTS.filter((p) => GALLERY_SLUGS.includes(p.slug));
 
   useEffect(() => {
-    const section = sectionRef.current;
+    const runway = runwayRef.current;
+    const sticky = stickyRef.current;
     const track = trackRef.current;
-    if (!section || !track) return;
+    if (!runway || !sticky || !track) return;
 
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (reduced) return;
+    if (reduced) {
+      runway.style.height = "auto";
+      return;
+    }
 
     const mm = gsap.matchMedia();
 
     mm.add("(min-width: 1024px)", () => {
       const getScrollAmount = () =>
-        Math.max(0, track.scrollWidth - section.clientWidth + 64);
+        Math.max(0, track.scrollWidth - sticky.clientWidth + 64);
 
-      if (getScrollAmount() <= 0) return;
+      const syncRunwayHeight = () => {
+        const amount = getScrollAmount();
+        runway.style.height =
+          amount > 0 ? `${sticky.offsetHeight + amount}px` : "auto";
+      };
+
+      syncRunwayHeight();
+      ScrollTrigger.addEventListener("refreshInit", syncRunwayHeight);
+
+      if (getScrollAmount() <= 0) {
+        return () => {
+          ScrollTrigger.removeEventListener("refreshInit", syncRunwayHeight);
+          runway.style.height = "auto";
+        };
+      }
 
       gsap.to(track, {
         x: () => -getScrollAmount(),
         ease: "none",
         scrollTrigger: {
-          trigger: section,
-          start: "top 12%",
+          trigger: runway,
+          start: "top 64px",
           end: () => `+=${getScrollAmount()}`,
-          pin: true,
           scrub: 0.9,
           invalidateOnRefresh: true,
-          anticipatePin: 1,
         },
       });
+
+      return () => {
+        ScrollTrigger.removeEventListener("refreshInit", syncRunwayHeight);
+        runway.style.height = "auto";
+      };
     });
 
     return () => mm.revert();
@@ -183,12 +202,10 @@ export function HorizontalGallery() {
 
   return (
     <div id="projects" className="relative py-14 lg:py-20">
-      {/* Desktop pinned horizontal scroll gallery */}
-      <div
-        ref={sectionRef}
-        className="hidden overflow-hidden lg:block"
-      >
-        <div className="mx-auto mb-8 flex max-w-6xl items-end justify-between px-8">
+      {/* Desktop CSS-sticky horizontal scroll runway (avoids GSAP pin-spacer DOM reparenting) */}
+      <div ref={runwayRef} className="relative hidden lg:block">
+        <div ref={stickyRef} className="sticky top-16 overflow-hidden py-4">
+          <div className="mx-auto mb-8 flex max-w-6xl items-end justify-between px-8">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-cyan-400">
               02 — Selected Work
@@ -257,6 +274,7 @@ export function HorizontalGallery() {
               </div>
             </TiltCard>
           </div>
+        </div>
         </div>
       </div>
 

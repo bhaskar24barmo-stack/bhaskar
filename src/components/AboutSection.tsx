@@ -12,7 +12,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden py-14 sm:py-18 lg:py-24"
+      className="relative overflow-x-clip py-14 sm:py-18 lg:py-24"
     >
       <div className="mx-auto grid max-w-5xl items-start gap-10 px-4 sm:px-6 md:grid-cols-[0.82fr_1.18fr] lg:gap-14 lg:px-8 xl:max-w-6xl">
         <div className="mx-auto w-full max-w-[265px] sm:max-w-[320px] md:sticky md:top-24 md:max-w-[350px]">
@@ -28,7 +28,6 @@ export function AboutSection() {
               src="/assets/about.jpg"
               alt="Bhaskar Reddy, founder of BARMO, adjusting his dark blazer in a black-and-white portrait"
               fill
-              loading="lazy"
               quality={85}
               sizes="(max-width: 640px) 265px, (max-width: 1024px) 320px, 350px"
               className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transform-none"
