@@ -233,7 +233,10 @@ details summary::-webkit-details-marker {
   inset: 0;
   z-index: 90;
   pointer-events: none;
-  opacity: 0.045;
+  opacity: 0.04;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 
@@ -271,6 +274,8 @@ details summary::-webkit-details-marker {
 .hero-letter {
   display: inline-block;
   will-change: transform, color;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
   transition: color 0.16s ease;
 }
 
@@ -318,6 +323,8 @@ details summary::-webkit-details-marker {
   border-radius: 9999px;
   border: 1px dashed rgba(10, 10, 10, 0.28);
   pointer-events: none;
+  will-change: transform;
+  backface-visibility: hidden;
   animation: gyroSpinA 20s linear infinite;
 }
 
@@ -330,7 +337,18 @@ details summary::-webkit-details-marker {
   border-radius: 9999px;
   border: 1.5px solid rgba(255, 59, 48, 0.45);
   pointer-events: none;
+  will-change: transform;
+  backface-visibility: hidden;
   animation: gyroSpinB 14s linear infinite;
+}
+
+@media (max-width: 640px) {
+  .z-pill-plane {
+    box-shadow: 2px 2px 0 #0a0a0a;
+  }
+  .review-card {
+    transform: none;
+  }
 }
 
 .cube-scene {

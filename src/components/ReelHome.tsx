@@ -99,8 +99,13 @@ export function ReelHome() {
   const heroStageRef = useRef<HTMLDivElement>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
   const mapStageRef = useRef<HTMLDivElement>(null);
+  const workTrackRef = useRef<HTMLDivElement>(null);
   const marqueeRef = useRef<HTMLDivElement>(null);
   const cubeRef = useRef<HTMLDivElement>(null);
+  const videoSectionRef = useRef<HTMLElement>(null);
+  const videoFrameRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoBarRef = useRef<HTMLDivElement>(null);
   const preloaderRef = useRef<HTMLDivElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
   const cursorDotRef = useRef<HTMLDivElement>(null);
@@ -115,6 +120,29 @@ export function ReelHome() {
   const [meMissing, setMeMissing] = useState(false);
   const [aboutFallback, setAboutFallback] = useState(false);
   const [onlyusFallback, setOnlyusFallback] = useState(false);
+  const [activeWorkSlide, setActiveWorkSlide] = useState(0);
+  const [videoScrubMode, setVideoScrubMode] = useState(true);
+  const videoScrubRef = useRef(true);
+
+  const scrollWorkTo = (index: number) => {
+    const el = workTrackRef.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(3, index));
+    const card = el.children[clamped] as HTMLElement | undefined;
+    if (card) {
+      el.scrollTo({ left: card.offsetLeft - 16, behavior: "smooth" });
+      setActiveWorkSlide(clamped);
+    }
+  };
+
+  const onWorkScroll = () => {
+    const el = workTrackRef.current;
+    if (!el) return;
+    const step = el.clientWidth * 0.86;
+    if (step > 0) {
+      setActiveWorkSlide(Math.max(0, Math.min(3, Math.round(el.scrollLeft / step))));
+    }
+  };
 
   const worldDots = useMemo(() => {
     const dots: { x: number; y: number }[] = [];
@@ -366,6 +394,53 @@ export function ReelHome() {
             start: "top top",
             end: "bottom bottom",
             scrub: 0.5,
+          },
+        });
+      }
+
+      if (videoSectionRef.current && videoFrameRef.current) {
+        gsap.fromTo(
+          videoFrameRef.current,
+          {
+            rotateX: 14,
+            scale: 0.88,
+            y: 28,
+            transformPerspective: 1300,
+          },
+          {
+            rotateX: 0,
+            scale: 1,
+            y: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: videoSectionRef.current,
+              start: "top 86%",
+              end: "center center",
+              scrub: 0.65,
+            },
+          }
+        );
+
+        let rafPending = false;
+        ScrollTrigger.create({
+          trigger: videoSectionRef.current,
+          start: "top 80%",
+          end: "bottom 20%",
+          onUpdate: (self) => {
+            if (videoBarRef.current) {
+              videoBarRef.current.style.transform = `scaleX(${self.progress.toFixed(3)})`;
+            }
+            const vid = videoRef.current;
+            if (!vid || !videoScrubRef.current) return;
+            if (vid.readyState >= 1 && Number.isFinite(vid.duration) && vid.duration > 0) {
+              if (!rafPending) {
+                rafPending = true;
+                requestAnimationFrame(() => {
+                  rafPending = false;
+                  vid.currentTime = self.progress * vid.duration;
+                });
+              }
+            }
           },
         });
       }
@@ -640,6 +715,8 @@ export function ReelHome() {
           });
         });
 
+        gsap.ticker.lagSmoothing(1000, 16);
+
         const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ/#*";
         root.querySelectorAll<HTMLElement>(".nav-scramble").forEach((link) => {
           const target = link.getAttribute("data-scramble") || link.textContent || "";
@@ -668,6 +745,42 @@ export function ReelHome() {
             clearInterval(timer);
             link.removeEventListener("mouseenter", onSEnter);
           });
+        });
+      } else {
+        // Mobile touch & gyroscope smooth 3D hero parallax (passive, 60fps GPU)
+        const portrait = portraitRef.current;
+        const heroStage = heroStageRef.current;
+        const xPic = portrait ? gsap.quickTo(portrait, "x", { duration: 0.5, ease: "power3.out" }) : null;
+        const yPic = portrait ? gsap.quickTo(portrait, "y", { duration: 0.5, ease: "power3.out" }) : null;
+        const rHeroY = heroStage ? gsap.quickTo(heroStage, "rotationY", { duration: 0.55, ease: "power3.out" }) : null;
+        const rHeroX = heroStage ? gsap.quickTo(heroStage, "rotationX", { duration: 0.55, ease: "power3.out" }) : null;
+
+        const onTouchMove = (e: TouchEvent) => {
+          const t = e.touches[0];
+          if (!t) return;
+          const nx = t.clientX / window.innerWidth - 0.5;
+          const ny = t.clientY / window.innerHeight - 0.5;
+          xPic?.(nx * 18);
+          yPic?.(ny * 12);
+          rHeroY?.(nx * 5);
+          rHeroX?.(-ny * 4);
+        };
+
+        const onDeviceOrient = (e: DeviceOrientationEvent) => {
+          if (e.gamma == null || e.beta == null) return;
+          const nx = Math.max(-1, Math.min(1, e.gamma / 30)) * 0.5;
+          const ny = Math.max(-1, Math.min(1, (e.beta - 45) / 35)) * 0.5;
+          xPic?.(nx * 16);
+          yPic?.(ny * 10);
+          rHeroY?.(nx * 5);
+          rHeroX?.(-ny * 4);
+        };
+
+        window.addEventListener("touchmove", onTouchMove, { passive: true });
+        window.addEventListener("deviceorientation", onDeviceOrient, { passive: true });
+        cleanups.push(() => {
+          window.removeEventListener("touchmove", onTouchMove);
+          window.removeEventListener("deviceorientation", onDeviceOrient);
         });
       }
     }, root);
@@ -954,7 +1067,7 @@ export function ReelHome() {
            ================================================================= */}
         <section
           id="hero"
-          className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden border-b border-[#0A0A0A] bg-[#F4F4F2] px-4 pb-20 pt-24 sm:px-8 sm:pb-16 sm:pt-28"
+          className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden border-b border-[#0A0A0A] bg-[#F4F4F2] px-4 pb-24 pt-24 sm:px-8 sm:pb-16 sm:pt-28"
         >
           <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.16em]">
             <span className="rounded-full border border-[#0A0A0A] px-3 py-1">
@@ -1153,6 +1266,88 @@ export function ReelHome() {
         </section>
 
         {/* =================================================================
+            SECTION 2B: SCROLL-LINKED 3D MOTION VIDEO SHOWCASE
+           ================================================================= */}
+        <section
+          id="vision-video"
+          ref={videoSectionRef}
+          aria-label="Scroll-linked 3D motion reel"
+          className="border-b border-[#0A0A0A] bg-[#F4F4F2] px-4 py-16 sm:px-8 sm:py-24"
+        >
+          <div className="mx-auto max-w-[1440px]">
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#0A0A0A] pb-5">
+              <div>
+                <span className="rounded-full border border-[#FF3B30] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FF3B30]">
+                  Motion Reel · Scroll-Linked 3D
+                </span>
+                <SplitHeading
+                  text="Ship in Motion."
+                  className="font-editorial mt-3 text-4xl text-[#0A0A0A] sm:text-6xl"
+                />
+              </div>
+
+              <button
+                type="button"
+                data-cursor="link"
+                onClick={() => {
+                  const next = !videoScrubRef.current;
+                  videoScrubRef.current = next;
+                  setVideoScrubMode(next);
+                  const vid = videoRef.current;
+                  if (!vid) return;
+                  if (next) {
+                    vid.pause();
+                  } else {
+                    void vid.play().catch(() => {});
+                  }
+                }}
+                className="min-h-[44px] rounded-full border border-[#0A0A0A] bg-[#0A0A0A] px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F4F4F2] transition-colors hover:border-[#FF3B30] hover:bg-[#FF3B30]"
+              >
+                {videoScrubMode ? "Mode: Scroll Scrub ↕" : "Mode: Auto Loop ▶"}
+              </button>
+            </div>
+
+            <div className="stage-3d mt-8">
+              <div
+                ref={videoFrameRef}
+                className="relative overflow-hidden border border-[#0A0A0A] bg-[#0A0A0A] shadow-[8px_8px_0_#0A0A0A] will-change-transform"
+              >
+                <div className="relative aspect-[4/3] w-full sm:aspect-[16/9] lg:aspect-[21/9]">
+                  <video
+                    ref={videoRef}
+                    src="/assets/clip.mp4"
+                    poster="/assets/clip-poster.jpg"
+                    muted
+                    playsInline
+                    loop
+                    preload="auto"
+                    aria-label="Bhaskar Reddy BARMO product motion reel"
+                    className="h-full w-full object-cover grayscale contrast-125"
+                  />
+
+                  <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] sm:inset-x-5 sm:top-5">
+                    <span className="rounded-full border border-[#F4F4F2]/40 bg-[#0A0A0A]/85 px-3 py-1 text-[#F4F4F2]">
+                      BARMO 3D REEL
+                    </span>
+                    <span className="rounded-full border border-[#FF3B30] bg-[#FF3B30] px-3 py-1 text-[#F4F4F2]">
+                      {videoScrubMode ? "Scroll Linked" : "Playing"}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Live Scroll-Linked Video Progress Strip */}
+                <div className="h-1.5 w-full bg-[#0A0A0A]">
+                  <div
+                    ref={videoBarRef}
+                    className="h-full w-full origin-left scale-x-0 bg-[#FF3B30] will-change-transform"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =================================================================
             SECTION 3: ABOUT
            ================================================================= */}
         <section
@@ -1303,11 +1498,15 @@ export function ReelHome() {
               </div>
             </div>
 
-            <div className="mt-12 grid gap-8 md:grid-cols-2">
+            <div
+              ref={workTrackRef}
+              onScroll={onWorkScroll}
+              className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:pb-0"
+            >
               {/* 01: Flowba */}
               <article
                 data-cursor="project"
-                className="work-card card-3d group border border-[#0A0A0A] bg-[#F4F4F2] p-5 hover:border-[#FF3B30] sm:p-7"
+                className="work-card card-3d group w-[86vw] max-w-[460px] shrink-0 snap-center border border-[#0A0A0A] bg-[#F4F4F2] p-5 hover:border-[#FF3B30] md:w-auto md:max-w-none md:shrink md:p-7"
               >
                 <div className="card-3d-layer-sm flex items-start justify-between gap-4">
                   <span className="font-editorial text-6xl leading-none text-[#0A0A0A] sm:text-7xl">
@@ -1379,7 +1578,7 @@ export function ReelHome() {
               {/* 02: ONLYUS */}
               <article
                 data-cursor="project"
-                className="work-card card-3d group border border-[#0A0A0A] bg-[#F4F4F2] p-5 hover:border-[#FF3B30] sm:p-7"
+                className="work-card card-3d group w-[86vw] max-w-[460px] shrink-0 snap-center border border-[#0A0A0A] bg-[#F4F4F2] p-5 hover:border-[#FF3B30] md:w-auto md:max-w-none md:shrink md:p-7"
               >
                 <div className="card-3d-layer-sm flex items-start justify-between gap-4">
                   <span className="font-editorial text-6xl leading-none text-[#0A0A0A] sm:text-7xl">
@@ -1461,7 +1660,7 @@ export function ReelHome() {
               {/* 03: BARMO AR */}
               <article
                 data-cursor="project"
-                className="work-card card-3d group border border-[#0A0A0A] bg-[#F4F4F2] p-5 hover:border-[#FF3B30] sm:p-7"
+                className="work-card card-3d group w-[86vw] max-w-[460px] shrink-0 snap-center border border-[#0A0A0A] bg-[#F4F4F2] p-5 hover:border-[#FF3B30] md:w-auto md:max-w-none md:shrink md:p-7"
               >
                 <div className="card-3d-layer-sm flex items-start justify-between gap-4">
                   <span className="font-editorial text-6xl leading-none text-[#0A0A0A] sm:text-7xl">
@@ -1533,7 +1732,7 @@ export function ReelHome() {
               {/* 04: BARMO VR */}
               <article
                 data-cursor="project"
-                className="work-card card-3d group border border-[#0A0A0A] bg-[#F4F4F2] p-5 hover:border-[#FF3B30] sm:p-7"
+                className="work-card card-3d group w-[86vw] max-w-[460px] shrink-0 snap-center border border-[#0A0A0A] bg-[#F4F4F2] p-5 hover:border-[#FF3B30] md:w-auto md:max-w-none md:shrink md:p-7"
               >
                 <div className="card-3d-layer-sm flex items-start justify-between gap-4">
                   <span className="font-editorial text-6xl leading-none text-[#0A0A0A] sm:text-7xl">
@@ -1592,6 +1791,40 @@ export function ReelHome() {
                   </Link>
                 </div>
               </article>
+            </div>
+
+            {/* Mobile Carousel Pagination & Thumb Controls (48x48 tap targets) */}
+            <div className="mt-5 flex items-center justify-between md:hidden">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                {[0, 1, 2, 3].map((idx) => (
+                  <span
+                    key={idx}
+                    className={`h-1.5 rounded-full transition-all ${
+                      activeWorkSlide === idx
+                        ? "w-6 bg-[#FF3B30]"
+                        : "w-1.5 bg-[#0A0A0A]/25"
+                    }`}
+                  />
+                ))}
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Previous project"
+                  onClick={() => scrollWorkTo(activeWorkSlide - 1)}
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#0A0A0A] bg-[#F4F4F2] text-sm font-semibold text-[#0A0A0A] active:bg-[#0A0A0A] active:text-[#F4F4F2]"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next project"
+                  onClick={() => scrollWorkTo(activeWorkSlide + 1)}
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#0A0A0A] bg-[#F4F4F2] text-sm font-semibold text-[#0A0A0A] active:bg-[#0A0A0A] active:text-[#F4F4F2]"
+                >
+                  →
+                </button>
+              </div>
             </div>
 
             {/* Compact Catalog Strip */}
@@ -1676,8 +1909,8 @@ export function ReelHome() {
                 ))}
               </svg>
 
-              <div className="grid gap-6 lg:pointer-events-none lg:absolute lg:inset-0 lg:block">
-                <article className="review-card relative border border-[#0A0A0A] bg-[#F4F4F2] p-5 shadow-[6px_6px_0_#0A0A0A] lg:pointer-events-auto lg:absolute lg:left-[3%] lg:top-[8%] lg:w-[260px]">
+              <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:pointer-events-none lg:absolute lg:inset-0 lg:block lg:overflow-visible lg:pb-0">
+                <article className="review-card relative w-[82vw] max-w-[330px] shrink-0 snap-center border border-[#0A0A0A] bg-[#F4F4F2] p-5 shadow-[6px_6px_0_#0A0A0A] lg:pointer-events-auto lg:absolute lg:left-[3%] lg:top-[8%] lg:w-[260px] lg:max-w-none lg:shrink">
                   <span
                     className="pin-pulse relative mb-3 inline-block h-3 w-3 rounded-full bg-[#FF3B30]"
                     aria-hidden="true"
@@ -1693,7 +1926,7 @@ export function ReelHome() {
                   </p>
                 </article>
 
-                <article className="review-card relative border border-[#0A0A0A] bg-[#F4F4F2] p-5 shadow-[6px_6px_0_#0A0A0A] lg:pointer-events-auto lg:absolute lg:left-[35%] lg:top-[6%] lg:w-[260px]">
+                <article className="review-card relative w-[82vw] max-w-[330px] shrink-0 snap-center border border-[#0A0A0A] bg-[#F4F4F2] p-5 shadow-[6px_6px_0_#0A0A0A] lg:pointer-events-auto lg:absolute lg:left-[35%] lg:top-[6%] lg:w-[260px] lg:max-w-none lg:shrink">
                   <span
                     className="pin-pulse relative mb-3 inline-block h-3 w-3 rounded-full bg-[#FF3B30]"
                     aria-hidden="true"
@@ -1709,7 +1942,7 @@ export function ReelHome() {
                   </p>
                 </article>
 
-                <article className="review-card relative border border-[#0A0A0A] bg-[#F4F4F2] p-5 shadow-[6px_6px_0_#0A0A0A] lg:pointer-events-auto lg:absolute lg:bottom-[6%] lg:left-[44%] lg:w-[270px]">
+                <article className="review-card relative w-[82vw] max-w-[330px] shrink-0 snap-center border border-[#0A0A0A] bg-[#F4F4F2] p-5 shadow-[6px_6px_0_#0A0A0A] lg:pointer-events-auto lg:absolute lg:bottom-[6%] lg:left-[44%] lg:w-[270px] lg:max-w-none lg:shrink">
                   <span
                     className="pin-pulse relative mb-3 inline-block h-3 w-3 rounded-full bg-[#FF3B30]"
                     aria-hidden="true"
@@ -1725,7 +1958,7 @@ export function ReelHome() {
                   </p>
                 </article>
 
-                <article className="review-card relative border border-[#0A0A0A] bg-[#F4F4F2] p-5 shadow-[6px_6px_0_#0A0A0A] lg:pointer-events-auto lg:absolute lg:right-[3%] lg:top-[12%] lg:w-[260px]">
+                <article className="review-card relative w-[82vw] max-w-[330px] shrink-0 snap-center border border-[#0A0A0A] bg-[#F4F4F2] p-5 shadow-[6px_6px_0_#0A0A0A] lg:pointer-events-auto lg:absolute lg:right-[3%] lg:top-[12%] lg:w-[260px] lg:max-w-none lg:shrink">
                   <span
                     className="pin-pulse relative mb-3 inline-block h-3 w-3 rounded-full bg-[#FF3B30]"
                     aria-hidden="true"

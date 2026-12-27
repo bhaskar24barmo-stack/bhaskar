@@ -16,13 +16,15 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (reducedMotion) return;
+    const coarsePointer = window.matchMedia(
+      "(hover: none) and (pointer: coarse)"
+    ).matches;
+    if (reducedMotion || coarsePointer) return;
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.25,
     });
 
     lenis.on("scroll", ScrollTrigger.update);
