@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export function CustomCursor() {
+  const pathname = usePathname();
+  const isHomeReel = pathname === "/";
   const [enabled, setEnabled] = useState(false);
   const [mode, setMode] = useState<"default" | "link" | "project">("default");
   const [visible, setVisible] = useState(false);
@@ -53,7 +56,7 @@ export function CustomCursor() {
     };
   }, [mouseX, mouseY, visible]);
 
-  if (!enabled) return null;
+  if (!enabled || isHomeReel) return null;
 
   const size = mode === "project" ? 72 : mode === "link" ? 44 : 26;
 

@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/assets/favicon.svg",
+    icon: "/logo-me.png",
   },
   alternates: {
     canonical: "/",
@@ -109,6 +109,15 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={inter.variable}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="min-h-screen bg-transparent text-zinc-50 antialiased">
         <a
           href="#main-content"
