@@ -257,6 +257,15 @@ details summary::-webkit-details-marker {
   user-select: none;
 }
 
+@media (max-width: 767px) {
+  .work-card[data-inactive="left"] {
+    transform: perspective(900px) scale(0.94) rotateY(5deg);
+  }
+  .work-card[data-inactive="right"] {
+    transform: perspective(900px) scale(0.94) rotateY(-5deg);
+  }
+}
+
 @media (max-width: 640px) {
   .hero-giant-text {
     font-size: clamp(3.35rem, 16vw, 5.2rem);
@@ -342,6 +351,15 @@ details summary::-webkit-details-marker {
   animation: gyroSpinB 14s linear infinite;
 }
 
+@media (max-width: 767px) {
+  .work-card[data-inactive="left"] {
+    transform: perspective(900px) scale(0.94) rotateY(5deg);
+  }
+  .work-card[data-inactive="right"] {
+    transform: perspective(900px) scale(0.94) rotateY(-5deg);
+  }
+}
+
 @media (max-width: 640px) {
   .z-pill-plane {
     box-shadow: 2px 2px 0 #0a0a0a;
@@ -414,6 +432,15 @@ details summary::-webkit-details-marker {
     100% 100%,
     0% 100%
   );
+}
+
+@media (max-width: 767px) {
+  .work-card[data-inactive="left"] {
+    transform: perspective(900px) scale(0.94) rotateY(5deg);
+  }
+  .work-card[data-inactive="right"] {
+    transform: perspective(900px) scale(0.94) rotateY(-5deg);
+  }
 }
 
 @media (max-width: 640px) {

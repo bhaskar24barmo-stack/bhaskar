@@ -6,6 +6,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROFILE } from "@/data/portfolio";
+import { ReelScene3D } from "@/components/ReelScene3D";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -102,6 +103,11 @@ export function ReelHome() {
   const workTrackRef = useRef<HTMLDivElement>(null);
   const marqueeRef = useRef<HTMLDivElement>(null);
   const cubeRef = useRef<HTMLDivElement>(null);
+  const motionSectionRef = useRef<HTMLElement>(null);
+  const motionDeviceRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoProgressRef = useRef<HTMLDivElement>(null);
+  const videoPctRef = useRef<HTMLSpanElement>(null);
   const preloaderRef = useRef<HTMLDivElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
   const cursorDotRef = useRef<HTMLDivElement>(null);
@@ -117,6 +123,8 @@ export function ReelHome() {
   const [aboutFallback, setAboutFallback] = useState(false);
   const [onlyusFallback, setOnlyusFallback] = useState(false);
   const [activeWorkSlide, setActiveWorkSlide] = useState(0);
+  const [videoScrubMode, setVideoScrubMode] = useState(true);
+  const videoScrubRef = useRef(true);
 
   const scrollWorkTo = (index: number) => {
     const el = workTrackRef.current;
@@ -391,6 +399,92 @@ export function ReelHome() {
           },
         });
       }
+
+      if (motionSectionRef.current && motionDeviceRef.current) {
+        gsap.fromTo(
+          motionDeviceRef.current,
+          {
+            rotateY: -14,
+            rotateX: 10,
+            scale: 0.9,
+            y: 36,
+            transformPerspective: 1200,
+          },
+          {
+            rotateY: 0,
+            rotateX: 0,
+            scale: 1,
+            y: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: motionSectionRef.current,
+              start: "top 88%",
+              end: "center center",
+              scrub: 0.6,
+            },
+          }
+        );
+
+        let rafPending = false;
+        ScrollTrigger.create({
+          trigger: motionSectionRef.current,
+          start: "top 85%",
+          end: "bottom 15%",
+          onUpdate: (self) => {
+            if (videoProgressRef.current) {
+              videoProgressRef.current.style.transform = `scaleX(${self.progress.toFixed(3)})`;
+            }
+            if (videoPctRef.current) {
+              videoPctRef.current.textContent = String(
+                Math.round(self.progress * 100)
+              ).padStart(2, "0");
+            }
+            const vid = videoRef.current;
+            if (!vid || !videoScrubRef.current) return;
+            if (
+              vid.readyState >= 1 &&
+              Number.isFinite(vid.duration) &&
+              vid.duration > 0
+            ) {
+              if (!rafPending) {
+                rafPending = true;
+                requestAnimationFrame(() => {
+                  rafPending = false;
+                  vid.currentTime = self.progress * vid.duration;
+                });
+              }
+            }
+          },
+        });
+      }
+
+      gsap.to(".work-col-offset", {
+        y: -26,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#work",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.6,
+        },
+      });
+
+      gsap.fromTo(
+        ".lets-talk-3d",
+        { scale: 0.9, y: 36, opacity: 0.4 },
+        {
+          scale: 1,
+          y: 0,
+          opacity: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#contact",
+            start: "top 88%",
+            end: "top 45%",
+            scrub: 0.6,
+          },
+        }
+      );
 
       gsap.to(".scrub-word", {
         opacity: 1,
@@ -743,8 +837,11 @@ export function ReelHome() {
   return (
     <div
       ref={rootRef}
-      className="reel-root min-h-screen bg-[#F4F4F2] text-[#0A0A0A] selection:bg-[#FF3B30] selection:text-[#F4F4F2]"
+      className="reel-root relative min-h-screen bg-[#F4F4F2] text-[#0A0A0A] selection:bg-[#FF3B30] selection:text-[#F4F4F2]"
     >
+      {/* Interactive WebGL 3D Spatial Wireframe & Particle Canvas */}
+      <ReelScene3D />
+
       {/* Film-grain overlay */}
       <div className="noise-overlay" aria-hidden="true" />
 
@@ -1008,13 +1105,13 @@ export function ReelHome() {
         </div>
       </div>
 
-      <main id="main-content">
+      <main id="main-content" className="relative z-[5]">
         {/* =================================================================
             SECTION 1: HERO
            ================================================================= */}
         <section
           id="hero"
-          className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden border-b border-[#0A0A0A] bg-[#F4F4F2] px-4 pb-24 pt-24 sm:px-8 sm:pb-16 sm:pt-28"
+          className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden border-b border-[#0A0A0A] bg-[#F4F4F2]/75 px-4 pb-24 pt-24 sm:px-8 sm:pb-16 sm:pt-28"
         >
           <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.16em]">
             <span className="rounded-full border border-[#0A0A0A] px-3 py-1">
@@ -1213,11 +1310,101 @@ export function ReelHome() {
         </section>
 
         {/* =================================================================
+            SECTION 2B: SCROLL-LINKED 3D MOTION LAB & HARDWARE VIDEO FRAME
+           ================================================================= */}
+        <section
+          id="motion-showcase"
+          ref={motionSectionRef}
+          aria-label="Scroll-linked 3D video showcase"
+          className="border-b border-[#0A0A0A] bg-[#F4F4F2]/85 px-4 py-16 sm:px-8 sm:py-24"
+        >
+          <div className="mx-auto grid max-w-[1440px] items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full border border-[#FF3B30] bg-[#FF3B30] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F4F4F2]">
+                  WebGL 3D + Video Sync
+                </span>
+                <span className="rounded-full border border-[#0A0A0A] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em]">
+                  Progress <span ref={videoPctRef}>00</span>%
+                </span>
+              </div>
+
+              <SplitHeading
+                text="Kinetic Engineering."
+                className="font-editorial mt-5 text-5xl text-[#0A0A0A] sm:text-6xl lg:text-7xl"
+              />
+
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#0A0A0A]/80 sm:text-base">
+                Real-time Three.js geometry, GPU-composited transitions, and frame-locked video scrubbing engineered for crisp 60fps feedback across mobile and desktop.
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  data-cursor="link"
+                  onClick={() => {
+                    const next = !videoScrubRef.current;
+                    videoScrubRef.current = next;
+                    setVideoScrubMode(next);
+                    const vid = videoRef.current;
+                    if (!vid) return;
+                    if (next) vid.pause();
+                    else void vid.play().catch(() => {});
+                  }}
+                  className="min-h-[48px] rounded-full border border-[#0A0A0A] bg-[#0A0A0A] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F4F4F2] transition-transform active:scale-95 hover:border-[#FF3B30] hover:bg-[#FF3B30]"
+                >
+                  {videoScrubMode ? "Scrubbing on Scroll ↕" : "Auto Playing Loop ▶"}
+                </button>
+                <span className="rounded-full border border-[#0A0A0A] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.12em]">
+                  Scroll down to scrub frames
+                </span>
+              </div>
+            </div>
+
+            <div className="stage-3d flex justify-center lg:justify-end">
+              <div
+                ref={motionDeviceRef}
+                className="w-full max-w-[520px] border border-[#0A0A0A] bg-[#0A0A0A] p-2.5 shadow-[10px_10px_0_#FF3B30] will-change-transform"
+              >
+                <div className="mb-2 flex items-center justify-between px-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F4F4F2]/75">
+                  <span className="flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-[#FF3B30]" />
+                    <span>BARMO · SPATIAL ENGINE</span>
+                  </span>
+                  <span>{videoScrubMode ? "FRAME SYNC" : "LIVE LOOP"}</span>
+                </div>
+
+                <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#F4F4F2]/20 bg-[#0A0A0A]">
+                  <video
+                    ref={videoRef}
+                    src="/assets/clip.mp4"
+                    poster="/assets/clip-poster.jpg"
+                    muted
+                    playsInline
+                    loop
+                    preload="auto"
+                    aria-label="BARMO spatial motion engine demo"
+                    className="h-full w-full object-cover contrast-125"
+                  />
+                </div>
+
+                <div className="mt-2.5 h-1.5 w-full bg-[#F4F4F2]/15">
+                  <div
+                    ref={videoProgressRef}
+                    className="h-full w-full origin-left scale-x-0 bg-[#FF3B30] will-change-transform"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =================================================================
             SECTION 3: ABOUT
            ================================================================= */}
         <section
           id="about"
-          className="border-b border-[#0A0A0A] bg-[#F4F4F2] px-4 py-20 sm:px-8 sm:py-28"
+          className="border-b border-[#0A0A0A] bg-[#F4F4F2]/85 px-4 py-20 sm:px-8 sm:py-28"
         >
           <div className="mx-auto max-w-[1440px]">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0A0A0A] pb-5">
@@ -1296,7 +1483,7 @@ export function ReelHome() {
                     {SKILLS.map((skill) => (
                       <li
                         key={skill}
-                        className="skill-pill rounded-full border border-[#0A0A0A] px-4 py-1.5 text-xs font-medium uppercase tracking-[0.1em]"
+                        className="skill-pill rounded-full border border-[#0A0A0A] bg-[#F4F4F2] px-4 py-1.5 text-xs font-medium uppercase tracking-[0.1em] transition-transform duration-300 hover:-translate-y-0.5 hover:border-[#FF3B30] hover:bg-[#0A0A0A] hover:text-[#F4F4F2] active:scale-95"
                       >
                         {skill}
                       </li>
@@ -1339,7 +1526,7 @@ export function ReelHome() {
            ================================================================= */}
         <section
           id="work"
-          className="border-b border-[#0A0A0A] bg-[#F4F4F2] px-4 py-20 sm:px-8 sm:py-28"
+          className="border-b border-[#0A0A0A] bg-[#F4F4F2]/85 px-4 py-20 sm:px-8 sm:py-28"
         >
           <div className="mx-auto max-w-[1440px]">
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#0A0A0A] pb-6">
@@ -1371,7 +1558,8 @@ export function ReelHome() {
               {/* 01: Flowba */}
               <article
                 data-cursor="project"
-                className="work-card card-3d group w-[86vw] max-w-[460px] shrink-0 snap-center border border-[#0A0A0A] bg-[#F4F4F2] p-5 hover:border-[#FF3B30] md:w-auto md:max-w-none md:shrink md:p-7"
+                data-inactive={activeWorkSlide === 0 ? "none" : "left"}
+                className="work-card card-3d group w-[86vw] max-w-[460px] shrink-0 snap-center border border-[#0A0A0A] bg-[#F4F4F2] p-5 transition-transform duration-300 hover:border-[#FF3B30] md:w-auto md:max-w-none md:shrink md:p-7"
               >
                 <div className="card-3d-layer-sm flex items-start justify-between gap-4">
                   <span className="font-editorial text-6xl leading-none text-[#0A0A0A] sm:text-7xl">
@@ -1443,7 +1631,8 @@ export function ReelHome() {
               {/* 02: ONLYUS */}
               <article
                 data-cursor="project"
-                className="work-card card-3d group w-[86vw] max-w-[460px] shrink-0 snap-center border border-[#0A0A0A] bg-[#F4F4F2] p-5 hover:border-[#FF3B30] md:w-auto md:max-w-none md:shrink md:p-7"
+                data-inactive={activeWorkSlide === 1 ? "none" : activeWorkSlide < 1 ? "right" : "left"}
+                className="work-card work-col-offset card-3d group w-[86vw] max-w-[460px] shrink-0 snap-center border border-[#0A0A0A] bg-[#F4F4F2] p-5 transition-transform duration-300 hover:border-[#FF3B30] md:w-auto md:max-w-none md:shrink md:p-7"
               >
                 <div className="card-3d-layer-sm flex items-start justify-between gap-4">
                   <span className="font-editorial text-6xl leading-none text-[#0A0A0A] sm:text-7xl">
@@ -1525,7 +1714,8 @@ export function ReelHome() {
               {/* 03: BARMO AR */}
               <article
                 data-cursor="project"
-                className="work-card card-3d group w-[86vw] max-w-[460px] shrink-0 snap-center border border-[#0A0A0A] bg-[#F4F4F2] p-5 hover:border-[#FF3B30] md:w-auto md:max-w-none md:shrink md:p-7"
+                data-inactive={activeWorkSlide === 2 ? "none" : activeWorkSlide < 2 ? "right" : "left"}
+                className="work-card card-3d group w-[86vw] max-w-[460px] shrink-0 snap-center border border-[#0A0A0A] bg-[#F4F4F2] p-5 transition-transform duration-300 hover:border-[#FF3B30] md:w-auto md:max-w-none md:shrink md:p-7"
               >
                 <div className="card-3d-layer-sm flex items-start justify-between gap-4">
                   <span className="font-editorial text-6xl leading-none text-[#0A0A0A] sm:text-7xl">
@@ -1597,7 +1787,8 @@ export function ReelHome() {
               {/* 04: BARMO VR */}
               <article
                 data-cursor="project"
-                className="work-card card-3d group w-[86vw] max-w-[460px] shrink-0 snap-center border border-[#0A0A0A] bg-[#F4F4F2] p-5 hover:border-[#FF3B30] md:w-auto md:max-w-none md:shrink md:p-7"
+                data-inactive={activeWorkSlide === 3 ? "none" : "right"}
+                className="work-card work-col-offset card-3d group w-[86vw] max-w-[460px] shrink-0 snap-center border border-[#0A0A0A] bg-[#F4F4F2] p-5 transition-transform duration-300 hover:border-[#FF3B30] md:w-auto md:max-w-none md:shrink md:p-7"
               >
                 <div className="card-3d-layer-sm flex items-start justify-between gap-4">
                   <span className="font-editorial text-6xl leading-none text-[#0A0A0A] sm:text-7xl">
@@ -1742,7 +1933,7 @@ export function ReelHome() {
            ================================================================= */}
         <section
           id="reviews"
-          className="border-b border-[#0A0A0A] bg-[#F4F4F2] px-4 py-20 sm:px-8 sm:py-28"
+          className="border-b border-[#0A0A0A] bg-[#F4F4F2]/85 px-4 py-20 sm:px-8 sm:py-28"
         >
           <div className="mx-auto max-w-[1440px]">
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#0A0A0A] pb-6">
