@@ -102,10 +102,6 @@ export function ReelHome() {
   const workTrackRef = useRef<HTMLDivElement>(null);
   const marqueeRef = useRef<HTMLDivElement>(null);
   const cubeRef = useRef<HTMLDivElement>(null);
-  const videoSectionRef = useRef<HTMLElement>(null);
-  const videoFrameRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const videoBarRef = useRef<HTMLDivElement>(null);
   const preloaderRef = useRef<HTMLDivElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
   const cursorDotRef = useRef<HTMLDivElement>(null);
@@ -121,8 +117,6 @@ export function ReelHome() {
   const [aboutFallback, setAboutFallback] = useState(false);
   const [onlyusFallback, setOnlyusFallback] = useState(false);
   const [activeWorkSlide, setActiveWorkSlide] = useState(0);
-  const [videoScrubMode, setVideoScrubMode] = useState(true);
-  const videoScrubRef = useRef(true);
 
   const scrollWorkTo = (index: number) => {
     const el = workTrackRef.current;
@@ -394,53 +388,6 @@ export function ReelHome() {
             start: "top top",
             end: "bottom bottom",
             scrub: 0.5,
-          },
-        });
-      }
-
-      if (videoSectionRef.current && videoFrameRef.current) {
-        gsap.fromTo(
-          videoFrameRef.current,
-          {
-            rotateX: 14,
-            scale: 0.88,
-            y: 28,
-            transformPerspective: 1300,
-          },
-          {
-            rotateX: 0,
-            scale: 1,
-            y: 0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: videoSectionRef.current,
-              start: "top 86%",
-              end: "center center",
-              scrub: 0.65,
-            },
-          }
-        );
-
-        let rafPending = false;
-        ScrollTrigger.create({
-          trigger: videoSectionRef.current,
-          start: "top 80%",
-          end: "bottom 20%",
-          onUpdate: (self) => {
-            if (videoBarRef.current) {
-              videoBarRef.current.style.transform = `scaleX(${self.progress.toFixed(3)})`;
-            }
-            const vid = videoRef.current;
-            if (!vid || !videoScrubRef.current) return;
-            if (vid.readyState >= 1 && Number.isFinite(vid.duration) && vid.duration > 0) {
-              if (!rafPending) {
-                rafPending = true;
-                requestAnimationFrame(() => {
-                  rafPending = false;
-                  vid.currentTime = self.progress * vid.duration;
-                });
-              }
-            }
           },
         });
       }
@@ -1262,88 +1209,6 @@ export function ReelHome() {
                 <span className="text-[#FF3B30]">•</span>
               </div>
             ))}
-          </div>
-        </section>
-
-        {/* =================================================================
-            SECTION 2B: SCROLL-LINKED 3D MOTION VIDEO SHOWCASE
-           ================================================================= */}
-        <section
-          id="vision-video"
-          ref={videoSectionRef}
-          aria-label="Scroll-linked 3D motion reel"
-          className="border-b border-[#0A0A0A] bg-[#F4F4F2] px-4 py-16 sm:px-8 sm:py-24"
-        >
-          <div className="mx-auto max-w-[1440px]">
-            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#0A0A0A] pb-5">
-              <div>
-                <span className="rounded-full border border-[#FF3B30] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FF3B30]">
-                  Motion Reel · Scroll-Linked 3D
-                </span>
-                <SplitHeading
-                  text="Ship in Motion."
-                  className="font-editorial mt-3 text-4xl text-[#0A0A0A] sm:text-6xl"
-                />
-              </div>
-
-              <button
-                type="button"
-                data-cursor="link"
-                onClick={() => {
-                  const next = !videoScrubRef.current;
-                  videoScrubRef.current = next;
-                  setVideoScrubMode(next);
-                  const vid = videoRef.current;
-                  if (!vid) return;
-                  if (next) {
-                    vid.pause();
-                  } else {
-                    void vid.play().catch(() => {});
-                  }
-                }}
-                className="min-h-[44px] rounded-full border border-[#0A0A0A] bg-[#0A0A0A] px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F4F4F2] transition-colors hover:border-[#FF3B30] hover:bg-[#FF3B30]"
-              >
-                {videoScrubMode ? "Mode: Scroll Scrub ↕" : "Mode: Auto Loop ▶"}
-              </button>
-            </div>
-
-            <div className="stage-3d mt-8">
-              <div
-                ref={videoFrameRef}
-                className="relative overflow-hidden border border-[#0A0A0A] bg-[#0A0A0A] shadow-[8px_8px_0_#0A0A0A] will-change-transform"
-              >
-                <div className="relative aspect-[4/3] w-full sm:aspect-[16/9] lg:aspect-[21/9]">
-                  <video
-                    ref={videoRef}
-                    src="/assets/clip.mp4"
-                    poster="/assets/clip-poster.jpg"
-                    muted
-                    playsInline
-                    loop
-                    preload="auto"
-                    aria-label="Bhaskar Reddy BARMO product motion reel"
-                    className="h-full w-full object-cover grayscale contrast-125"
-                  />
-
-                  <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] sm:inset-x-5 sm:top-5">
-                    <span className="rounded-full border border-[#F4F4F2]/40 bg-[#0A0A0A]/85 px-3 py-1 text-[#F4F4F2]">
-                      BARMO 3D REEL
-                    </span>
-                    <span className="rounded-full border border-[#FF3B30] bg-[#FF3B30] px-3 py-1 text-[#F4F4F2]">
-                      {videoScrubMode ? "Scroll Linked" : "Playing"}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Live Scroll-Linked Video Progress Strip */}
-                <div className="h-1.5 w-full bg-[#0A0A0A]">
-                  <div
-                    ref={videoBarRef}
-                    className="h-full w-full origin-left scale-x-0 bg-[#FF3B30] will-change-transform"
-                  />
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 
