@@ -6,7 +6,6 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROFILE } from "@/data/portfolio";
-import { ReelScene3D } from "@/components/ReelScene3D";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -839,9 +838,6 @@ export function ReelHome() {
       ref={rootRef}
       className="reel-root relative min-h-screen bg-[#F4F4F2] text-[#0A0A0A] selection:bg-[#FF3B30] selection:text-[#F4F4F2]"
     >
-      {/* Interactive WebGL 3D Spatial Wireframe & Particle Canvas */}
-      <ReelScene3D />
-
       {/* Film-grain overlay */}
       <div className="noise-overlay" aria-hidden="true" />
 
@@ -1111,7 +1107,7 @@ export function ReelHome() {
            ================================================================= */}
         <section
           id="hero"
-          className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden border-b border-[#0A0A0A] bg-[#F4F4F2]/75 px-4 pb-24 pt-24 sm:px-8 sm:pb-16 sm:pt-28"
+          className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden border-b border-[#0A0A0A] bg-[#F4F4F2] px-4 pb-24 pt-24 sm:px-8 sm:pb-16 sm:pt-28"
         >
           <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.16em]">
             <span className="rounded-full border border-[#0A0A0A] px-3 py-1">
@@ -1316,7 +1312,7 @@ export function ReelHome() {
           id="motion-showcase"
           ref={motionSectionRef}
           aria-label="Scroll-linked 3D video showcase"
-          className="border-b border-[#0A0A0A] bg-[#F4F4F2]/85 px-4 py-16 sm:px-8 sm:py-24"
+          className="border-b border-[#0A0A0A] bg-[#F4F4F2] px-4 py-16 sm:px-8 sm:py-24"
         >
           <div className="mx-auto grid max-w-[1440px] items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
             <div>
@@ -1404,7 +1400,7 @@ export function ReelHome() {
            ================================================================= */}
         <section
           id="about"
-          className="border-b border-[#0A0A0A] bg-[#F4F4F2]/85 px-4 py-20 sm:px-8 sm:py-28"
+          className="border-b border-[#0A0A0A] bg-[#F4F4F2] px-4 py-20 sm:px-8 sm:py-28"
         >
           <div className="mx-auto max-w-[1440px]">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0A0A0A] pb-5">
@@ -1526,7 +1522,7 @@ export function ReelHome() {
            ================================================================= */}
         <section
           id="work"
-          className="border-b border-[#0A0A0A] bg-[#F4F4F2]/85 px-4 py-20 sm:px-8 sm:py-28"
+          className="border-b border-[#0A0A0A] bg-[#F4F4F2] px-4 py-20 sm:px-8 sm:py-28"
         >
           <div className="mx-auto max-w-[1440px]">
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#0A0A0A] pb-6">
@@ -1933,7 +1929,7 @@ export function ReelHome() {
            ================================================================= */}
         <section
           id="reviews"
-          className="border-b border-[#0A0A0A] bg-[#F4F4F2]/85 px-4 py-20 sm:px-8 sm:py-28"
+          className="border-b border-[#0A0A0A] bg-[#F4F4F2] px-4 py-20 sm:px-8 sm:py-28"
         >
           <div className="mx-auto max-w-[1440px]">
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#0A0A0A] pb-6">
