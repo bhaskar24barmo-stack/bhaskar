@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhaskar Reddy — AI Builder, Developer &amp; Founder of BARMO</title>
+  <meta
+    name="description"
+    content="Portfolio of Bhaskar Reddy (bhaskar-reddy.in) — AI Builder, App Developer, and Founder of BARMO. Creator of Flowba, ONLYUS, BARMO AR (COME RA), BARMO VR, Looplab, and Voice CRM."
+  />
+  <link rel="icon" type="image/png" href="./logo-me.png" />
+
+  <!-- Google Fonts: Anton + Archivo Black (condensed editorial headlines) & Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS Play CDN (no build step required) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: "#F4F4F2",
+            ink: "#0A0A0A",
+            signal: "#FF3B30",
+          },
+          fontFamily: {
+            display: ["Anton", "Archivo Black", "sans-serif"],
+            body: ["Inter", "system-ui", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- GSAP + ScrollTrigger + Lenis Smooth Scroll CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+  <style>
+    :root {
+      --paper: #F4F4F2;
+      --ink: #0A0A0A;
+      --signal: #FF3B30;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hide native cursor on desktop devices with fine mouse pointer */
+    @media (hover: hover) and (pointer: fine) {
+      body.custom-cursor-ready,
+      body.custom-cursor-ready a,
+      body.custom-cursor-ready button {
+        cursor: none;
+      }
+    }
+
+    /* Subtle editorial film-grain overlay across the entire viewport */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    /* Display condensed typography helper */
+    .font-editorial {
+      font-family: "Anton", "Archivo Black", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -0.025em;
+      line-height: 0.86;
+    }
+
+    /* Hero oversized full-width word */
+    .hero-giant-text {
+      font-family: "Anton", "Archivo Black", sans-serif;
+      font-size: clamp(4.1rem, 16.4vw, 17.2rem);
+      line-height: 0.84;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    @media (max-width: 640px) {
+      .hero-giant-text {
+        font-size: clamp(3.35rem, 16vw, 5.2rem);
+        letter-spacing: -0.015em;
+      }
+    }
+
+    .hero-letter-slot {
+      display: inline-flex;
+      justify-content: center;
+      perspective: 700px;
+      min-width: 0.52em;
+    }
+
+    .hero-letter {
+      display: inline-block;
+      will-change: transform, color;
+      transition: color 0.16s ease;
+    }
+
+    .hero-letter.is-hot {
+      color: var(--signal);
+      text-shadow: 2px 2px 0 #0A0A0A, 4px 4px 0 #0A0A0A, 6px 6px 0 #0A0A0A;
+    }
+
+    /* CSS 3D Depth Stage & Gyroscope Rings */
+    .stage-3d {
+      perspective: 1400px;
+    }
+
+    .stage-3d-plane {
+      transform-style: preserve-3d;
+    }
+
+    .z-back-plane {
+      transform: none;
+    }
+
+    .z-mid-plane {
+      transform: none;
+    }
+
+    .z-front-plane {
+      transform: none;
+    }
+
+    .z-gyro-plane {
+      transform-style: preserve-3d;
+    }
+
+    .z-pill-plane {
+      box-shadow: 4px 4px 0 #0A0A0A;
+    }
+
+    @keyframes gyroSpinA {
+      from { transform: translate(-50%, -50%) rotateX(74deg) rotateY(-12deg) rotateZ(0deg); }
+      to { transform: translate(-50%, -50%) rotateX(74deg) rotateY(-12deg) rotateZ(360deg); }
+    }
+
+    @keyframes gyroSpinB {
+      from { transform: translate(-50%, -50%) rotateX(68deg) rotateY(24deg) rotateZ(360deg); }
+      to { transform: translate(-50%, -50%) rotateX(68deg) rotateY(24deg) rotateZ(0deg); }
+    }
+
+    .hero-gyro-ring-a {
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      width: min(74vw, 620px);
+      height: min(74vw, 620px);
+      border-radius: 9999px;
+      border: 1px dashed rgba(10, 10, 10, 0.28);
+      pointer-events: none;
+      animation: gyroSpinA 20s linear infinite;
+    }
+
+    .hero-gyro-ring-b {
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      width: min(56vw, 470px);
+      height: min(56vw, 470px);
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 59, 48, 0.45);
+      pointer-events: none;
+      animation: gyroSpinB 14s linear infinite;
+    }
+
+    /* CSS 3D Scroll-Driven Wireframe Cube HUD */
+    .cube-scene {
+      width: 28px;
+      height: 28px;
+      perspective: 220px;
+    }
+
+    .cube-3d {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-24deg) rotateY(32deg);
+    }
+
+    .cube-face {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid #0A0A0A;
+      background: rgba(244, 244, 242, 0.35);
+    }
+
+    .cube-face-front  { transform: rotateY(0deg) translateZ(14px); border-color: #FF3B30; }
+    .cube-face-back   { transform: rotateY(180deg) translateZ(14px); }
+    .cube-face-right  { transform: rotateY(90deg) translateZ(14px); }
+    .cube-face-left   { transform: rotateY(-90deg) translateZ(14px); }
+    .cube-face-top    { transform: rotateX(90deg) translateZ(14px); }
+    .cube-face-bottom { transform: rotateX(-90deg) translateZ(14px); }
+
+    /* True 3D Multi-Layer Cards */
+    .card-3d {
+      transform-style: preserve-3d;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-3d:hover {
+      box-shadow: 10px 10px 0 #0A0A0A;
+    }
+
+    .card-3d-layer-sm {
+      transform: translateZ(24px);
+    }
+
+    .card-3d-layer-md {
+      transform: translateZ(42px);
+    }
+
+    .compact-3d-card {
+      transform-style: preserve-3d;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .compact-3d-card:hover {
+      transform: perspective(700px) rotateX(6deg) translateY(-5px);
+      box-shadow: 8px 8px 0 #FF3B30;
+    }
+
+    .map-3d-wrap {
+      transform-style: preserve-3d;
+      perspective: 1400px;
+    }
+
+    .review-card {
+      transform: translateZ(36px);
+    }
+
+    .lets-talk-3d {
+      transition: text-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .lets-talk-3d:hover {
+      transform: translate(-4px, -4px);
+      text-shadow: 3px 3px 0 #FF3B30, 6px 6px 0 #FF3B30;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-gyro-ring-a,
+      .hero-gyro-ring-b {
+        animation: none;
+      }
+      .card-3d,
+      .compact-3d-card,
+      .lets-talk-3d {
+        transform: none !important;
+      }
+    }
+
+    /* MANDATORY CLIP-PATH FRONT TEXT LAYER:
+       Weaves hero portrait smoothly between text layers — left & right arms stay behind
+       edge/shoulder letters while head, face, and center collar weave in front */
+    .hero-front-clip {
+      clip-path: polygon(
+        0% 0%,
+        38% 0%,
+        38% 100%,
+        62% 100%,
+        62% 0%,
+        100% 0%,
+        100% 100%,
+        0% 100%
+      );
+      -webkit-clip-path: polygon(
+        0% 0%,
+        38% 0%,
+        38% 100%,
+        62% 100%,
+        62% 0%,
+        100% 0%,
+        100% 100%,
+        0% 100%
+      );
+    }
+
+    @media (max-width: 640px) {
+      .hero-front-clip {
+        clip-path: polygon(
+          0% 0%,
+          25% 0%,
+          25% 100%,
+          75% 100%,
+          75% 0%,
+          100% 0%,
+          100% 100%,
+          0% 100%
+        );
+        -webkit-clip-path: polygon(
+          0% 0%,
+          25% 0%,
+          25% 100%,
+          75% 100%,
+          75% 0%,
+          100% 0%,
+          100% 100%,
+          0% 100%
+        );
+      }
+    }
+
+    /* Heading mask wrapper for letter-by-letter vertical reveal */
+    .split-wrap {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+
+    .split-char {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    /* Dotted world map backdrop surface */
+    .map-grid-frame {
+      background-color: var(--paper);
+      border: 1px solid var(--ink);
+    }
+
+    /* Red pin pulse animation (clean CSS ring) */
+    @keyframes pinPulse {
+      0% {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(2.4);
+        opacity: 0;
+      }
+    }
+
+    .pin-pulse::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--signal);
+      animation: pinPulse 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    /* Focus visibility */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: 3px;
+    }
+
+    /* Reduced motion override */
+    @media (prefers-reduced-motion: reduce) {
+      .pin-pulse::after {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink selection:bg-signal selection:text-paper">
+  <!-- Subtle SVG Film Grain Overlay -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Custom Cursor (Desktop Mouse Only) -->
+  <div
+    id="cursor-dot"
+    aria-hidden="true"
+    class="pointer-events-none fixed left-0 top-0 z-[150] hidden h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal md:block"
+  ></div>
+  <div
+    id="cursor-ring"
+    aria-hidden="true"
+    class="pointer-events-none fixed left-0 top-0 z-[149] hidden h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ink bg-transparent text-[9px] font-bold uppercase tracking-widest text-ink transition-[width,height,background-color,border-color,color] duration-200 md:flex"
+  >
+    <span id="cursor-label" class="hidden">VIEW</span>
+  </div>
+
+  <!-- =======================================================================
+       PRELOADER: 0% to 100% counter, black curtain lifts up
+       ======================================================================= -->
+  <div
+    id="preloader"
+    aria-label="Loading Bhaskar Reddy portfolio"
+    class="fixed inset-0 z-[200] flex flex-col justify-between bg-ink px-6 py-8 text-paper sm:px-10 sm:py-10"
+  >
+    <div class="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.2em]">
+      <span class="inline-flex items-center gap-2 rounded-full border border-paper/40 px-3 py-1">
+        <img src="./logo-me.png" alt="Bhaskar Reddy logo" class="h-5 w-5 rounded-full object-contain" />
+        <span>Bhaskar Reddy</span>
+      </span>
+      <span class="rounded-full border border-paper/40 px-3 py-1 text-signal">BARMO Studio</span>
+    </div>
+
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-paper/60">Loading Identity</p>
+        <p class="mt-1 font-editorial text-2xl sm:text-4xl">AI Builder &amp; App Developer</p>
+      </div>
+      <div class="font-editorial text-6xl tabular-nums leading-none sm:text-8xl md:text-9xl">
+        <span id="preloader-count">00</span><span class="text-signal">%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       NAVIGATION BAR
+       ======================================================================= -->
+  <header class="fixed inset-x-0 top-0 z-[80] px-4 py-4 sm:px-8 sm:py-5">
+    <nav aria-label="Primary navigation" class="mx-auto flex max-w-[1440px] items-center justify-between gap-3">
+      <!-- Left: Portrait Logo Seal + Name Pill -->
+      <a
+        href="#hero"
+        data-cursor="link"
+        class="group inline-flex items-center gap-2.5 rounded-full border border-ink bg-paper py-1 pl-1.5 pr-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:border-signal hover:text-signal"
+      >
+        <img
+          src="./logo-me.png"
+          alt="Bhaskar Reddy personal logo mark"
+          class="h-7 w-7 rounded-full object-contain transition-transform duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]"
+        />
+        <span>Bhaskar Reddy</span>
+      </a>
+
+      <!-- Center: Nav Pills (Desktop) -->
+      <div class="hidden items-center gap-2 md:flex">
+        <a
+          href="#work"
+          data-scramble="Work"
+          data-cursor="link"
+          class="nav-scramble rounded-full border border-ink bg-paper px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:border-signal hover:text-signal"
+        >
+          Work
+        </a>
+        <a
+          href="#about"
+          data-scramble="About"
+          data-cursor="link"
+          class="nav-scramble rounded-full border border-ink bg-paper px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:border-signal hover:text-signal"
+        >
+          About
+        </a>
+        <a
+          href="#contact"
+          data-scramble="Contact"
+          data-cursor="link"
+          class="nav-scramble rounded-full border border-ink bg-paper px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:border-signal hover:text-signal"
+        >
+          Contact
+        </a>
+      </div>
+
+      <!-- Right: Black Let's Talk Magnetic CTA (Desktop) + Menu Pill (Mobile 390px) -->
+      <div class="flex items-center gap-2">
+        <a
+          href="#contact"
+          data-cursor="link"
+          class="magnetic hidden items-center gap-2 rounded-full border border-ink bg-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-paper transition-colors hover:border-signal hover:bg-signal hover:text-paper md:inline-flex"
+        >
+          <span>Let&rsquo;s Talk</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu-drawer"
+          class="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-ink bg-ink px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-paper md:hidden"
+        >
+          <span id="mobile-menu-btn-label">Menu</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-signal"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Full-Screen Menu Overlay (390px Ready) -->
+  <div
+    id="mobile-menu-drawer"
+    aria-hidden="true"
+    class="fixed inset-0 z-[95] hidden flex-col justify-between bg-ink px-6 pb-24 pt-6 text-paper md:hidden"
+  >
+    <div>
+      <div class="flex items-center justify-between">
+        <span class="rounded-full border border-paper/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em]">
+          Bhaskar Reddy · BARMO
+        </span>
+        <button
+          id="mobile-drawer-close"
+          type="button"
+          class="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-signal bg-signal px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-paper"
+        >
+          <span>Close</span>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+
+      <div class="mt-10 flex flex-col gap-3">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-paper/60">Navigation · BARMO</p>
+        <a href="#work" class="mobile-nav-link font-editorial text-6xl text-paper hover:text-signal">01 / Work</a>
+        <a href="#about" class="mobile-nav-link font-editorial text-6xl text-paper hover:text-signal">02 / About</a>
+        <a href="#reviews" class="mobile-nav-link font-editorial text-6xl text-paper hover:text-signal">03 / Reviews</a>
+        <a href="#contact" class="mobile-nav-link font-editorial text-6xl text-paper hover:text-signal">04 / Contact</a>
+      </div>
+    </div>
+
+    <div class="space-y-4 border-t border-paper/20 pt-6">
+      <a
+        href="mailto:gnbhaskar636@gmail.com"
+        class="inline-flex w-full items-center justify-between rounded-full border border-signal bg-signal px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-paper"
+      >
+        <span>gnbhaskar636@gmail.com</span>
+        <span>↗</span>
+      </a>
+      <div class="flex flex-wrap gap-2 text-[11px] uppercase tracking-[0.14em]">
+        <a href="https://github.com/bhaskar24barmo-stack" target="_blank" rel="noopener noreferrer" class="rounded-full border border-paper/40 px-3 py-1.5">GitHub</a>
+        <a href="https://www.linkedin.com/in/bhaskar-gn-80aa083a8/" target="_blank" rel="noopener noreferrer" class="rounded-full border border-paper/40 px-3 py-1.5">LinkedIn</a>
+        <a href="https://www.instagram.com/_barmo_24/" target="_blank" rel="noopener noreferrer" class="rounded-full border border-paper/40 px-3 py-1.5">Instagram</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       FIXED BOTTOM-CENTER WORD TOGGLE: [ DEVELOPER | PORTFOLIO ]
+       Stays fixed bottom center on mobile (390px) and desktop per brief
+       ======================================================================= -->
+  <div class="pointer-events-none fixed inset-x-0 bottom-4 z-[75] flex justify-center px-4 sm:bottom-6">
+    <div
+      role="group"
+      aria-label="Toggle headline word between Developer and Portfolio"
+      class="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-ink bg-paper p-1 shadow-[0_8px_24px_rgba(10,10,10,0.08)]"
+    >
+      <button
+        id="toggle-developer"
+        type="button"
+        aria-pressed="true"
+        data-cursor="link"
+        class="rounded-full bg-ink px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-paper transition-colors"
+      >
+        DEVELOPER
+      </button>
+      <span aria-hidden="true" class="px-1 text-xs font-semibold text-ink/40">|</span>
+      <button
+        id="toggle-portfolio"
+        type="button"
+        aria-pressed="false"
+        data-cursor="link"
+        class="rounded-full bg-transparent px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:text-signal"
+      >
+        PORTFOLIO
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <!-- =====================================================================
+         SECTION 1: HERO — MASSIVE LAYERED DEVELOPER / PORTFOLIO + CUTOUT PORTRAIT
+         Real role on bhaskar-reddy.in: "AI Builder & App Developer · Founder, BARMO"
+         ===================================================================== -->
+    <section
+      id="hero"
+      class="relative flex min-h-[100svh] flex-col justify-between overflow-hidden border-b border-ink bg-paper px-4 pb-20 pt-24 sm:px-8 sm:pb-16 sm:pt-28"
+    >
+      <!-- Top Editorial Subbar + Spinning Scroll 3D Wireframe Cube -->
+      <div class="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.16em]">
+        <span class="rounded-full border border-ink px-3 py-1">AI Builder &amp; App Developer</span>
+        <div class="flex items-center gap-3">
+          <div class="cube-scene hidden sm:block" aria-hidden="true" title="Scroll 3D Indicator">
+            <div id="scroll-cube-3d" class="cube-3d">
+              <div class="cube-face cube-face-front"></div>
+              <div class="cube-face cube-face-back"></div>
+              <div class="cube-face cube-face-right"></div>
+              <div class="cube-face cube-face-left"></div>
+              <div class="cube-face cube-face-top"></div>
+              <div class="cube-face cube-face-bottom"></div>
+            </div>
+          </div>
+          <span class="rounded-full border border-ink px-3 py-1">Founder, BARMO</span>
+        </div>
+      </div>
+
+      <!-- Centerpiece 3D Depth Stage: Strict z-index layering (z-10 back / z-20 portrait / z-30 clipped front) -->
+      <div id="hero-3d-stage" class="stage-3d relative mx-auto my-auto flex min-h-[440px] w-full max-w-[1440px] items-center justify-center pb-14 pt-20 sm:min-h-[540px] sm:py-12">
+        <div id="hero-stage-plane" class="relative flex w-full items-center justify-center">
+          <!-- Rotating CSS 3D Orbital Wireframe Rings behind portrait -->
+          <div class="z-gyro-plane pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+            <div class="hero-gyro-ring-a"></div>
+            <div class="hero-gyro-ring-b"></div>
+          </div>
+
+          <!-- LAYER 1 (BEHIND PHOTO, z-10): Interactive letter-by-letter giant word -->
+          <h1
+            id="hero-word-back"
+            aria-label="Developer Portfolio"
+            class="hero-giant-text relative z-10 flex w-full justify-between text-ink"
+          >
+            <!-- Filled cleanly via JS so back & front copies always stay 100% synced -->
+          </h1>
+
+          <!-- LAYER 2 (MIDDLE, z-20): ./me.png Cutout with Mouse Parallax + 3D Drop Shadow -->
+          <div
+            id="hero-portrait-wrap"
+            class="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2"
+          >
+            <div id="hero-portrait-parallax" class="relative flex items-center justify-center">
+              <img
+                id="hero-cutout-img"
+                src="./me.png"
+                alt="Bhaskar Reddy cutout studio portrait"
+                style="filter: drop-shadow(0 28px 34px rgba(10, 10, 10, 0.24));"
+                class="h-[46vh] w-auto max-w-none select-none object-contain contrast-105 sm:h-[60vh] lg:h-[68vh]"
+                onerror="this.style.display='none'; document.getElementById('me-placeholder').style.display='block';"
+              />
+
+              <!-- Automatic Black Cutout Silhouette Placeholder if me.png is missing -->
+              <svg
+                id="me-placeholder"
+                viewBox="0 0 360 460"
+                aria-label="Cutout silhouette placeholder — add me.png next to index.html"
+                class="hidden h-[43vh] w-auto select-none sm:h-[57vh] lg:h-[65vh]"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M180 42C142 42 114 70 114 114C114 150 136 183 180 183C224 183 246 150 246 114C246 70 218 42 180 42Z"
+                  fill="#0A0A0A"
+                />
+                <path
+                  d="M148 178L138 205C92 222 48 258 34 328L22 452H338L326 328C312 258 268 222 222 205L212 178H148Z"
+                  fill="#0A0A0A"
+                />
+                <path d="M138 214L180 258L222 214" stroke="#FF3B30" stroke-width="3" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- LAYER 3 (IN FRONT OF PHOTO, z-30, exact aligned copy clipped cleanly around face/center) -->
+          <div
+            id="hero-word-front"
+            aria-hidden="true"
+            class="hero-giant-text hero-front-clip pointer-events-none absolute inset-0 z-30 flex w-full items-center justify-between text-ink"
+          >
+            <!-- Synced copy from JS -->
+          </div>
+        </div>
+
+        <!-- Floating Mouse-Parallax Pills in Clear Open Space Above & Below Word -->
+        <span
+          data-parallax="24"
+          class="hero-float-pill z-pill-plane pointer-events-none absolute left-[2%] top-6 z-40 rounded-full border border-ink bg-paper px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] sm:left-[6%] sm:top-6 sm:text-[11px]"
+        >
+          AI &amp; UI/UX
+        </span>
+        <span
+          data-parallax="-20"
+          class="hero-float-pill z-pill-plane pointer-events-none absolute right-[2%] top-6 z-40 rounded-full border border-ink bg-paper px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] sm:right-[7%] sm:top-8 sm:text-[11px]"
+        >
+          Portfolio 2026
+        </span>
+        <span
+          data-parallax="18"
+          class="hero-float-pill z-pill-plane pointer-events-none absolute bottom-2 left-[3%] z-40 rounded-full border border-ink bg-paper px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] sm:bottom-6 sm:left-[9%] sm:text-[11px]"
+        >
+          Based in India
+        </span>
+        <span
+          data-parallax="-26"
+          class="hero-float-pill z-pill-plane pointer-events-none absolute bottom-2 right-[3%] z-40 rounded-full border border-signal bg-signal px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-paper sm:bottom-6 sm:right-[8%] sm:text-[11px]"
+        >
+          Scroll ↓
+        </span>
+      </div>
+
+      <!-- Bottom Row: Tagline (Bottom Left) + Real Stats & Open to Work (Bottom Right) -->
+      <div class="mx-auto flex w-full max-w-[1440px] flex-col gap-4 border-t border-ink/25 pt-4 md:flex-row md:items-end md:justify-between">
+        <!-- Real tagline from https://bhaskar-reddy.in -->
+        <p class="max-w-md text-xs leading-relaxed text-ink/85 sm:text-sm">
+          Founder of BARMO — an independent AI and product studio building Flowba, ONLYUS, BARMO AR, BARMO VR, and practical software solutions for businesses.
+        </p>
+
+        <!-- Real stats + green dot + "Open to work" -->
+        <div class="flex flex-col items-start gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 md:justify-end">
+          <span class="rounded-full border border-ink px-3 py-1 text-[11px] font-medium uppercase tracking-[0.1em]">
+            7 Shipped Builds
+          </span>
+          <span class="rounded-full border border-ink px-3 py-1 text-[11px] font-medium uppercase tracking-[0.1em]">
+            6 Studio Services
+          </span>
+          <span class="inline-flex items-center gap-2 rounded-full border border-ink bg-ink px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-paper">
+            <span class="h-2 w-2 rounded-full bg-green-500" aria-hidden="true"></span>
+            <span>Open to work</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: INFINITE BLACK SCROLLING MARQUEE STRIP
+         ===================================================================== -->
+    <section aria-label="Core capabilities marquee" class="overflow-hidden border-b border-ink bg-ink py-5 text-paper sm:py-6">
+      <div id="marquee-track" class="flex w-max items-center whitespace-nowrap will-change-transform">
+        <div class="marquee-group flex items-center gap-6 pr-6 font-editorial text-3xl tracking-tight sm:gap-10 sm:pr-10 sm:text-5xl">
+          <span>AI BUILDER</span><span class="text-signal">•</span>
+          <span>ANDROID APPS</span><span class="text-signal">•</span>
+          <span>WEB DESIGN</span><span class="text-signal">•</span>
+          <span>AI WEBSITES</span><span class="text-signal">•</span>
+          <span>CREATIVE DEV</span><span class="text-signal">•</span>
+          <span>BARMO STUDIO</span><span class="text-signal">•</span>
+        </div>
+        <div class="marquee-group flex items-center gap-6 pr-6 font-editorial text-3xl tracking-tight sm:gap-10 sm:pr-10 sm:text-5xl" aria-hidden="true">
+          <span>AI BUILDER</span><span class="text-signal">•</span>
+          <span>ANDROID APPS</span><span class="text-signal">•</span>
+          <span>WEB DESIGN</span><span class="text-signal">•</span>
+          <span>AI WEBSITES</span><span class="text-signal">•</span>
+          <span>CREATIVE DEV</span><span class="text-signal">•</span>
+          <span>BARMO STUDIO</span><span class="text-signal">•</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: ABOUT — SCROLL WORD-BY-WORD REVEAL + PARALLAX PHOTO + REAL SKILLS
+         Content sourced directly from https://bhaskar-reddy.in/about & /services
+         ===================================================================== -->
+    <section id="about" class="border-b border-ink bg-paper px-4 py-20 sm:px-8 sm:py-28">
+      <div class="mx-auto max-w-[1440px]">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink pb-5">
+          <span class="rounded-full border border-ink px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em]">
+            01 — About Bhaskar Reddy
+          </span>
+          <span class="text-[11px] font-medium uppercase tracking-[0.16em] text-ink/70">
+            Learn by building · Experiment · Ship
+          </span>
+        </div>
+
+        <div class="mt-12 grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <!-- Left: Parallax Monochrome Studio Photo -->
+          <div class="relative">
+            <div class="overflow-hidden border border-ink bg-ink">
+              <img
+                id="about-parallax-img"
+                src="./public/assets/about.jpg"
+                alt="Bhaskar Reddy, founder of BARMO studio portrait"
+                loading="lazy"
+                class="aspect-[4/5] w-full scale-110 object-cover object-top grayscale contrast-125 will-change-transform"
+                onerror="this.style.display='none'; document.getElementById('about-fallback').style.display='flex';"
+              />
+              <div
+                id="about-fallback"
+                class="hidden aspect-[4/5] w-full flex-col justify-between bg-ink p-8 text-paper"
+              >
+                <span class="rounded-full border border-paper/40 px-3 py-1 text-[10px] uppercase tracking-[0.16em]">Bhaskar Reddy</span>
+                <p class="font-editorial text-5xl leading-none">BUILT TO LEARN BY SHIPPING.</p>
+                <span class="text-xs text-signal">Founder · BARMO</span>
+              </div>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-[11px] uppercase tracking-[0.14em]">
+              <span>Bhaskar Reddy · India</span>
+              <span class="text-signal">BARMO Founder</span>
+            </div>
+          </div>
+
+          <!-- Right: Word-by-Word Scroll Scrubbed Copy + Skills Pills + Services Pills -->
+          <div>
+            <h2 class="reveal-heading font-editorial text-5xl text-ink sm:text-7xl">
+              Built to learn by shipping.
+            </h2>
+
+            <p
+              id="about-scrub-text"
+              class="mt-8 text-2xl font-medium leading-[1.32] tracking-tight text-ink sm:text-4xl"
+            >
+              I'm Bhaskar Reddy, an AI Builder, App Developer, and founder of BARMO. I build voice-first Android companions like Flowba, private spaces like ONLYUS, WebXR shooters like BARMO AR, native mixed reality in BARMO VR, and practical software for businesses.
+            </p>
+
+            <blockquote class="mt-8 border-l-2 border-signal pl-5 text-sm font-medium italic text-ink/80 sm:text-base">
+              &ldquo;Learn by building. Experiment through ideas. Turn concepts into products.&rdquo;
+            </blockquote>
+
+            <!-- Real Skills extracted directly from bhaskar-reddy.in -->
+            <div class="mt-10 border-t border-ink/20 pt-6">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/65">
+                Core Technologies &amp; Craft
+              </p>
+              <ul id="skills-pills" class="mt-4 flex flex-wrap gap-2">
+                <li class="skill-pill rounded-full border border-ink px-4 py-1.5 text-xs font-medium uppercase tracking-[0.1em]">Kotlin</li>
+                <li class="skill-pill rounded-full border border-ink px-4 py-1.5 text-xs font-medium uppercase tracking-[0.1em]">Android</li>
+                <li class="skill-pill rounded-full border border-ink px-4 py-1.5 text-xs font-medium uppercase tracking-[0.1em]">Jetpack Compose</li>
+                <li class="skill-pill rounded-full border border-ink px-4 py-1.5 text-xs font-medium uppercase tracking-[0.1em]">TypeScript</li>
+                <li class="skill-pill rounded-full border border-ink px-4 py-1.5 text-xs font-medium uppercase tracking-[0.1em]">JavaScript</li>
+                <li class="skill-pill rounded-full border border-ink px-4 py-1.5 text-xs font-medium uppercase tracking-[0.1em]">Next.js</li>
+                <li class="skill-pill rounded-full border border-ink px-4 py-1.5 text-xs font-medium uppercase tracking-[0.1em]">React</li>
+                <li class="skill-pill rounded-full border border-ink px-4 py-1.5 text-xs font-medium uppercase tracking-[0.1em]">Python</li>
+                <li class="skill-pill rounded-full border border-ink px-4 py-1.5 text-xs font-medium uppercase tracking-[0.1em]">Three.js &amp; WebXR</li>
+                <li class="skill-pill rounded-full border border-ink px-4 py-1.5 text-xs font-medium uppercase tracking-[0.1em]">MediaPipe &amp; OpenGL ES</li>
+              </ul>
+            </div>
+
+            <!-- Real BARMO Studio Services extracted directly from bhaskar-reddy.in/services -->
+            <div class="mt-8 border-t border-ink/20 pt-6">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/65">
+                BARMO Studio Services
+              </p>
+              <div class="mt-4 grid gap-2.5 sm:grid-cols-2">
+                <div class="flex items-center justify-between border border-ink px-4 py-2.5 text-xs">
+                  <span class="font-semibold">Business Websites &amp; Landing Pages</span>
+                  <span class="text-signal">1–3 wk</span>
+                </div>
+                <div class="flex items-center justify-between border border-ink px-4 py-2.5 text-xs">
+                  <span class="font-semibold">AI Chatbots &amp; Support Automation</span>
+                  <span class="text-signal">1–2 wk</span>
+                </div>
+                <div class="flex items-center justify-between border border-ink px-4 py-2.5 text-xs">
+                  <span class="font-semibold">Custom Mobile Applications</span>
+                  <span class="text-signal">3–6 wk</span>
+                </div>
+                <div class="flex items-center justify-between border border-ink px-4 py-2.5 text-xs">
+                  <span class="font-semibold">SaaS MVP Development</span>
+                  <span class="text-signal">3–6 wk</span>
+                </div>
+                <div class="flex items-center justify-between border border-ink px-4 py-2.5 text-xs">
+                  <span class="font-semibold">Workflow Automation</span>
+                  <span class="text-signal">1–3 wk</span>
+                </div>
+                <div class="flex items-center justify-between border border-ink px-4 py-2.5 text-xs">
+                  <span class="font-semibold">AI Internal Business Tools</span>
+                  <span class="text-signal">2–4 wk</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: SELECTED WORK — 01 02 03 04 LARGE CARDS WITH 3D MOUSE TILT
+         Real projects extracted from https://bhaskar-reddy.in/projects
+         Using solid black/white/red typography blocks (no blue/purple/stock photos)
+         ===================================================================== -->
+    <section id="work" class="border-b border-ink bg-paper px-4 py-20 sm:px-8 sm:py-28">
+      <div class="mx-auto max-w-[1440px]">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-ink pb-6">
+          <div>
+            <span class="rounded-full border border-ink px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em]">
+              02 — Selected Work
+            </span>
+            <h2 class="reveal-heading mt-4 font-editorial text-5xl text-ink sm:text-7xl lg:text-8xl">
+              Featured Builds
+            </h2>
+          </div>
+          <p class="max-w-xs text-xs uppercase tracking-[0.12em] text-ink/75">
+            Real products &amp; R&amp;D prototypes shipped under Bhaskar Reddy × BARMO.
+          </p>
+        </div>
+
+        <!-- 2x2 Architectural Grid of Numbered Cards (01 - 04) -->
+        <div class="mt-12 grid gap-8 md:grid-cols-2">
+          <!-- PROJECT 01: FLOWBA -->
+          <article
+            data-cursor="project"
+            class="work-card card-3d group border border-ink bg-paper p-5 transition-colors hover:border-signal sm:p-7"
+          >
+            <div class="card-3d-layer-sm flex items-start justify-between gap-4">
+              <span class="font-editorial text-6xl leading-none text-ink sm:text-7xl">01</span>
+              <span class="rounded-full border border-signal bg-signal px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-paper">
+                V1 Live · More Coming
+              </span>
+            </div>
+
+            <!-- Solid Black/White/Red Typographic Poster Block -->
+            <div class="card-3d-layer-md mt-5 aspect-[16/10] w-full overflow-hidden border border-ink bg-ink text-paper">
+              <div class="work-media flex h-full w-full flex-col justify-between p-6 transition-transform duration-500 ease-out group-hover:scale-105">
+                <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-paper/65">
+                  <span>Voice-First Android Companion</span>
+                  <span class="text-signal">● HOLD TO TALK</span>
+                </div>
+                <p class="font-editorial text-5xl leading-none sm:text-6xl">
+                  FLOWBA <span class="text-signal">AI</span>
+                </p>
+                <div class="flex items-center justify-between border-t border-paper/20 pt-3 text-[11px] uppercase tracking-[0.14em]">
+                  <span>WhisperFlow AI</span>
+                  <span>Kotlin · Jetpack Compose</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-baseline justify-between gap-4">
+              <h3 class="font-editorial text-3xl text-ink sm:text-4xl">Flowba</h3>
+              <span class="text-[11px] uppercase tracking-[0.14em] text-ink/65">Android · Voice AI</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-ink/80">
+              Flowba (also WhisperFlow AI) is a voice-first Android companion for hands-free speech input, floating AI conversations, and Supabase-synced workflows.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="rounded-full border border-ink px-3 py-1 text-[11px] font-medium">Kotlin</span>
+              <span class="rounded-full border border-ink px-3 py-1 text-[11px] font-medium">Jetpack Compose</span>
+              <span class="rounded-full border border-ink px-3 py-1 text-[11px] font-medium">Material 3</span>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-ink/20 pt-4">
+              <a
+                href="https://whisperflow-ai.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="link"
+                class="rounded-full border border-ink bg-ink px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-paper transition-colors hover:border-signal hover:bg-signal"
+              >
+                Visit Live ↗
+              </a>
+              <a
+                href="https://github.com/bhaskar24barmo-stack/flow"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="link"
+                class="rounded-full border border-ink px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:border-signal hover:text-signal"
+              >
+                GitHub
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 02: ONLYUS -->
+          <article
+            data-cursor="project"
+            class="work-card card-3d group border border-ink bg-paper p-5 transition-colors hover:border-signal sm:p-7"
+          >
+            <div class="card-3d-layer-sm flex items-start justify-between gap-4">
+              <span class="font-editorial text-6xl leading-none text-ink sm:text-7xl">02</span>
+              <span class="rounded-full border border-ink bg-ink px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-paper">
+                Live Product
+              </span>
+            </div>
+
+            <!-- Real screenshot monochrome-filtered with fallback pure typography block -->
+            <div class="card-3d-layer-md mt-5 aspect-[16/10] w-full overflow-hidden border border-ink bg-ink text-paper">
+              <img
+                src="./public/assets/onlyus-home.jpg"
+                alt="ONLYUS private couples web app interface"
+                loading="lazy"
+                class="work-media h-full w-full object-cover object-top grayscale contrast-125 transition-transform duration-500 ease-out group-hover:scale-105"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="work-media hidden h-full w-full flex-col justify-between p-6 transition-transform duration-500 ease-out group-hover:scale-105">
+                <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-paper/65">
+                  <span>Two-Member Private Space</span>
+                  <span class="text-signal">● RLS PAIRED</span>
+                </div>
+                <p class="font-editorial text-5xl leading-none sm:text-6xl">
+                  ONLY<span class="text-signal">US</span>
+                </p>
+                <div class="flex items-center justify-between border-t border-paper/20 pt-3 text-[11px] uppercase tracking-[0.14em]">
+                  <span>Memories &amp; Real-Time Chat</span>
+                  <span>TypeScript · React</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-baseline justify-between gap-4">
+              <h3 class="font-editorial text-3xl text-ink sm:text-4xl">ONLYUS</h3>
+              <span class="text-[11px] uppercase tracking-[0.14em] text-ink/65">Web App · Product</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-ink/80">
+              A private digital space designed for couples—featuring Supabase Row Level Security two-member pairing, shared memories, journaling, and real-time chat.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="rounded-full border border-ink px-3 py-1 text-[11px] font-medium">TypeScript</span>
+              <span class="rounded-full border border-ink px-3 py-1 text-[11px] font-medium">React</span>
+              <span class="rounded-full border border-ink px-3 py-1 text-[11px] font-medium">Zustand</span>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-ink/20 pt-4">
+              <a
+                href="https://onlyus-nu.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="link"
+                class="rounded-full border border-ink bg-ink px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-paper transition-colors hover:border-signal hover:bg-signal"
+              >
+                Visit Live ↗
+              </a>
+              <a
+                href="https://github.com/bhaskar24barmo-stack/clean-repo"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="link"
+                class="rounded-full border border-ink px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:border-signal hover:text-signal"
+              >
+                GitHub
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 03: BARMO AR (COME RA) -->
+          <article
+            data-cursor="project"
+            class="work-card card-3d group border border-ink bg-paper p-5 transition-colors hover:border-signal sm:p-7"
+          >
+            <div class="card-3d-layer-sm flex items-start justify-between gap-4">
+              <span class="font-editorial text-6xl leading-none text-ink sm:text-7xl">03</span>
+              <span class="rounded-full border border-ink px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em]">
+                Prototype · APK v1.7
+              </span>
+            </div>
+
+            <!-- Solid Black/White/Red Typographic Poster Block -->
+            <div class="card-3d-layer-md mt-5 aspect-[16/10] w-full overflow-hidden border border-ink bg-paper text-ink">
+              <div class="work-media flex h-full w-full flex-col justify-between p-6 transition-transform duration-500 ease-out group-hover:scale-105">
+                <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-ink/70">
+                  <span>Camera Multiplayer Shooter</span>
+                  <span class="text-signal">● LIVE TARGET LOCK</span>
+                </div>
+                <p class="font-editorial text-5xl leading-none sm:text-6xl">
+                  BARMO <span class="text-signal">AR</span>
+                </p>
+                <div class="flex items-center justify-between border-t border-ink/25 pt-3 text-[11px] uppercase tracking-[0.14em]">
+                  <span>COME RA · QR Lobbies</span>
+                  <span>WebXR · MediaPipe</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-baseline justify-between gap-4">
+              <h3 class="font-editorial text-3xl text-ink sm:text-4xl">BARMO AR (COME RA)</h3>
+              <span class="text-[11px] uppercase tracking-[0.14em] text-ink/65">WebXR · Android</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-ink/80">
+              Real-world camera multiplayer shooter where friends battle in physical surroundings using MediaPipe live person lock, WebXR, QR lobbies, and Supabase combat resolution.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="rounded-full border border-ink px-3 py-1 text-[11px] font-medium">Next.js</span>
+              <span class="rounded-full border border-ink px-3 py-1 text-[11px] font-medium">Three.js &amp; WebXR</span>
+              <span class="rounded-full border border-ink px-3 py-1 text-[11px] font-medium">MediaPipe</span>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-ink/20 pt-4">
+              <a
+                href="https://github.com/bhaskar24barmo-stack/come-ra"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="link"
+                class="rounded-full border border-ink bg-ink px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-paper transition-colors hover:border-signal hover:bg-signal"
+              >
+                View Repo ↗
+              </a>
+              <a
+                href="https://bhaskar-reddy.in/projects/barmo-ar"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="link"
+                class="rounded-full border border-ink px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:border-signal hover:text-signal"
+              >
+                Case Study
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 04: BARMO VR -->
+          <article
+            data-cursor="project"
+            class="work-card card-3d group border border-ink bg-paper p-5 transition-colors hover:border-signal sm:p-7"
+          >
+            <div class="card-3d-layer-sm flex items-start justify-between gap-4">
+              <span class="font-editorial text-6xl leading-none text-ink sm:text-7xl">04</span>
+              <span class="rounded-full border border-ink px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em]">
+                Prototype · APK
+              </span>
+            </div>
+
+            <!-- Solid Black/White/Red Typographic Poster Block -->
+            <div class="card-3d-layer-md mt-5 aspect-[16/10] w-full overflow-hidden border border-ink bg-ink text-paper">
+              <div class="work-media flex h-full w-full flex-col justify-between p-6 transition-transform duration-500 ease-out group-hover:scale-105">
+                <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-paper/65">
+                  <span>Native Mixed Reality Shell</span>
+                  <span class="text-signal">● STEREO OPENGL ES</span>
+                </div>
+                <p class="font-editorial text-5xl leading-none sm:text-6xl">
+                  BARMO <span class="text-signal">VR</span>
+                </p>
+                <div class="flex items-center justify-between border-t border-paper/20 pt-3 text-[11px] uppercase tracking-[0.14em]">
+                  <span>CameraX Passthrough</span>
+                  <span>Hand Pinch Tracking</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-baseline justify-between gap-4">
+              <h3 class="font-editorial text-3xl text-ink sm:text-4xl">BARMO VR</h3>
+              <span class="text-[11px] uppercase tracking-[0.14em] text-ink/65">Mixed Reality</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-ink/80">
+              Native Kotlin Android mixed-reality headset shell featuring CameraX passthrough, MediaPipe hand pinch cursor gestures, floating browser/dock windows, and OpenGL ES stereo rendering.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="rounded-full border border-ink px-3 py-1 text-[11px] font-medium">Kotlin</span>
+              <span class="rounded-full border border-ink px-3 py-1 text-[11px] font-medium">CameraX</span>
+              <span class="rounded-full border border-ink px-3 py-1 text-[11px] font-medium">OpenGL ES</span>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-ink/20 pt-4">
+              <a
+                href="https://bhaskar-reddy.in/projects/barmo-vr"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="link"
+                class="rounded-full border border-ink bg-ink px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-paper transition-colors hover:border-signal hover:bg-signal"
+              >
+                Case Study ↗
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Compact Catalog Strip for Additional Real Projects on bhaskar-reddy.in -->
+        <div class="mt-10 grid gap-4 md:grid-cols-3">
+          <a
+            href="https://barmo-mu.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="link"
+            class="compact-3d-card flex items-center justify-between border border-ink bg-paper p-5 hover:bg-ink hover:text-paper"
+          >
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-signal">05 · Studio Umbrella</span>
+              <h4 class="mt-1 font-editorial text-2xl">BARMO</h4>
+            </div>
+            <span class="text-sm">↗</span>
+          </a>
+          <a
+            href="https://looplab-nu.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="link"
+            class="compact-3d-card flex items-center justify-between border border-ink bg-paper p-5 hover:bg-ink hover:text-paper"
+          >
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-signal">06 · Live JS Motion Lib</span>
+              <h4 class="mt-1 font-editorial text-2xl">Looplab</h4>
+            </div>
+            <span class="text-sm">↗</span>
+          </a>
+          <a
+            href="https://voice-crm-landing.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="link"
+            class="compact-3d-card flex items-center justify-between border border-ink bg-paper p-5 hover:bg-ink hover:text-paper"
+          >
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-signal">07 · Prototype SaaS</span>
+              <h4 class="mt-1 font-editorial text-2xl">Voice CRM</h4>
+            </div>
+            <span class="text-sm">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5: TESTIMONIALS MAP — DOTTED WORLD MAP + 4 PINNED CARDS
+         NOTE: bhaskar-reddy.in currently publishes no client testimonials, so
+         all 4 cards are clearly labeled as [EDITABLE PLACEHOLDER REVIEWS].
+         ===================================================================== -->
+    <section id="reviews" class="border-b border-ink bg-paper px-4 py-20 sm:px-8 sm:py-28">
+      <div class="mx-auto max-w-[1440px]">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-ink pb-6">
+          <div>
+            <span class="rounded-full border border-signal px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-signal">
+              03 — Global Reviews (Editable Placeholders)
+            </span>
+            <h2 class="reveal-heading mt-4 font-editorial text-5xl text-ink sm:text-7xl">
+              Pinned Feedback Map
+            </h2>
+          </div>
+          <p class="max-w-sm text-xs leading-relaxed text-ink/75">
+            No public testimonials exist yet on bhaskar-reddy.in — edit these 4 clearly marked placeholder cards inside Section 5 once client quotes are ready.
+          </p>
+        </div>
+
+        <!-- World Map Dotted Stage with 3D Isometric Desk Perspective -->
+        <div id="map-3d-stage" class="map-grid-frame map-3d-wrap relative mt-10 overflow-hidden p-5 sm:p-10 lg:min-h-[540px]">
+          <!-- Dotted World Map generated into #world-dots SVG -->
+          <svg
+            id="world-dots"
+            viewBox="0 0 1000 480"
+            aria-hidden="true"
+            class="pointer-events-none mx-auto hidden h-auto w-full opacity-35 lg:block"
+          ></svg>
+
+          <!-- Responsive Review Cards + Desktop Absolute Pinned Map Layout -->
+          <div class="grid gap-6 lg:pointer-events-none lg:absolute lg:inset-0 lg:block">
+            <!-- TODO: PLACEHOLDER REVIEW 01 (North America Pin) -->
+            <article class="review-card relative border border-ink bg-paper p-5 shadow-[6px_6px_0_#0A0A0A] lg:pointer-events-auto lg:absolute lg:left-[3%] lg:top-[8%] lg:w-[260px]">
+              <span class="pin-pulse relative mb-3 inline-block h-3 w-3 rounded-full bg-signal" aria-hidden="true"></span>
+              <span class="ml-2 rounded-full border border-signal px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-signal">
+                Editable Placeholder 01
+              </span>
+              <p class="mt-3 text-xs leading-relaxed text-ink">
+                &ldquo;[Placeholder] Clean Next.js architecture shipped on schedule with strong technical SEO and sharp motion execution.&rdquo;
+              </p>
+              <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink/65">
+                Founder Name · Startup Client (US)
+              </p>
+            </article>
+
+            <!-- TODO: PLACEHOLDER REVIEW 02 (Europe Pin) -->
+            <article class="review-card relative border border-ink bg-paper p-5 shadow-[6px_6px_0_#0A0A0A] lg:pointer-events-auto lg:absolute lg:left-[35%] lg:top-[6%] lg:w-[260px]">
+              <span class="pin-pulse relative mb-3 inline-block h-3 w-3 rounded-full bg-signal" aria-hidden="true"></span>
+              <span class="ml-2 rounded-full border border-signal px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-signal">
+                Editable Placeholder 02
+              </span>
+              <p class="mt-3 text-xs leading-relaxed text-ink">
+                &ldquo;[Placeholder] Rapid AI workflow prototype that turned rough voice notes into structured customer records cleanly.&rdquo;
+              </p>
+              <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink/65">
+                Product Lead · SaaS Team (EU)
+              </p>
+            </article>
+
+            <!-- TODO: PLACEHOLDER REVIEW 03 (India Pin) -->
+            <article class="review-card relative border border-ink bg-paper p-5 shadow-[6px_6px_0_#0A0A0A] lg:pointer-events-auto lg:absolute lg:bottom-[6%] lg:left-[44%] lg:w-[270px]">
+              <span class="pin-pulse relative mb-3 inline-block h-3 w-3 rounded-full bg-signal" aria-hidden="true"></span>
+              <span class="ml-2 rounded-full border border-signal px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-signal">
+                Editable Placeholder 03
+              </span>
+              <p class="mt-3 text-xs leading-relaxed text-ink">
+                &ldquo;[Placeholder] Fast custom Android app build in Kotlin with reliable speech input and thoughtful mobile ergonomics.&rdquo;
+              </p>
+              <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink/65">
+                Client Partner · Bengaluru (IN)
+              </p>
+            </article>
+
+            <!-- TODO: PLACEHOLDER REVIEW 04 (APAC Pin) -->
+            <article class="review-card relative border border-ink bg-paper p-5 shadow-[6px_6px_0_#0A0A0A] lg:pointer-events-auto lg:absolute lg:right-[3%] lg:top-[12%] lg:w-[260px]">
+              <span class="pin-pulse relative mb-3 inline-block h-3 w-3 rounded-full bg-signal" aria-hidden="true"></span>
+              <span class="ml-2 rounded-full border border-signal px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-signal">
+                Editable Placeholder 04
+              </span>
+              <p class="mt-3 text-xs leading-relaxed text-ink">
+                &ldquo;[Placeholder] Direct communication with Bhaskar throughout scoping, AI chatbot integration, and launch.&rdquo;
+              </p>
+              <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink/65">
+                Studio Collaborator · APAC
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6: CONTACT — MASSIVE LET'S TALK + MAGNETIC CTA + REAL LINKS + FOOTER
+         Real links extracted from https://bhaskar-reddy.in/contact
+         ===================================================================== -->
+    <section id="contact" class="bg-ink px-4 pb-24 pt-20 text-paper sm:px-8 sm:pb-24 sm:pt-28">
+      <div class="mx-auto max-w-[1440px]">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="rounded-full border border-paper/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em]">
+            04 — Start a Project
+          </span>
+          <span class="rounded-full border border-signal px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-signal">
+            BARMO · Open for Quotes
+          </span>
+        </div>
+
+        <!-- Massive LET'S TALK -->
+        <div class="mt-10 flex flex-col items-start justify-between gap-8 border-b border-paper/20 pb-14 lg:flex-row lg:items-end">
+          <h2 class="reveal-heading lets-talk-3d font-editorial text-[20vw] leading-[0.82] text-paper sm:text-[15vw] lg:text-[12.5rem]">
+            LET&rsquo;S <span class="text-signal">TALK</span>
+          </h2>
+
+          <a
+            href="mailto:gnbhaskar636@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Bhaskar%20Reddy%20%C3%97%20BARMO"
+            data-cursor="link"
+            class="magnetic inline-flex h-32 w-32 shrink-0 flex-col items-center justify-center rounded-full border border-signal bg-signal text-center text-xs font-bold uppercase tracking-[0.14em] text-paper transition-transform sm:h-40 sm:w-40"
+          >
+            <span>Send Email</span>
+            <span class="mt-1 text-lg" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- Real Contact & Official Public Profiles from bhaskar-reddy.in -->
+        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <a
+            href="mailto:gnbhaskar636@gmail.com"
+            data-cursor="link"
+            class="border border-paper/25 p-5 transition-colors hover:border-signal"
+          >
+            <p class="text-[10px] uppercase tracking-[0.18em] text-paper/55">Direct Email</p>
+            <p class="mt-2 break-all text-sm font-semibold text-paper">gnbhaskar636@gmail.com</p>
+          </a>
+          <a
+            href="https://github.com/bhaskar24barmo-stack"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="link"
+            class="border border-paper/25 p-5 transition-colors hover:border-signal"
+          >
+            <p class="text-[10px] uppercase tracking-[0.18em] text-paper/55">GitHub</p>
+            <p class="mt-2 text-sm font-semibold text-paper">bhaskar24barmo-stack ↗</p>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/bhaskar-gn-80aa083a8/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="link"
+            class="border border-paper/25 p-5 transition-colors hover:border-signal"
+          >
+            <p class="text-[10px] uppercase tracking-[0.18em] text-paper/55">LinkedIn</p>
+            <p class="mt-2 text-sm font-semibold text-paper">Bhaskar GN ↗</p>
+          </a>
+          <a
+            href="https://www.instagram.com/_barmo_24/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="link"
+            class="border border-paper/25 p-5 transition-colors hover:border-signal"
+          >
+            <p class="text-[10px] uppercase tracking-[0.18em] text-paper/55">Instagram &amp; WhatsApp</p>
+            <p class="mt-2 text-sm font-semibold text-paper">@_barmo_24 · +91 86601 24959 ↗</p>
+          </a>
+        </div>
+
+        <!-- Editorial Footer + Logo Seal + Back-to-Top -->
+        <footer class="mt-14 flex flex-col items-start justify-between gap-4 border-t border-paper/20 pt-8 text-xs sm:flex-row sm:items-center">
+          <div class="flex flex-wrap items-center gap-3">
+            <img
+              src="./logo-me.png"
+              alt="Bhaskar Reddy portrait logo badge"
+              class="h-9 w-9 rounded-full object-contain"
+            />
+            <span class="font-semibold uppercase tracking-[0.14em]">© Bhaskar Reddy · BARMO</span>
+            <a
+              href="https://bhaskar-reddy.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="link"
+              class="rounded-full border border-paper/35 px-3 py-1 text-[11px] hover:border-signal hover:text-signal"
+            >
+              bhaskar-reddy.in
+            </a>
+          </div>
+
+          <button
+            id="back-to-top"
+            type="button"
+            data-cursor="link"
+            class="magnetic rounded-full border border-paper px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:border-signal hover:bg-signal"
+          >
+            Back to top ↑
+          </button>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       INTERACTIVE ENGINE: Preloader, Hero Cutout Layering, Toggle Flip,
+       GSAP ScrollTrigger, Lenis Smooth Scroll, 3D Card Tilt & Magnetic CTAs
+       ======================================================================= -->
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const WORDS = {
+        developer: "DEVELOPER",
+        portfolio: "PORTFOLIO",
+      };
+      let activeWordKey = "developer";
+      let isFlipping = false;
+
+      const backWordEl = document.getElementById("hero-word-back");
+      const frontWordEl = document.getElementById("hero-word-front");
+      const toggleDevBtn = document.getElementById("toggle-developer");
+      const togglePortBtn = document.getElementById("toggle-portfolio");
+
+      /* -------------------------------------------------------------------
+         1. Render Hero Layered Words (Back + Clipped Front) with Per-Letter Hover
+         ------------------------------------------------------------------- */
+      function renderHeroWord(word) {
+        const letters = word.split("");
+        const markup = letters
+          .map(
+            (ch, idx) =>
+              `<span class="hero-letter-slot" data-char-idx="${idx}"><span class="hero-letter">${ch}</span></span>`
+          )
+          .join("");
+        backWordEl.innerHTML = markup;
+        frontWordEl.innerHTML = markup;
+
+        // Bind hover across back slots & propagate red + 3D lift + rotationX to both back & clipped front layers
+        backWordEl.querySelectorAll(".hero-letter-slot").forEach((slot) => {
+          const idx = slot.getAttribute("data-char-idx");
+          slot.addEventListener("mouseenter", () => {
+            if (reducedMotion || !window.gsap) return;
+            const pair = [
+              backWordEl.querySelector(`[data-char-idx="${idx}"] .hero-letter`),
+              frontWordEl.querySelector(`[data-char-idx="${idx}"] .hero-letter`),
+            ];
+            pair.forEach((el) => el && el.classList.add("is-hot"));
+            gsap.to(pair, {
+              y: -20,
+              rotationX: -14,
+              scale: 1.07,
+              duration: 0.25,
+              ease: "power3.out",
+            });
+          });
+          slot.addEventListener("mouseleave", () => {
+            const pair = [
+              backWordEl.querySelector(`[data-char-idx="${idx}"] .hero-letter`),
+              frontWordEl.querySelector(`[data-char-idx="${idx}"] .hero-letter`),
+            ];
+            pair.forEach((el) => el && el.classList.remove("is-hot"));
+            if (!reducedMotion && window.gsap) {
+              gsap.to(pair, {
+                y: 0,
+                rotationX: 0,
+                scale: 1,
+                duration: 0.4,
+                ease: "elastic.out(1, 0.5)",
+              });
+            }
+          });
+        });
+      }
+
+      renderHeroWord(WORDS.developer);
+
+      /* -------------------------------------------------------------------
+         2. Toggle [ DEVELOPER | PORTFOLIO ] with Letter-by-Letter Vertical Flip
+         ------------------------------------------------------------------- */
+      function updateTogglePills(targetKey) {
+        const isDev = targetKey === "developer";
+        toggleDevBtn.setAttribute("aria-pressed", String(isDev));
+        togglePortBtn.setAttribute("aria-pressed", String(!isDev));
+        toggleDevBtn.className = isDev
+          ? "rounded-full bg-ink px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-paper transition-colors"
+          : "rounded-full bg-transparent px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:text-signal";
+        togglePortBtn.className = !isDev
+          ? "rounded-full bg-ink px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-paper transition-colors"
+          : "rounded-full bg-transparent px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:text-signal";
+      }
+
+      function switchHeroWord(targetKey) {
+        if (targetKey === activeWordKey || isFlipping) return;
+        activeWordKey = targetKey;
+        updateTogglePills(targetKey);
+        const nextWord = WORDS[targetKey];
+
+        if (reducedMotion || !window.gsap) {
+          renderHeroWord(nextWord);
+          return;
+        }
+
+        isFlipping = true;
+        const backChars = backWordEl.querySelectorAll(".hero-letter");
+        const frontChars = frontWordEl.querySelectorAll(".hero-letter");
+
+        // Roll out old letters vertically one-by-one, swap each character, roll in
+        backChars.forEach((bChar, i) => {
+          const fChar = frontChars[i];
+          const pair = [bChar, fChar].filter(Boolean);
+          const delay = i * 0.035;
+
+          gsap.to(pair, {
+            rotateX: 90,
+            y: -18,
+            opacity: 0,
+            duration: 0.22,
+            delay,
+            ease: "power2.in",
+            onComplete: () => {
+              pair.forEach((el) => {
+                el.textContent = nextWord[i];
+              });
+              gsap.fromTo(
+                pair,
+                { rotateX: -90, y: 18, opacity: 0 },
+                {
+                  rotateX: 0,
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.3,
+                  ease: "back.out(1.4)",
+                  onComplete: () => {
+                    if (i === backChars.length - 1) isFlipping = false;
+                  },
+                }
+              );
+            },
+          });
+        });
+      }
+
+      toggleDevBtn.addEventListener("click", () => switchHeroWord("developer"));
+      togglePortBtn.addEventListener("click", () => switchHeroWord("portfolio"));
+
+      /* -------------------------------------------------------------------
+         3. Dotted World Map Generator (SVG Dots for Continents)
+         ------------------------------------------------------------------- */
+      const worldSvg = document.getElementById("world-dots");
+      if (worldSvg) {
+        const blocks = [
+          // North America
+          [90, 75, 190, 125], [140, 125, 225, 180], [200, 180, 245, 225],
+          // South America
+          [245, 245, 325, 315], [260, 315, 305, 405],
+          // Europe
+          [435, 80, 540, 145],
+          // Africa
+          [445, 165, 560, 245], [475, 245, 550, 360],
+          // Asia
+          [555, 70, 820, 190], [600, 190, 770, 255], [645, 255, 695, 290],
+          // Oceania
+          [765, 305, 875, 385],
+        ];
+        const dots = [];
+        for (let x = 20; x <= 980; x += 14) {
+          for (let y = 20; y <= 460; y += 14) {
+            const inside = blocks.some(
+              ([x1, y1, x2, y2]) => x >= x1 && x <= x2 && y >= y1 && y <= y2
+            );
+            if (inside) {
+              dots.push(`<circle cx="${x}" cy="${y}" r="2.2" fill="#0A0A0A" />`);
+            }
+          }
+        }
+        worldSvg.innerHTML = dots.join("");
+      }
+
+      /* -------------------------------------------------------------------
+         4. Mobile Menu Overlay Toggle
+         ------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenuLabel = document.getElementById("mobile-menu-btn-label");
+      const mobileDrawer = document.getElementById("mobile-menu-drawer");
+      const mobileDrawerClose = document.getElementById("mobile-drawer-close");
+      let menuOpen = false;
+
+      function setMenuOpen(open) {
+        menuOpen = open;
+        mobileMenuBtn.setAttribute("aria-expanded", String(open));
+        mobileDrawer.setAttribute("aria-hidden", String(!open));
+        mobileMenuLabel.textContent = open ? "Close" : "Menu";
+        if (open) {
+          mobileDrawer.classList.remove("hidden");
+          mobileDrawer.classList.add("flex");
+          if (window.gsap && !reducedMotion) {
+            gsap.fromTo(mobileDrawer, { yPercent: -100 }, { yPercent: 0, duration: 0.45, ease: "power4.out" });
+          }
+        } else {
+          mobileDrawer.classList.add("hidden");
+          mobileDrawer.classList.remove("flex");
+        }
+      }
+
+      mobileMenuBtn.addEventListener("click", () => setMenuOpen(!menuOpen));
+      mobileDrawerClose?.addEventListener("click", () => setMenuOpen(false));
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && menuOpen) setMenuOpen(false);
+      });
+      mobileDrawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setMenuOpen(false));
+      });
+
+      /* -------------------------------------------------------------------
+         5. Wrap Headings & About Words for Scroll Animations (word-safe)
+         ------------------------------------------------------------------- */
+      document.querySelectorAll(".reveal-heading").forEach((el) => {
+        el.querySelectorAll("*").forEach((child) => {
+          child.dataset.preserveColor = "true";
+        });
+        const walk = (node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const txt = node.textContent;
+            if (!txt || !txt.trim()) return;
+            const frag = document.createDocumentFragment();
+            const parts = txt.split(/(\s+)/);
+            parts.forEach((part) => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(" "));
+              } else {
+                const wordSpan = document.createElement("span");
+                wordSpan.className = "inline-block whitespace-nowrap";
+                [...part].forEach((ch) => {
+                  const wrap = document.createElement("span");
+                  wrap.className = "split-wrap";
+                  const inner = document.createElement("span");
+                  inner.className = "split-char";
+                  inner.textContent = ch;
+                  wrap.appendChild(inner);
+                  wordSpan.appendChild(wrap);
+                });
+                frag.appendChild(wordSpan);
+              }
+            });
+            node.replaceWith(frag);
+          } else {
+            [...node.childNodes].forEach(walk);
+          }
+        };
+        walk(el);
+      });
+
+      const scrubP = document.getElementById("about-scrub-text");
+      if (scrubP) {
+        const highlightWords = new Set(["BARMO.", "Flowba,", "ONLYUS,", "BARMO"]);
+        scrubP.innerHTML = scrubP.textContent
+          .trim()
+          .split(/\s+/)
+          .map((w) => {
+            const cls = highlightWords.has(w) ? "scrub-word text-signal" : "scrub-word";
+            return `<span class="${cls}" style="opacity:0.18; display:inline-block;">${w}&nbsp;</span>`;
+          })
+          .join("");
+      }
+
+      /* -------------------------------------------------------------------
+         6. Initialize Lenis + GSAP + ScrollTrigger + Preloader
+         ------------------------------------------------------------------- */
+      function bootAnimations() {
+        if (!window.gsap) return;
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Smooth scroll via Lenis
+        let lenis = null;
+        if (window.Lenis && !reducedMotion) {
+          lenis = new Lenis({
+            duration: 1.15,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+          });
+          lenis.on("scroll", ScrollTrigger.update);
+          gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+          });
+          gsap.ticker.lagSmoothing(0);
+        }
+
+        // Back-to-top click handler
+        document.getElementById("back-to-top")?.addEventListener("click", () => {
+          if (lenis) lenis.scrollTo(0);
+          else window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // Preloader 0% -> 100% + Curtain Lift + Hero Stagger Entrance
+        const preloader = document.getElementById("preloader");
+        const countEl = document.getElementById("preloader-count");
+        const runHeroEntrance = () => {
+          if (reducedMotion) return;
+          const allChars = [
+            ...backWordEl.querySelectorAll(".hero-letter"),
+            ...frontWordEl.querySelectorAll(".hero-letter"),
+          ];
+          gsap.fromTo(
+            backWordEl.querySelectorAll(".hero-letter"),
+            { yPercent: 110, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.75, stagger: 0.035, ease: "power4.out" }
+          );
+          gsap.fromTo(
+            frontWordEl.querySelectorAll(".hero-letter"),
+            { yPercent: 110, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.75, stagger: 0.035, ease: "power4.out" }
+          );
+          gsap.fromTo(
+            ".hero-float-pill",
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.65, stagger: 0.07, delay: 0.25, ease: "power3.out" }
+          );
+        };
+
+        if (reducedMotion) {
+          preloader.style.display = "none";
+        } else {
+          const counter = { val: 0 };
+          gsap.to(counter, {
+            val: 100,
+            duration: 1.1,
+            ease: "power2.inOut",
+            onUpdate: () => {
+              countEl.textContent = String(Math.round(counter.val)).padStart(2, "0");
+            },
+            onComplete: () => {
+              gsap.to(preloader, {
+                yPercent: -100,
+                duration: 0.85,
+                ease: "power4.inOut",
+                onStart: runHeroEntrance,
+                onComplete: () => {
+                  preloader.style.display = "none";
+                },
+              });
+            },
+          });
+        }
+
+        if (reducedMotion) {
+          document.querySelectorAll(".scrub-word").forEach((w) => (w.style.opacity = "1"));
+          return;
+        }
+
+        // Section 2: Infinite Marquee Loop + Scroll-Velocity Elastic Skew
+        const marqueeTween = gsap.to("#marquee-track", {
+          xPercent: -50,
+          repeat: -1,
+          duration: 18,
+          ease: "none",
+        });
+
+        let skewResetTimeout;
+        ScrollTrigger.create({
+          onUpdate: (self) => {
+            const vel = Math.max(-10, Math.min(10, self.getVelocity() / 240));
+            gsap.to("#marquee-track", {
+              skewX: -vel,
+              duration: 0.25,
+              ease: "power2.out",
+              overwrite: "auto",
+            });
+            gsap.to(marqueeTween, {
+              timeScale: 1 + Math.min(2.2, Math.abs(vel) * 0.22),
+              duration: 0.2,
+              overwrite: "auto",
+            });
+            clearTimeout(skewResetTimeout);
+            skewResetTimeout = setTimeout(() => {
+              gsap.to("#marquee-track", { skewX: 0, duration: 0.45, ease: "elastic.out(1, 0.5)" });
+              gsap.to(marqueeTween, { timeScale: 1, duration: 0.45 });
+            }, 120);
+          },
+        });
+
+        // Spinning 3D HUD Cube scrubbed on scroll
+        const scrollCube = document.getElementById("scroll-cube-3d");
+        if (scrollCube) {
+          gsap.to(scrollCube, {
+            rotateX: 336,
+            rotateY: 752,
+            ease: "none",
+            scrollTrigger: {
+              trigger: document.body,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 0.5,
+            },
+          });
+        }
+
+        // Section 3: About word-by-word scrub reveal + parallax photo + popping skills pills
+        gsap.to(".scrub-word", {
+          opacity: 1,
+          stagger: 0.06,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#about-scrub-text",
+            start: "top 82%",
+            end: "bottom 42%",
+            scrub: 0.6,
+          },
+        });
+
+        gsap.to("#about-parallax-img", {
+          yPercent: -10,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#about",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+
+        gsap.from(".skill-pill", {
+          y: 20,
+          opacity: 0,
+          scale: 0.92,
+          stagger: 0.05,
+          duration: 0.5,
+          ease: "back.out(1.6)",
+          scrollTrigger: {
+            trigger: "#skills-pills",
+            start: "top 86%",
+            once: true,
+          },
+        });
+
+        // All section headings: letters slide up with stagger
+        document.querySelectorAll(".reveal-heading").forEach((heading) => {
+          const chars = heading.querySelectorAll(".split-char");
+          gsap.from(chars, {
+            yPercent: 115,
+            opacity: 0,
+            stagger: 0.025,
+            duration: 0.7,
+            ease: "power4.out",
+            scrollTrigger: {
+              trigger: heading,
+              start: "top 86%",
+              once: true,
+            },
+          });
+        });
+
+        // Section 4: Work cards entrance + 3D mouse-follow tilt
+        gsap.from(".work-card", {
+          y: 44,
+          opacity: 0,
+          stagger: 0.12,
+          duration: 0.75,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: "#work",
+            start: "top 75%",
+            once: true,
+          },
+        });
+
+        document.querySelectorAll(".work-card").forEach((card) => {
+          card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width - 0.5;
+            const py = (e.clientY - rect.top) / rect.height - 0.5;
+            gsap.to(card, {
+              rotationY: px * 9,
+              rotationX: -py * 9,
+              transformPerspective: 950,
+              duration: 0.35,
+              ease: "power2.out",
+            });
+          });
+          card.addEventListener("mouseleave", () => {
+            gsap.to(card, {
+              rotationY: 0,
+              rotationX: 0,
+              duration: 0.5,
+              ease: "power3.out",
+            });
+          });
+        });
+
+        // Section 5: 4 Review cards fly in and pin onto the dotted world map
+        gsap.from(".review-card", {
+          y: 60,
+          scale: 0.88,
+          opacity: 0,
+          stagger: 0.15,
+          duration: 0.8,
+          ease: "back.out(1.4)",
+          scrollTrigger: {
+            trigger: "#reviews",
+            start: "top 72%",
+            once: true,
+          },
+        });
+
+        /* -----------------------------------------------------------------
+           7. Mouse Interactions: Hero Portrait Parallax, Cursor, Magnetic, Scramble
+           ----------------------------------------------------------------- */
+        const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        if (isFinePointer) {
+          document.body.classList.add("custom-cursor-ready");
+          const dot = document.getElementById("cursor-dot");
+          const ring = document.getElementById("cursor-ring");
+          const ringLabel = document.getElementById("cursor-label");
+
+          const xDot = gsap.quickTo(dot, "left", { duration: 0.08, ease: "power3.out" });
+          const yDot = gsap.quickTo(dot, "top", { duration: 0.08, ease: "power3.out" });
+          const xRing = gsap.quickTo(ring, "left", { duration: 0.24, ease: "power3.out" });
+          const yRing = gsap.quickTo(ring, "top", { duration: 0.24, ease: "power3.out" });
+
+          const portrait = document.getElementById("hero-portrait-parallax");
+          const heroPlane = document.getElementById("hero-stage-plane");
+          const xPic = gsap.quickTo(portrait, "x", { duration: 0.45, ease: "power3.out" });
+          const yPic = gsap.quickTo(portrait, "y", { duration: 0.45, ease: "power3.out" });
+          const rHeroY = gsap.quickTo(heroPlane, "rotationY", { duration: 0.5, ease: "power3.out" });
+          const rHeroX = gsap.quickTo(heroPlane, "rotationX", { duration: 0.5, ease: "power3.out" });
+
+          window.addEventListener("mousemove", (e) => {
+            xDot(e.clientX);
+            yDot(e.clientY);
+            xRing(e.clientX);
+            yRing(e.clientY);
+
+            const nx = e.clientX / window.innerWidth - 0.5;
+            const ny = e.clientY / window.innerHeight - 0.5;
+            xPic(nx * 24);
+            yPic(ny * 16);
+            rHeroY(nx * 7);
+            rHeroX(-ny * 5);
+
+            document.querySelectorAll("[data-parallax]").forEach((pill) => {
+              const strength = Number(pill.getAttribute("data-parallax")) || 16;
+              gsap.to(pill, {
+                x: nx * strength,
+                y: ny * strength,
+                duration: 0.45,
+                ease: "power2.out",
+              });
+            });
+          });
+
+          // Isometric 3D hover tilt on Testimonials World Map
+          const mapStage = document.getElementById("map-3d-stage");
+          if (mapStage) {
+            mapStage.addEventListener("mousemove", (e) => {
+              const r = mapStage.getBoundingClientRect();
+              const mx = (e.clientX - r.left) / r.width - 0.5;
+              const my = (e.clientY - r.top) / r.height - 0.5;
+              gsap.to(mapStage, {
+                rotationY: mx * 6,
+                rotationX: -my * 5,
+                transformPerspective: 1400,
+                duration: 0.4,
+                ease: "power2.out",
+              });
+            });
+            mapStage.addEventListener("mouseleave", () => {
+              gsap.to(mapStage, { rotationY: 0, rotationX: 0, duration: 0.6, ease: "power3.out" });
+            });
+          }
+
+          // Cursor states on links / project cards / dark contact section
+          document.querySelectorAll("[data-cursor]").forEach((el) => {
+            const kind = el.getAttribute("data-cursor");
+            el.addEventListener("mouseenter", () => {
+              if (kind === "project") {
+                ring.style.width = "76px";
+                ring.style.height = "76px";
+                ring.style.backgroundColor = "#FF3B30";
+                ring.style.borderColor = "#FF3B30";
+                ring.style.color = "#F4F4F2";
+                ringLabel.classList.remove("hidden");
+              } else {
+                ring.style.width = "52px";
+                ring.style.height = "52px";
+                ring.style.borderColor = "#FF3B30";
+              }
+            });
+            el.addEventListener("mouseleave", () => {
+              const overDark = Boolean(document.querySelector("#contact:hover"));
+              ring.style.width = "36px";
+              ring.style.height = "36px";
+              ring.style.backgroundColor = "transparent";
+              ring.style.borderColor = overDark ? "#F4F4F2" : "#0A0A0A";
+              ringLabel.classList.add("hidden");
+            });
+          });
+
+          const contactSection = document.getElementById("contact");
+          if (contactSection) {
+            contactSection.addEventListener("mouseenter", () => {
+              if (!ringLabel.classList.contains("hidden")) return;
+              ring.style.borderColor = "#F4F4F2";
+            });
+            contactSection.addEventListener("mouseleave", () => {
+              if (!ringLabel.classList.contains("hidden")) return;
+              ring.style.borderColor = "#0A0A0A";
+            });
+          }
+
+          // Magnetic buttons following mouse
+          document.querySelectorAll(".magnetic").forEach((btn) => {
+            btn.addEventListener("mousemove", (e) => {
+              const r = btn.getBoundingClientRect();
+              const dx = e.clientX - (r.left + r.width / 2);
+              const dy = e.clientY - (r.top + r.height / 2);
+              gsap.to(btn, { x: dx * 0.28, y: dy * 0.28, duration: 0.3, ease: "power3.out" });
+            });
+            btn.addEventListener("mouseleave", () => {
+              gsap.to(btn, { x: 0, y: 0, duration: 0.55, ease: "elastic.out(1, 0.4)" });
+            });
+          });
+
+          // Nav scramble text effect on hover
+          const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ/#*";
+          document.querySelectorAll(".nav-scramble").forEach((link) => {
+            const target = link.getAttribute("data-scramble") || link.textContent.trim();
+            link.addEventListener("mouseenter", () => {
+              let frame = 0;
+              clearInterval(link._scrambleTimer);
+              link._scrambleTimer = setInterval(() => {
+                link.textContent = target
+                  .split("")
+                  .map((ch, idx) =>
+                    idx < frame ? target[idx] : glyphs[Math.floor(Math.random() * glyphs.length)]
+                  )
+                  .join("");
+                frame += 0.45;
+                if (frame >= target.length) {
+                  link.textContent = target;
+                  clearInterval(link._scrambleTimer);
+                }
+              }, 26);
+            });
+          });
+        }
+      }
+
+      // Defer scripts cleanly so CDN GSAP + Lenis are guaranteed loaded
+      const waitForLibs = () => {
+        if (window.gsap && window.ScrollTrigger) {
+          bootAnimations();
+        } else {
+          setTimeout(waitForLibs, 40);
+        }
+      };
+      waitForLibs();
+    });
+  </script>
+</body>
+</html>
